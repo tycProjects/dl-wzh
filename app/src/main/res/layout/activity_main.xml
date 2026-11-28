@@ -1,0 +1,54 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#10090D" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/menuButton" android:layout_width="44dp"
+                android:layout_height="44dp" android:background="@drawable/bg_panel"
+                android:gravity="center" android:text="☰" android:textColor="#F7DDE4" android:textSize="24sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="ALPHA AI"
+                android:textColor="#FF5577" android:textStyle="bold" android:textSize="23sp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/bg_panel" android:padding="8dp"
+                android:text="LIVE API" android:textColor="#7DE0B0" android:textSize="10sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="22dp" android:gravity="center"
+            android:text="Your AI. Your Intelligence." android:textColor="#F4DCE3"
+            android:textSize="20sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center"
+            android:text="CODE  •  RESEARCH  •  CYBERSECURITY"
+            android:textColor="#E85A79" android:textSize="10sp"/>
+        <TextView android:id="@+id/brainPicker" android:layout_width="match_parent"
+            android:layout_height="52dp" android:layout_marginTop="22dp"
+            android:background="@drawable/bg_panel" android:gravity="center_vertical"
+            android:paddingStart="16dp" android:text="Brain: ALPHA GPT  ▾" android:textColor="#F6DDE4"/>
+        <TextView android:id="@+id/modelPicker" android:layout_width="match_parent"
+            android:layout_height="52dp" android:layout_marginTop="9dp"
+            android:background="@drawable/bg_panel" android:gravity="center_vertical"
+            android:paddingStart="16dp" android:text="Provider: OpenRouter Free  ▾"
+            android:textColor="#F6DDE4"/>
+        <TextView android:id="@+id/chatOutput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="210dp"
+            android:layout_marginTop="14dp" android:background="@drawable/bg_panel"
+            android:padding="15dp" android:text="ALPHA AI is ready. Start the Termux backend, then send a message."
+            android:textColor="#E8D5DC" android:textSize="14sp"/>
+        <EditText android:id="@+id/messageInput" android:layout_width="match_parent"
+            android:layout_height="110dp" android:layout_marginTop="14dp"
+            android:background="@drawable/bg_panel" android:gravity="top|start"
+            android:hint="Message ALPHA AI..." android:inputType="textMultiLine|textCapSentences"
+            android:padding="14dp" android:textColor="#FFFFFF" android:textColorHint="#A9929A"/>
+        <Button android:id="@+id/sendButton" android:layout_width="match_parent"
+            android:layout_height="52dp" android:layout_marginTop="10dp"
+            android:background="@drawable/bg_button" android:text="Send to real AI  ↑"
+            android:textAllCaps="false" android:textColor="#FFFFFF"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="15dp" android:gravity="center"
+            android:text="API keys stay in Termux backend, not inside the APK."
+            android:textColor="#A98B96" android:textSize="10sp"/>
+    </LinearLayout>
+</ScrollView>
