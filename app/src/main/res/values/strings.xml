@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">JARVIS</string>
+    <string name="jarvis_brand_title">J.A.R.V.I.S.</string>
+    <string name="jarvis_brand_subtitle">COMMAND CENTER</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_agent">Agent</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="status_online">ONLINE</string>
+    <string name="status_offline">OFFLINE</string>
+    <string name="ai_core_title">JARVIS</string>
+    <string name="ai_core_subtitle">AI CORE</string>
+    <string name="action_voice_command">Voice Command</string>
+    <string name="action_ai_chat">AI Chat</string>
+    <string name="action_screen_assistant">Screen Assist</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_emergency_stop">EMERGENCY STOP</string>
+    <string name="action_resume_system">RESUME SYSTEM</string>
+    <string name="section_ai_state">AI CORE STATE</string>
+    <string name="section_quick_actions">QUICK COMMANDS</string>
+    <string name="section_app_launcher">APP LAUNCHER</string>
+    <string name="section_active_tasks">ACTIVE TASKS</string>
+    <string name="section_device_status">DEVICE STATUS</string>
+    <string name="section_connected_apps">CONNECTED APPS</string>
+</resources>
