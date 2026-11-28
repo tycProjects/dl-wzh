@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.AlphaAI" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#F04468</item>
+        <item name="colorPrimaryVariant">#B92749</item>
+        <item name="colorSecondary">#FF6B86</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">#10090D</item>
+        <item name="android:navigationBarColor">#10090D</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#10090D</item>
+    </style>
+</resources>
