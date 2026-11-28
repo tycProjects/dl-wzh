@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android emulator</string>
+    <string name="add_vm">Adicionar máquina virtual</string>
+    <string name="settings">Configurações</string>
+    <string name="start">Iniciar</string>
+    <string name="stop">Desligar</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Continuar</string>
+    <string name="force_stop">Forçar encerramento</string>
+    <string name="delete_vm">Excluir VM</string>
+    <string name="import_firmware">Importar firmware</string>
+    <string name="import_stock_rom">Importar Stock ROM</string>
+    <string name="import_custom_rom">Importar Custom ROM</string>
+    <string name="import_system_image">Importar imagem de sistema</string>
+    <string name="import_boot_image">Importar imagem de boot</string>
+    <string name="create_manual">Criar máquina virtual manualmente</string>
+    <string name="search_files">Procurar arquivos no armazenamento</string>
+    <string name="no_vms">Nenhuma máquina virtual criada</string>
+    <string name="vm_running">Ligada</string>
+    <string name="vm_stopped">Desligada</string>
+    <string name="vm_paused">Suspensa</string>
+    <string name="compatibility_warning">Este dispositivo pode não ter recursos de virtualização suficientes para esta VM.</string>
+</resources>
