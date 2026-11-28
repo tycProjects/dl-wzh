@@ -1,0 +1,6 @@
+{
+  "name": "Memora ViEn",
+  "description": "Bilingual Liquid Glass social photo and video sharing app with private friend circles, 24h stories, and shared albums.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

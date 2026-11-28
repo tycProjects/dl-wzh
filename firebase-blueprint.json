@@ -1,0 +1,431 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account settings and privacy controls stored under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "coverData": { "type": "string" },
+        "defaultAudience": { "type": "string", "enum": ["PUBLIC", "FRIENDS", "SPECIFIC", "PRIVATE"] },
+        "discoverable": { "type": "boolean" },
+        "blockedUids": { "type": "array" },
+        "notifyLikes": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyFriends": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "defaultAudience", "discoverable", "blockedUids", "notifyLikes", "notifyComments", "notifyFriends", "notifyMessages", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Discoverable non-PII public profile card for user search and friend profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "coverData": { "type": "string" },
+        "discoverable": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "discoverable", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique lowercase username reservation mapping handle to uid.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "User-authored photo or video post with audience visibility.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "location": { "type": "string" },
+        "mediaTypes": { "type": "array" },
+        "mediaDataList": { "type": "array" },
+        "mediaLocalUris": { "type": "array" },
+        "mediaFilters": { "type": "array" },
+        "mediaRotations": { "type": "array" },
+        "mediaOriginalIds": { "type": "array" },
+        "audience": { "type": "string", "enum": ["PUBLIC", "FRIENDS", "SPECIFIC", "PRIVATE"] },
+        "allowedUids": { "type": "array" },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "caption", "hashtags", "mediaTypes", "mediaDataList", "mediaLocalUris", "mediaFilters", "mediaRotations", "audience", "allowedUids", "likeCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "PostReaction": {
+      "title": "PostReaction",
+      "description": "User reaction on a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postAuthorId": { "type": "string" },
+        "audience": { "type": "string" },
+        "allowedUids": { "type": "array" },
+        "reaction": { "type": "string", "enum": ["LIKE", "LOVE", "HAHA", "WOW", "SAD"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postAuthorId", "audience", "allowedUids", "reaction", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or threaded reply on a post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "postAuthorId": { "type": "string" },
+        "audience": { "type": "string" },
+        "allowedUids": { "type": "array" },
+        "text": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "mentions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "postAuthorId", "audience", "allowedUids", "text", "mentions", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour ephemeral story item.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO"] },
+        "mediaData": { "type": "string" },
+        "mediaLocalUri": { "type": "string" },
+        "originalMediaId": { "type": "string" },
+        "caption": { "type": "string" },
+        "audience": { "type": "string", "enum": ["PUBLIC", "FRIENDS", "SPECIFIC", "PRIVATE"] },
+        "allowedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAtMillis": { "type": "integer" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "mediaType", "mediaData", "audience", "allowedUids", "createdAt", "expiresAtMillis"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Bidirectional friendship or pending request between two users.",
+      "type": "object",
+      "properties": {
+        "uids": { "type": "array" },
+        "requesterId": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uids", "requesterId", "recipientId", "status", "createdAt", "updatedAt"]
+    },
+    "SharedAlbum": {
+      "title": "SharedAlbum",
+      "description": "Collaborative album where invited friends or invite-code holders can contribute media.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coverData": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "itemCount": { "type": "integer" },
+        "inviteCode": { "type": "string" },
+        "inviteEnabled": { "type": "boolean" },
+        "passwordProtected": { "type": "boolean" },
+        "passwordHash": { "type": "string" },
+        "lastJoinHash": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "memberUids", "itemCount", "createdAt", "updatedAt"]
+    },
+    "AlbumInvite": {
+      "title": "AlbumInvite",
+      "description": "Invite lookup entry mapping an album invite code to its SharedAlbum metadata without exposing password hashes.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string" },
+        "albumId": { "type": "string" },
+        "albumTitle": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "passwordProtected": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "albumId", "albumTitle", "ownerId", "passwordProtected", "active", "createdAt", "updatedAt"]
+    },
+    "AlbumItem": {
+      "title": "AlbumItem",
+      "description": "Media item contributed to a shared album.",
+      "type": "object",
+      "properties": {
+        "albumId": { "type": "string" },
+        "uploaderId": { "type": "string" },
+        "uploaderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO"] },
+        "mediaData": { "type": "string" },
+        "mediaLocalUri": { "type": "string" },
+        "originalMediaId": { "type": "string" },
+        "caption": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["albumId", "uploaderId", "uploaderName", "memberUids", "mediaType", "mediaData", "createdAt"]
+    },
+    "SavedPostRef": {
+      "title": "SavedPostRef",
+      "description": "Bookmark reference to a saved post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "SharedInboxItem": {
+      "title": "SharedInboxItem",
+      "description": "Post shared directly to a friend.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderHandle": { "type": "string" },
+        "postId": { "type": "string" },
+        "postCaption": { "type": "string" },
+        "postThumb": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderId", "senderName", "senderHandle", "postId", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification entry for social interactions.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorAvatar": { "type": "string" },
+        "type": { "type": "string", "enum": ["LIKE", "COMMENT", "MENTION", "FRIEND_REQUEST", "FRIEND_ACCEPTED", "SHARED_POST", "ALBUM_ADD"] },
+        "targetId": { "type": "string" },
+        "previewText": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "targetId", "read", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1-on-1 direct message thread.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Direct message within a conversation.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "sharedPostId": { "type": "string" },
+        "sharedPostThumb": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "senderId", "participantUids", "text", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "Abuse or safety report submitted by a user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetUid", "reason", "createdAt"]
+    },
+    "MusicTrack": {
+      "title": "MusicTrack",
+      "description": "MP3 audio track metadata uploaded by Admin for community listening.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "fileSizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "uploadedByEmail": { "type": "string" },
+        "uploadedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artist", "durationMs", "fileSizeBytes", "chunkCount", "uploadedByEmail", "uploadedByUid", "createdAt", "updatedAt"]
+    },
+    "MusicChunk": {
+      "title": "MusicChunk",
+      "description": "Base64 audio chunk belonging to an MP3 track.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string" }
+      },
+      "required": ["index", "data"]
+    },
+    "OriginalMediaAsset": {
+      "title": "OriginalMediaAsset",
+      "description": "Metadata for uncompressed full-resolution uploaded photo chunks.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "audience": { "type": "string" },
+        "allowedUids": { "type": "array" },
+        "albumId": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "byteSize": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "audience", "allowedUids", "mimeType", "byteSize", "chunkCount", "createdAt"]
+    },
+    "OriginalMediaChunk": {
+      "title": "OriginalMediaChunk",
+      "description": "Base64 chunk of an original uncompressed photo.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string" }
+      },
+      "required": ["index", "data"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only user account settings and privacy preferences."
+    },
+    "/users/{userId}/saved/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPostRef" },
+      "description": "Owner-only saved posts collection."
+    },
+    "/users/{userId}/shared_inbox/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedInboxItem" },
+      "description": "Posts shared directly with the user."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notification center items."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public profile cards for friend discovery."
+    },
+    "/usernames/{handle}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique @username reservations."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Photo and video posts with granular audience permissions."
+    },
+    "/posts/{postId}/reactions/{reactionUid}": {
+      "schema": { "$ref": "#/entities/PostReaction" },
+      "description": "Per-user emoji reactions on a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments and threaded replies on a post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour ephemeral stories."
+    },
+    "/friendships/{pairId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friend requests and accepted connections."
+    },
+    "/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/SharedAlbum" },
+      "description": "Shared collaborative albums."
+    },
+    "/albums/{albumId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/AlbumItem" },
+      "description": "Media items inside a shared album."
+    },
+    "/album_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/AlbumInvite" },
+      "description": "Invite lookup codes for joining shared albums."
+    },
+    "/conversations/{threadId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct messaging threads."
+    },
+    "/conversations/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Direct messages inside a thread."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "User safety reports."
+    },
+    "/music_tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/MusicTrack" },
+      "description": "MP3 music tracks uploaded by Admin and playable by all signed-in users."
+    },
+    "/music_tracks/{trackId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MusicChunk" },
+      "description": "Chunked base64 audio payloads for MP3 playback."
+    },
+    "/original_media/{assetId}": {
+      "schema": { "$ref": "#/entities/OriginalMediaAsset" },
+      "description": "Metadata and audience rules for uncompressed full-resolution photos."
+    },
+    "/original_media/{assetId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/OriginalMediaChunk" },
+      "description": "Chunked original photo payloads."
+    }
+  }
+}
