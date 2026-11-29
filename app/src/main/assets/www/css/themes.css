@@ -1,0 +1,52 @@
+:root,
+html[data-theme="liquid_dark"] {
+  --bg-primary: #080B13;
+  --bg-secondary: #101827;
+  --glass-surface: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.19);
+  --accent-primary: #83CFFF;
+  --accent-secondary: #A9A4FF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A9B2C2;
+  --success: #58D6A0;
+  --danger: #FF687D;
+}
+
+html[data-theme="liquid_light"] {
+  --bg-primary: #EAF1FA;
+  --bg-secondary: #F7FAFF;
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(16, 24, 39, 0.14);
+  --accent-primary: #2563EB;
+  --accent-secondary: #7C3AED;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --success: #059669;
+  --danger: #DC2626;
+}
+
+html[data-theme="midnight_blue"] {
+  --bg-primary: #060D1F;
+  --bg-secondary: #0D1B38;
+  --glass-surface: rgba(131, 207, 255, 0.10);
+  --glass-border: rgba(131, 207, 255, 0.24);
+  --accent-primary: #60A5FA;
+  --accent-secondary: #38BDF8;
+  --text-primary: #F0F9FF;
+  --text-secondary: #93C5FD;
+  --success: #34D399;
+  --danger: #FB7185;
+}
+
+html[data-theme="aurora_purple"] {
+  --bg-primary: #0B0716;
+  --bg-secondary: #18102E;
+  --glass-surface: rgba(169, 164, 255, 0.11);
+  --glass-border: rgba(196, 181, 253, 0.25);
+  --accent-primary: #C084FC;
+  --accent-secondary: #83CFFF;
+  --text-primary: #FAF5FF;
+  --text-secondary: #C4B5FD;
+  --success: #58D6A0;
+  --danger: #FF687D;
+}

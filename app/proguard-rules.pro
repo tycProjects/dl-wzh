@@ -1,0 +1,2 @@
+-keep class com.vexora.chat.WebAppBridge { *; }
+-keepattributes *Annotation*

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid_dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VEXORA CHAT</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/liquid-glass.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Subtle Animated Ambient Background Particles -->
+  <canvas id="ambientParticlesCanvas" class="ambient-particles" aria-hidden="true"></canvas>
+
+  <!-- Splash Screen (Shown during initialization) -->
+  <section id="splashScreen" class="splash-screen">
+    <div class="glass-sphere">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </div>
+    <h1 class="splash-title">VEXORA CHAT</h1>
+    <p class="splash-sub" id="splashStatus">Menginisialisasi koneksi &amp; ruang kaca...</p>
+    <div class="splash-loader-bar"><div class="splash-loader-fill" id="splashProgress"></div></div>
+  </section>
+
+  <!-- Onboarding Screen -->
+  <section id="onboardingScreen" class="screen-view" style="display: none;">
+    <div class="glass-card onboarding-card">
+      <div class="onboarding-step-badge" id="onboardingStepBadge">Langkah 1 / 5</div>
+      <h2 id="onboardingTitle">Selamat datang di VEXORA</h2>
+      <p id="onboardingDesc" class="text-muted">Komunikasi real-time berbalut desain Liquid Glass yang ringan dan responsif.</p>
+      <div class="onboarding-dots" id="onboardingDots"></div>
+      <div class="onboarding-actions">
+        <button type="button" class="glass-btn glass-btn--ghost" id="skipOnboardingBtn">Lewati</button>
+        <button type="button" class="glass-btn glass-btn--primary" id="nextOnboardingBtn">Mulai</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phone OTP Authentication Screen -->
+  <section id="authScreen" class="screen-view" style="display: none;">
+    <div class="glass-card auth-card">
+      <h2>Verifikasi Nomor Telepon</h2>
+      <p class="text-muted">Masuk atau daftar menggunakan nomor telepon aktif dan kode OTP.</p>
+
+      <div id="otpPhoneStep">
+        <div class="field-group">
+          <label for="countryCodeSelect">Kode Negara</label>
+          <select id="countryCodeSelect" class="glass-input">
+            <option value="+62">Indonesia (+62)</option>
+            <option value="+60">Malaysia (+60)</option>
+            <option value="+65">Singapore (+65)</option>
+            <option value="+1">United States (+1)</option>
+            <option value="+44">United Kingdom (+44)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="phoneNumberInput">Nomor Telepon</label>
+          <input type="tel" id="phoneNumberInput" class="glass-input" placeholder="81234567890" autocomplete="tel" />
+        </div>
+        <div class="form-error" id="authErrorMsg"></div>
+        <button type="button" class="glass-btn glass-btn--primary full-w" id="sendOtpBtn">Kirim Kode OTP</button>
+      </div>
+
+      <div id="otpVerifyStep" style="display: none;">
+        <p class="text-muted" id="otpSentInfo">Kode OTP dikirim ke nomor Anda.</p>
+        <div class="field-group">
+          <label for="otpCodeInput">Masukkan Kode OTP (6 digit)</label>
+          <input type="text" id="otpCodeInput" class="glass-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+        </div>
+        <div class="form-error" id="otpVerifyErrorMsg"></div>
+        <div class="row-gap">
+          <button type="button" class="glass-btn glass-btn--ghost" id="backToPhoneBtn">Ubah Nomor</button>
+          <button type="button" class="glass-btn glass-btn--primary" id="verifyOtpBtn">Verifikasi OTP</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div id="mainAppShell" class="app-shell" style="display: none;">
+    <!-- Top Liquid Glass Header -->
+    <header class="glass-header">
+      <div class="header-left">
+        <span class="brand-wordmark">VEXORA</span>
+        <span class="conn-pill" id="connectionIndicator">
+          <span class="conn-dot"></span>
+          <span id="connectionLabel">Menghubungkan...</span>
+        </span>
+      </div>
+      <div class="header-clock" id="liveClock24h">00:00</div>
+      <div class="header-actions">
+        <button type="button" class="icon-glass-btn" id="headerCameraBtn" title="Kamera &amp; Status" aria-label="Kamera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        </button>
+        <button type="button" class="icon-glass-btn" id="headerSearchBtn" title="Pencarian Global" aria-label="Pencarian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button type="button" class="icon-glass-btn" id="headerSettingsBtn" title="Pengaturan" aria-label="Pengaturan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <button type="button" class="avatar-mini-btn" id="headerProfileBtn" aria-label="Profil">VX</button>
+      </div>
+    </header>
+
+    <!-- Tab 1: Home (Chats + Status Strip) -->
+    <main id="tabChats" class="tab-panel is-active">
+      <div class="status-strip-wrap">
+        <div class="status-strip" id="statusStripList"></div>
+      </div>
+
+      <div class="chat-filter-bar">
+        <button type="button" class="chip-btn is-active" data-chat-filter="all">Semua</button>
+        <button type="button" class="chip-btn" data-chat-filter="unread">Belum Dibaca</button>
+        <button type="button" class="chip-btn" data-chat-filter="groups">Grup</button>
+        <button type="button" class="chip-btn" data-chat-filter="archived">Arsip</button>
+      </div>
+
+      <div id="conversationList" class="conversation-list"></div>
+
+      <button type="button" class="fab-glass" id="newChatFab" title="Percakapan Baru" aria-label="Percakapan Baru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+    </main>
+
+    <!-- Tab 2: Calls & Contacts -->
+    <main id="tabCalls" class="tab-panel">
+      <div class="glass-card">
+        <div class="section-row">
+          <h3>Kontak &amp; Pencarian</h3>
+          <button type="button" class="glass-btn glass-btn--sm glass-btn--primary" id="addContactModalBtn">+ Kontak</button>
+        </div>
+        <input type="search" id="globalSearchInput" class="glass-input" placeholder="Cari nama, nomor, pesan, grup, atau media..." />
+        <div id="contactsListContainer" class="mt-12"></div>
+      </div>
+    </main>
+
+    <!-- Tab 3: Profile & Settings -->
+    <main id="tabSettings" class="tab-panel">
+      <div id="profileAndSettingsContainer"></div>
+    </main>
+
+    <!-- Active Chat Conversation Drawer/View -->
+    <section id="activeChatView" class="chat-room" style="display: none;">
+      <div class="chat-room__header glass-header">
+        <button type="button" class="icon-glass-btn" id="closeChatRoomBtn" aria-label="Kembali">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <div class="chat-room__peer">
+          <strong id="chatRoomTitle">Percakapan</strong>
+          <span id="chatRoomSubtitle" class="text-muted">Online</span>
+        </div>
+        <div class="row-gap">
+          <button type="button" class="icon-glass-btn" id="startVoiceCallBtn" title="Panggilan Suara" aria-label="Panggilan Suara">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </button>
+          <button type="button" class="icon-glass-btn" id="startVideoCallBtn" title="Panggilan Video" aria-label="Panggilan Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="messagesTimeline" class="messages-timeline"></div>
+
+      <div id="replyPreviewBanner" class="reply-banner" style="display: none;">
+        <span id="replyPreviewText"></span>
+        <button type="button" id="cancelReplyBtn">&times;</button>
+      </div>
+
+      <div id="stickerPickerDrawer" class="sticker-drawer" style="display: none;"></div>
+
+      <form id="messageComposerForm" class="message-composer">
+        <button type="button" class="icon-glass-btn" id="stickerToggleBtn" title="Stiker" aria-label="Stiker">☺</button>
+        <label class="icon-glass-btn" title="Lampiran" aria-label="Lampiran" style="cursor:pointer;">
+          +
+          <input type="file" id="mediaFileInput" accept="image/*,video/*,audio/*,application/pdf" hidden />
+        </label>
+        <input type="text" id="messageTextInput" class="glass-input" placeholder="Ketik pesan..." autocomplete="off" />
+        <button type="button" class="icon-glass-btn" id="voiceRecordBtn" title="Tahan untuk merekam suara" aria-label="Rekam Suara">🎙</button>
+        <button type="submit" class="glass-btn glass-btn--primary" id="sendMessageBtn">Kirim</button>
+      </form>
+    </section>
+
+    <!-- WebRTC Voice / Video Call Overlay -->
+    <section id="callOverlay" class="call-overlay" style="display: none;">
+      <div class="call-video-stage">
+        <video id="remoteVideoEl" autoplay playsinline></video>
+        <video id="localVideoEl" autoplay muted playsinline></video>
+      </div>
+      <div class="call-hud glass-card">
+        <h3 id="callPeerName">Panggilan</h3>
+        <p id="callStatusLabel" class="text-muted">Menghubungkan...</p>
+        <p id="callTimerLabel">00:00</p>
+        <div class="call-controls">
+          <button type="button" class="glass-btn" id="toggleMuteCallBtn">Mute</button>
+          <button type="button" class="glass-btn" id="toggleCameraCallBtn">Kamera</button>
+          <button type="button" class="glass-btn" id="switchCameraCallBtn">Ganti Kamera</button>
+          <button type="button" class="glass-btn glass-btn--danger" id="endCallBtn">Tutup</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Translucent Bottom Navigation -->
+    <nav class="glass-bottom-nav" aria-label="Navigasi VEXORA">
+      <button type="button" class="bnav-btn is-active" data-tab="tabChats">
+        <span>Pesan</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="tabCalls">
+        <span>Kontak</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="tabSettings">
+        <span>Profil &amp; Setelan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="vexoraToastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Modular ES6+ Frontend Entry -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

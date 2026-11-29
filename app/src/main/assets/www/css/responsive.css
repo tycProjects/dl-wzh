@@ -1,0 +1,86 @@
+.screen-view {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.onboarding-card,
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.onboarding-dots {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.onboarding-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.status-strip-wrap {
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.status-strip {
+  display: flex;
+  gap: 12px;
+}
+
+.chat-filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.chip-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-btn.is-active {
+  background: var(--accent-primary);
+  color: #080B13;
+  border-color: transparent;
+}
+
+.sticker-drawer {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border);
+}
+
+.reply-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(131, 207, 255, 0.12);
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+}
+
+.call-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}

@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.VexoraChat" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#080B13</item>
+        <item name="android:navigationBarColor">#080B13</item>
+    </style>
+</resources>
