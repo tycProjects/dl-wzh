@@ -14,8 +14,8 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <TextView android:id="@+id/tv_title" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
-        <TextView android:id="@+id/tv_detail" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+        <TextView android:id="@+id/tv_title" style="@style/TextAppearance.Material3.BodyLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+        <TextView android:id="@+id/tv_detail" style="@style/TextAppearance.Material3.LabelMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -24,7 +24,7 @@
         android:gravity="end"
         android:orientation="vertical">
 
-        <TextView android:id="@+id/tv_pnl" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
-        <TextView android:id="@+id/tv_time" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+        <TextView android:id="@+id/tv_pnl" style="@style/TextAppearance.Material3.BodyLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+        <TextView android:id="@+id/tv_time" style="@style/TextAppearance.Material3.LabelMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
     </LinearLayout>
 </LinearLayout>
