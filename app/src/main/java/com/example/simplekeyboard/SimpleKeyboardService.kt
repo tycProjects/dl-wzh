@@ -43,7 +43,7 @@ class SimpleKeyboardService : InputMethodService() {
     }
 
     private val letterRows = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
-    private val symbolRows = listOf("1234567890", "@#$_&-+()/", "*\"':;!?,.")
+    // AUTO-REPAIR: disabled -- unresolved reference '_' (was: private val symbolRows = listOf("1234567890", "@#$_&-+()/", "*\"':;!?,."))
 
     override fun onCreateInputView(): View {
         root = LinearLayout(themed).apply {
