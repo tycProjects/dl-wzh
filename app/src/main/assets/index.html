@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>RYUXIE CORNER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe600"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--acc:#ff5a1f;--bg:#120d0b;--card:#1d1613;--card2:#271d18;--tx:#f4ece8;--mut:#a08f87;--line:#3a2a22;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;font-weight:500;letter-spacing:-.01em}
+body{max-width:480px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(96px + env(safe-area-inset-bottom,0px))}
+:root{--fd:'Exo 2','Rajdhani','SF Pro Display',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+h2,h3{margin:0;font-weight:500;font-family:var(--fd);letter-spacing:.02em}
+h1,h2,.clock,.stat b,#splash h2{font-family:var(--fd);font-style:italic;font-weight:300;letter-spacing:.06em;
+ background:linear-gradient(180deg,#fff 0%,#e6e8ee 38%,#8d93a0 50%,#dfe2ea 62%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 0 #000a) drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 45%,transparent))}
+.stat b{font-weight:200;font-size:30px}
+.clock{font-weight:200}
+nav button{white-space:nowrap;padding:10px 12px;font-family:var(--fd);font-weight:500;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.mut{color:var(--mut);font-size:13px}
+button,input,select{font:inherit;color:var(--tx)}
+button{background:var(--acc);border:0;border-radius:12px;padding:10px 14px;color:#fff;cursor:pointer}
+button.g{background:var(--card2);border:1px solid var(--line)}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card2);margin:6px 0}
+input[type=color]{height:46px;padding:3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat b{font-size:26px;display:block;margin:4px 0}
+.bar{height:5px;background:#000;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .6s}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#000c;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:30px;padding:6px}
+nav button{background:none;color:var(--mut);padding:10px 14px;border-radius:24px;font-size:13px}
+nav button.on{background:var(--acc);color:#fff}
+.banner{border-radius:20px;padding:18px;background:linear-gradient(135deg,#3b1d10,#1d1613 70%);border:1px solid var(--line);position:relative;overflow:hidden}
+.banner h1{margin:0;font-size:30px;line-height:1}
+.game{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-weight:800}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sw i{width:30px;height:30px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
+.tg{width:50px;height:28px;border-radius:14px;background:#000;border:1px solid var(--line);position:relative;flex:none;padding:0}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}
+.tg.on{background:var(--acc)}.tg.on::after{left:25px;background:#fff}
+#splash{position:fixed;inset:0;background:#000;z-index:99;display:grid;place-items:center;text-align:center}
+#splash svg{width:230px;filter:drop-shadow(0 0 14px var(--acc))}
+#splash path{stroke-dasharray:700;stroke-dashoffset:700;animation:dr 3s ease forwards}
+#splash .core{fill-opacity:0;animation:fl 1s 2.4s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fl{to{fill-opacity:1}}
+#splash h2{letter-spacing:.3em;font-size:18px;margin-top:10px;opacity:0;animation:fl 1s 1.8s forwards}
+.pb{width:200px;height:3px;background:#222;margin:22px auto 0;border-radius:3px;overflow:hidden}.pb i{display:block;height:100%;background:var(--acc);animation:pg 5s linear forwards}
+@keyframes pg{from{width:0}to{width:100%}}
+#cross,#hud{position:fixed;z-index:50}
+#cross{left:50%;top:40%;pointer-events:none}
+#hud{right:10px;top:90px;background:#000c;border:1px solid var(--acc);border-radius:12px;padding:8px 10px;font-size:12px;touch-action:none;min-width:120px}
+.hide{display:none!important}
+.chip{display:inline-block;padding:8px 14px;border-radius:20px;background:var(--card2);border:1px solid var(--line);margin:0 6px 6px 0;font-size:13px}
+
+/* ===== NEUBRUTALISM: latar kuning, kartu hitam, teks kuning ===== */
+:root{--bg:#ffe600;--card:#111;--card2:#1e1e1e;--tx:#ffe600;--mut:#d9c400;--line:#000;--acc:#ff4fa3;--fd:'Space Grotesk','SF Pro Display',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+html,body{background:var(--bg);color:#000;font-weight:600;letter-spacing:0}
+.card,.banner,.game{background:var(--card);color:var(--tx);border:3px solid #000;border-radius:14px;box-shadow:6px 6px 0 #000}
+.banner{background:var(--card);box-shadow:8px 8px 0 var(--acc)}
+h1,h2,h3,.clock,.stat b,#splash h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--tx);-webkit-text-fill-color:var(--tx);filter:none;font-family:var(--fd);font-style:normal;letter-spacing:-.01em}
+h1{font-weight:700;font-size:36px}h2,h3{font-weight:700}.clock{font-weight:700}.stat b{font-weight:700;font-size:28px}
+.stat{background:#000;border:2px solid var(--tx);border-radius:10px;box-shadow:4px 4px 0 var(--acc)}
+.mut{color:var(--mut)}
+button{background:var(--acc);color:#000;border:3px solid #000;border-radius:10px;box-shadow:3px 3px 0 var(--tx);font-family:var(--fd);font-weight:700}
+button:active{transform:translate(3px,3px);box-shadow:none}
+button.g{background:#000;color:var(--tx);border:3px solid var(--tx);box-shadow:3px 3px 0 var(--acc)}
+input,select{background:#000;color:var(--tx);border:3px solid var(--tx);border-radius:10px;font-weight:600}
+input[type=range]{padding:0;border:0;accent-color:var(--acc)}
+.row{border-bottom:2px dashed #ffe60066}
+.bar{height:12px;background:#000;border:2px solid var(--tx);border-radius:0}.bar i{background:var(--acc)}
+nav{background:#000;border:3px solid #000;border-radius:14px;box-shadow:5px 5px 0 var(--acc);backdrop-filter:none}
+nav button{background:none;color:var(--tx);border:0;box-shadow:none;border-radius:10px;font-family:var(--fd);font-weight:700}
+nav button.on{background:var(--tx);color:#000}
+button.tg{background:#000;border:3px solid var(--tx);box-shadow:none;border-radius:16px;padding:0}
+.tg::after{background:var(--tx)}.tg.on{background:var(--acc)}.tg.on::after{background:#000}
+.chip{background:#000;color:var(--tx);border:3px solid #000;border-radius:10px;box-shadow:3px 3px 0 var(--acc);font-weight:700}
+.ic{flex:none;background:var(--acc);color:#000;border:3px solid #000;border-radius:10px}
+.sw i{border:3px solid #fff}
+#hud{background:#000;color:var(--tx);border:3px solid var(--tx);border-radius:10px;box-shadow:4px 4px 0 var(--acc)}
+#splash{background:#000}#splash path{stroke:#ffe600}#splash .core{fill:#ff4fa3}#splash svg{filter:none}
+.pb{background:#333;border-radius:0}.pb i{background:var(--tx)}
+</style></head><body>
+<div id="splash"><div>
+<svg viewBox="0 0 200 120"><g fill="none" stroke="#ff5a1f" stroke-width="3" stroke-linejoin="round"><path d="M100 8 L128 40 L196 20 L150 70 L100 112 L50 70 L4 20 L72 40 Z"/><path class="core" fill="#ff5a1f" d="M100 32 L116 58 L100 86 L84 58 Z"/></g></svg>
+<h2>RYU DEV CORNER</h2><div class="pb"><i></i></div></div></div>
+<div id="app"></div>
+<div id="cross" class="hide"></div>
+<div id="hud" class="hide"></div>
+<script>
+const $=s=>document.querySelector(s),S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},G=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const OWNER={u:'RYUxCORNER',p:'RYUxCORNER'}; // GANTI sebelum dipakai publik. Demo: login hanya di perangkat ini.
+let users=G('users',[]),me=null,tab='profile',sub='info';
+const cfg=Object.assign({acc:'#ff4fa3',name:'',level:3,size:44,color:'#ff5a1f',style:'plus',cross:false,hud:false,sens:'Samsung'},G('cfg',{}));
+let games=G('games',[]).map(g=>typeof g==='string'?{n:g,p:''}:g);
+const phones={Samsung:[95,88,80,70,60,45],Xiaomi:[98,92,85,75,62,50],Oppo:[96,90,82,72,58,44],Vivo:[97,91,84,73,61,47],Realme:[95,89,83,71,60,46],Infinix:[99,93,86,77,64,52],iPhone:[90,85,78,68,55,42]};
+const lbl=['General','Red Dot','2x','4x','AWM','Sniper'];
+const save=()=>S('cfg',cfg);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function theme(){}
+function purge(){users=users.filter(u=>!u.exp||u.exp>Date.now());S('users',users)}
+function err(m){$('#err').textContent=m}
+function auth(){$('#app').innerHTML=`<div class="banner" style="margin-top:30px"><div class="mut">Selamat datang di</div><h1>RYUXIE CORNER</h1><div class="mut" style="margin-top:6px">by RYU DEV CORNER</div></div>
+<div class="card"><p class="mut">Username</p><input id="u" autocomplete="username"><p class="mut">Password</p><input id="p" type="password" autocomplete="current-password">
+<div id="err" class="mut" style="color:#ff6b6b"></div>
+<button style="width:100%;margin-top:8px" onclick="login()">Login</button>
+<button class="g" style="width:100%;margin-top:8px" onclick="create()">Buat akun gratis 24 jam</button>
+<button class="g" style="width:100%;margin-top:8px" onclick="err('Login Google butuh server (Firebase). Lihat README.')">Login dengan Google</button></div>`}
+function login(){const u=$('#u').value.trim(),p=$('#p').value;purge();
+ if(u===OWNER.u&&p===OWNER.p)me={u,role:'owner'};else{if(!users.find(x=>x.u===u&&x.p===p))return err('Username atau password salah.');me={u,role:'user'}}
+ render()}
+function create(){const u=$('#u').value.trim(),p=$('#p').value;purge();
+ if(!u||p.length<4)return err('Isi username dan password (min. 4 karakter).');
+ if(u===OWNER.u||users.some(x=>x.u===u))return err('Username sudah dipakai.');
+ users.push({u,p,exp:Date.now()+864e5});S('users',users);me={u,role:'user'};render()}
+function render(){if(!me)return auth();theme();
+ const T=[['profile','Profile'],['home','Home'],['labs','Game-Labs'],['more','Menu']];
+ $('#app').innerHTML=`<div id="view"></div><nav>${T.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('')}</nav>`;
+ V[tab]();drawCross();hud()}
+const tg=(on,fn)=>`<button class="tg ${on?'on':''}" onclick="${fn}"></button>`;
+const V={
+profile(){$('#view').innerHTML=`<div class="banner"><div class="mut">Profile</div><h1>${esc(cfg.name||me.u)}</h1><div class="mut" style="margin-top:8px">Level ${cfg.level} / 99 &nbsp; ${me.role==='owner'?'OWNER':'USER'}</div></div>
+ <div class="card"><h3>Pemantauan Real-time</h3><div class="grid" style="margin-top:10px">
+ <div class="stat"><span class="mut">RAM</span><b id="mR">-</b><div class="bar"><i id="bR"></i></div></div>
+ <div class="stat"><span class="mut">Penyimpanan</span><b id="mS">-</b><div class="bar"><i id="bS"></i></div></div>
+ <div class="stat"><span class="mut">CPU (beban)</span><b id="mC">-</b><div class="bar"><i id="bC"></i></div></div>
+ <div class="stat"><span class="mut">Jaringan</span><b id="mN">-</b><div class="bar"><i id="bN"></i></div></div></div>
+ <p class="mut" id="mI"></p></div>
+ <div class="card"><h3>Pengaturan</h3><p class="mut">Ubah nama</p><input id="nn" value="${esc(cfg.name)}"><button onclick="cfg.name=$('#nn').value;save();render()">Simpan nama</button>
+ <p class="mut">Ubah level (1-99)</p><input id="lv" type="number" min="1" max="99" value="${cfg.level}"><button onclick="cfg.level=Math.max(1,Math.min(99,+$('#lv').value||1));save();render()">Simpan level</button>
+  ${me.role==='user'?`<p class="mut">Ubah password</p><input id="np" type="password"><button class="g" onclick="chPw()">Simpan password</button>`:''}
+ <button class="g" style="width:100%;margin-top:12px" onclick="me=null;render()">Logout</button></div>`},
+home(){$('#view').innerHTML=`<div class="banner"><h1>RYUXIE<br>CORNER</h1><div class="mut" style="margin-top:8px">v1.7.8 uji coba &nbsp; RYU DEV CORNER</div></div>
+ <div class="card"><h3>APLIKASI (${games.length})</h3><p class="mut">Tambahkan aplikasi dari HP kamu, lalu buka dari sini.</p>
+ <button style="width:100%" onclick="pickApp()">Tambah aplikasi</button>
+ ${games.map((g,i)=>`<div class="game"><div class="ic">${esc((g.n||'?')[0]).toUpperCase()}</div><div style="flex:1">${esc(g.n)}<div class="mut">${g.p?esc(g.p):'manual'}</div></div><button class="g" onclick="openG(${i})">Buka</button><button class="g" onclick="delG(${i})">Hapus</button></div>`).join('')||'<p class="mut">Belum ada aplikasi.</p>'}</div>`},
+labs(){const b=phones[cfg.sens];$('#view').innerHTML=`<div class="card"><h3>Game-Labs</h3><div class="row"><span>Crosshair<div class="mut">Mengambang, bisa digeser</div></span>${tg(cfg.cross,"cfg.cross=!cfg.cross;save();render()")}</div>
+ <p class="mut">Warna crosshair</p><div class="sw">${['#ffffff','#ff1744','#ff9100','#ffea00','#00e676','#00e5ff','#d500f9'].map(c=>`<i style="background:${c}" onclick="cfg.color='${c}';save();drawCross()"></i>`).join('')}<input type="color" style="width:46px;margin:0" value="${cfg.color}" oninput="cfg.color=this.value;save();drawCross()"></div>
+ <p class="mut">Ukuran</p><input type="range" min="20" max="100" value="${cfg.size}" oninput="cfg.size=+this.value;save();drawCross()">
+ <p class="mut">Bentuk</p><div>${['plus','dot','circle','x'].map(s=>`<span class="chip" style="${cfg.style===s?'background:var(--tx);color:#000':''}" onclick="cfg.style='${s}';save();render()">${s}</span>`).join('')}</div>
+ <div class="row"><span>Monitor Sesi (HUD RAM/CPU/Jaringan)</span>${tg(cfg.hud,"cfg.hud=!cfg.hud;save();render()")}</div>
+ <div class="row"><span>Tampilkan HUD di jendela terpisah<div class="mut">Chrome desktop (PiP)</div></span><button class="g" onclick="pip()">Buka</button></div></div>
+ <div class="card"><h3>Sensitivitas HP</h3><select onchange="cfg.sens=this.value;save();render()">${Object.keys(phones).map(p=>`<option ${p===cfg.sens?'selected':''}>${p}</option>`).join('')}</select>
+ ${b.map((v,i)=>`<div class="row"><span>${lbl[i]}</span><b>${v}</b></div>`).join('')}<p class="mut">Angka awal, sesuaikan sendiri.</p></div>`},
+more(){const s=['info','chat'].concat(me.role==='owner'?['owner']:[]);$('#view').innerHTML=`<div style="margin-top:6px">${s.map(x=>`<span class="chip" style="${sub===x?'background:var(--tx);color:#000':''}" onclick="sub='${x}';render()">${x==='info'?'Informasi':x==='chat'?'Chat Admin':'Owner'}</span>`).join('')}</div><div id="sv"></div>`;SV[sub]()}};
+const SV={
+info(){const t=[['Subuh','04:34'],['Dzuhur','11:52'],['Ashar','15:14'],['Maghrib','18:01'],['Isya','19:12']];
+ $('#sv').innerHTML=`<div class="card"><div style="font-size:44px;font-weight:700" id="clk"></div><div class="mut" id="dt"></div></div>
+ <div class="card"><h3>Jadwal Sholat</h3>${t.map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}<p class="mut">Perkiraan, bukan jadwal resmi.</p></div>
+ <div class="card"><h3>Perkenalkan</h3><p>Saya RYUXI, 18+, asal Lampung. Bantu support saya agar berkembang lebih mewah melampaui istana.</p>
+ <p class="mut">Versi 1.7.8 (uji coba). Error? Lapor ke abduluyee@gmail.com</p>
+ <p><a style="color:var(--acc)" href="https://whatsapp.com/channel/0029VbE3q1p1iUxQeW865c3x" target="_blank" rel="noopener">Saluran resmi RYUXIE CORNER</a></p><p class="mut">TikTok developer: @akbar positif</p></div>`;tick()},
+chat(){const m=G('chat',[]).filter(x=>me.role==='owner'||x.from===me.u||x.to===me.u);
+ $('#sv').innerHTML=`<div class="card"><h3>Chat Admin / Owner</h3>${m.map(x=>`<div class="row"><span><b>${esc(x.from)}</b>: ${esc(x.t)}</span></div>`).join('')||'<p class="mut">Belum ada pesan.</p>'}
+ ${me.role==='owner'?'<input id="to" placeholder="Balas ke username">':''}<input id="mt" placeholder="Tulis pesan"><button onclick="send()">Kirim</button></div>`},
+owner(){purge();$('#sv').innerHTML=`<div class="card"><h3>Created Account</h3><input id="au" placeholder="Username"><input id="ap" placeholder="Password"><input id="ad" type="number" min="1" value="1" placeholder="Waktu akun (hari)"><button onclick="ownAdd()">Add account</button></div>
+ <div class="card"><h3>Daftar akun</h3>${users.map(x=>`<div class="row"><span>${esc(x.u)}<div class="mut">habis ${new Date(x.exp).toLocaleString('id-ID')}</div></span><button class="g" onclick="delU('${esc(x.u)}')">Delete</button></div>`).join('')||'<p class="mut">Belum ada akun.</p>'}</div>`}};
+function ownAdd(){const u=$('#au').value.trim(),p=$('#ap').value,d=+$('#ad').value||1;if(!u||!p||users.some(x=>x.u===u))return;users.push({u,p,exp:Date.now()+d*864e5});S('users',users);render()}
+function delU(u){users=users.filter(x=>x.u!==u);S('users',users);render()}
+function chPw(){const p=$('#np').value,f=users.find(x=>x.u===me.u);if(p.length<4||!f)return;f.p=p;S('users',users);render()}
+function send(){const t=$('#mt').value.trim();if(!t)return;const m=G('chat',[]),to=me.role==='owner'?$('#to').value:OWNER.u;m.push({from:me.u,to,t});S('chat',m);render()}
+function delG(i){games.splice(i,1);S('games',games);render()}
+function openG(i){const g=games[i];if(window.Android&&Android.launchPkg(g.p||'',g.n))return;alert('Membuka aplikasi hanya bisa di APK Android.')}
+function addApp(el){const p=el.dataset.p,n=el.dataset.n;if(!games.some(g=>g.p===p&&g.n===n)){games.push({n,p});S('games',games)}const k=$('#pk');if(k)k.remove();render()}
+function pickApp(){
+ if(!window.Android){const n=prompt('Nama aplikasi (versi web). Daftar aplikasi HP hanya ada di APK Android.');if(n&&n.trim()){games.push({n:n.trim(),p:''});S('games',games);render()}return}
+ let L=[];try{L=JSON.parse(Android.apps())}catch(e){}
+ const d=document.createElement('div');d.id='pk';d.style.cssText='position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;padding:14px;max-width:480px;margin:auto';
+ const draw=q=>{d.innerHTML=`<div class="card"><h3>Pilih aplikasi (${L.length})</h3><input id="pq" placeholder="Cari aplikasi" value="${esc(q)}"><button class="g" style="width:100%" onclick="$('#pk').remove()">Tutup</button></div>`+L.filter(a=>!q||a.n.toLowerCase().includes(q.toLowerCase())).map(a=>`<div class="game" data-p="${esc(a.p)}" data-n="${esc(a.n)}" onclick="addApp(this)"><div class="ic">${esc((a.n||'?')[0]).toUpperCase()}</div><div style="flex:1">${esc(a.n)}<div class="mut">${esc(a.p)}</div></div></div>`).join('');
+  const e=d.querySelector('#pq');e.oninput=()=>{const v=e.value;draw(v);const x=d.querySelector('#pq');x.focus();x.setSelectionRange(v.length,v.length)}};
+ draw('');document.body.append(d)}
+function tick(){const c=$('#clk');if(!c)return;const d=new Date();c.textContent=d.toLocaleTimeString('id-ID');$('#dt').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});setTimeout(tick,1000)}
+function ov(){if(window.Android)Android.overlay(cfg.cross,cfg.color,cfg.size,cfg.style,cfg.hud)}
+function drawCross(){if(window.Android){$('#cross').classList.add('hide');ov();return}const e=$('#cross');e.classList.toggle('hide',!cfg.cross);if(!cfg.cross)return;const c=cfg.color,s=cfg.size;let h='';
+ if(cfg.style==='plus')h=`<path d="M22 2v14M22 28v14M2 22h14M28 22h14" stroke="${c}" stroke-width="3"/>`;
+ if(cfg.style==='dot')h=`<circle cx="22" cy="22" r="4" fill="${c}"/>`;
+ if(cfg.style==='circle')h=`<circle cx="22" cy="22" r="14" fill="none" stroke="${c}" stroke-width="3"/><circle cx="22" cy="22" r="2" fill="${c}"/>`;
+ if(cfg.style==='x')h=`<path d="M8 8l10 10M26 26l10 10M36 8L26 18M18 26L8 36" stroke="${c}" stroke-width="3"/>`;
+ e.style.width=e.style.height=s+'px';e.style.marginLeft=e.style.marginTop=-s/2+'px';e.innerHTML=`<svg viewBox="0 0 44 44" width="100%" height="100%">${h}</svg>`}
+// ===== Monitor =====
+let cpu=0,last=performance.now();
+setInterval(()=>{const n=performance.now(),lag=Math.max(0,n-last-500);last=n;cpu=Math.min(99,Math.round(lag/5+Math.random()*3))},500);
+let M={ram:0,st:0,net:'-',rtt:0};
+function native(){try{const j=JSON.parse(Android.stats());const t=(i,v)=>{const a=$('#'+i);if(a)a.textContent=v},b=(i,w)=>{const a=$('#'+i);if(a)a.style.width=Math.min(100,w)+'%'};
+ t('mR',j.ram+'%');b('bR',j.ram);t('mS',j.st+'%');b('bS',j.st);t('mC',j.cpu<0?'-':j.cpu+'%');b('bC',Math.max(0,j.cpu));t('mN',j.net+' KB/s');b('bN',j.net/20);t('mI',j.cores+' core, data langsung dari perangkat')}catch(e){}}
+async function poll(){if(window.Android){native();return}const pm=performance.memory;
+ if(pm)M.ram=Math.round(pm.usedJSHeapSize/pm.jsHeapSizeLimit*100);else M.ram=0;
+ try{const e=await navigator.storage.estimate();M.st=Math.round(e.usage/e.quota*1000)/10;M.stq=Math.round(e.quota/1e9)}catch(x){}
+ const c=navigator.connection;if(c){M.net=c.downlink+' Mbps';M.rtt=c.rtt;M.t=c.effectiveType}else M.net=navigator.onLine?'Online':'Offline';
+ const set=(i,t,w)=>{const a=$('#'+i);if(a)a.textContent=t};
+ const bar=(i,w)=>{const a=$('#'+i);if(a)a.style.width=Math.min(100,w)+'%'};
+ set('mR',pm?M.ram+'%':(navigator.deviceMemory||'?')+' GB');bar('bR',M.ram);
+ set('mS',(M.st||0)+'%');bar('bS',M.st||0);
+ set('mC',cpu+'%');bar('bC',cpu);
+ set('mN',M.net);bar('bN',(parseFloat(M.net)||0)*5);
+ set('mI',`${navigator.hardwareConcurrency||'?'} core, ${navigator.platform||''}, ping ${M.rtt}ms ${M.t||''}`);
+ const h=$('#hud');if(cfg.hud)h.innerHTML=`RAM ${pm?M.ram+'%':(navigator.deviceMemory||'?')+'GB'}<br>CPU ${cpu}%<br>NET ${M.net}<br>PING ${M.rtt}ms`}
+function hud(){$('#hud').classList.toggle('hide',!cfg.hud||!!window.Android)}
+setInterval(poll,1000);
+async function pip(){try{const w=await documentPictureInPicture.requestWindow({width:200,height:130});const h=$('#hud');h.classList.remove('hide');w.document.body.style.cssText='margin:0;background:#000;color:#fff;font:13px sans-serif';w.document.body.append(h);h.style.cssText='position:static;display:block;padding:10px'}catch(e){alert('Fitur ini butuh Chrome desktop. Untuk overlay di atas game, pakai versi Android native.')}}
+// drag HUD
+(()=>{const h=$('#hud');let d=0;h.addEventListener('pointerdown',e=>{d=1;h.setPointerCapture(e.pointerId)});h.addEventListener('pointermove',e=>{if(!d)return;h.style.left=e.clientX-50+'px';h.style.top=e.clientY-20+'px';h.style.right='auto'});h.addEventListener('pointerup',()=>d=0)})();
+// splash 5 detik
+theme();setTimeout(()=>{$('#splash').remove();render()},5000);
+</script></body></html>
