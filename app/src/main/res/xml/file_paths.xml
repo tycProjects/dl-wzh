@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="velocut_cache" path="." />
+    <files-path name="velocut_files" path="." />
+    <external-files-path name="velocut_movies" path="Movies/" />
+    <external-files-path name="velocut_media" path="." />
+</paths>
