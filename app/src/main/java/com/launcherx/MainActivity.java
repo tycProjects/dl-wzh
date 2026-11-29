@@ -101,7 +101,7 @@ public class MainActivity extends Activity {
         groupStrip.removeAllViews();
         if(groups.isEmpty()) {
             TextView empty=text("Aún no hay grupos. Pulsa “Crear grupo”.",14,0xFFD5DCF1);
-            empty.setBackground(shape(0x223FFFFFF,0x113FFFFFF,20,0x335FFFFFF));
+            empty.setBackground(shape((int)0x223FFFFFFL,(int)0x113FFFFFFL,20,(int)0x335FFFFFFL));
             groupStrip.addView(empty,new LinearLayout.LayoutParams(-1,dp(100)));
             return;
         }
@@ -155,8 +155,8 @@ public class MainActivity extends Activity {
         panel.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{(int)0xFF192440L,(int)0xFF303B62L}));
         TextView title=text("Aplicaciones",24,Color.WHITE); title.setGravity(Gravity.LEFT|Gravity.CENTER_VERTICAL); title.setTypeface(null,1);
         panel.addView(title,new LinearLayout.LayoutParams(-1,dp(48)));
-        EditText filter=new EditText(this); filter.setSingleLine(true); filter.setHint("Buscar aplicaciones"); filter.setTextColor(Color.WHITE); filter.setHintTextColor(0xFFBFC9E8);
-        filter.setBackground(shape(0x334FFFFFF,0x224FFFFFF,18,0x557FA6FF)); filter.setPadding(dp(14),0,dp(14),0);
+        EditText filter=new EditText(this); filter.setSingleLine(true); filter.setHint("Buscar aplicaciones"); filter.setTextColor(Color.WHITE); filter.setHintTextColor((int)0xFFBFC9E8L);
+        filter.setBackground(shape((int)0x334FFFFFFL,(int)0x224FFFFFFL,18,0x557FA6FF)); filter.setPadding(dp(14),0,dp(14),0);
         panel.addView(filter,new LinearLayout.LayoutParams(-1,dp(48)));
         ScrollView scroll=new ScrollView(this); grid=new LinearLayout(this); grid.setOrientation(LinearLayout.VERTICAL); scroll.addView(grid);
         panel.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
