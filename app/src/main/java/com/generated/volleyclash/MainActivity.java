@@ -3963,12 +3963,10 @@ public class MainActivity extends AppCompatActivity {
                         notifyGoogleSignInError(UrlObfuscator.decode(new int[] { 133, 129, 107, 85, 60, 14, 233, 221, 173, 131, 38, 70, 54, 6, 230, 196, 174, 171, 151, 124, 80, 123, 14, 224, 200, 178 }, 208));
                         return;
                     }
-                    try {
+                     {
                         GoogleIdTokenCredential googleIdTokenCredential =
                             GoogleIdTokenCredential.createFrom(((CustomCredential) credential).getData());
                         notifyGoogleSignInSuccess(googleIdTokenCredential.getIdToken());
-                    } catch (GoogleIdTokenParsingException e) {
-                        notifyGoogleSignInError(UrlObfuscator.decode(new int[] { 162, 111, 106, 82, 57, 92, 245, 213, 173, 216, 103, 87, 39, 7, 246, 146, 150, 159, 96, 73, 33, 9, 171, 227, 141, 200, 115, 73, 46, 1, 237 }, 225));
                     }
                 }
 
