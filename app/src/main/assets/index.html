@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d"><title>MOTIVA AI</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo">M</div><div class="brand"><b>MOTIVA <i>AI</i></b><small>FOCUS • PLAN • ACHIEVE</small></div><button id="settingsOpen" class="round" aria-label="Settings">⚙</button></header>
+<main>
+<section class="page active" id="home">
+ <div class="hero"><small>YOUR PERSONAL PRODUCTIVITY SPACE</small><h1>Make today<br><em>count.</em></h1><p>ছোট ছোট কাজ, প্রতিদিনের উন্নতি।</p><div class="stats"><div><b id="statActive">0</b><small>ACTIVE TASKS</small></div><div><b id="statDone">0</b><small>COMPLETED</small></div><div><b id="statNotes">0</b><small>NOTES</small></div></div></div>
+ <div class="section-title"><div><small>STAY ON TRACK</small><h2>আজকের কাজ</h2></div><button class="link" data-page="tasks">সব কাজ ↗</button></div><div id="homeTasks" class="stack"></div>
+ <div class="tiles"><button data-page="timer"><span>◷</span><b>Focus Timer</b><small>সময় ধরে কাজ করো</small></button><button data-page="notes"><span>▤</span><b>Notepad</b><small>ভাবনা লিখে রাখো</small></button><button data-page="ai"><span>✦</span><b>AI Assistant</b><small>প্রশ্ন করো, উত্তর নাও</small></button><button data-page="tasks"><span>＋</span><b>New Task</b><small>নতুন লক্ষ্য যোগ করো</small></button></div>
+</section>
+<section class="page" id="tasks">
+ <div class="heading"><small>PLAN YOUR DAY</small><h1>My Tasks<em>.</em></h1><p>কাজ যোগ করো এবং সময়মতো শেষ করো।</p></div>
+ <form id="taskForm" class="panel"><label>কাজের নাম</label><input id="taskTitle" maxlength="100" required placeholder="যেমন: পড়াশোনা শেষ করব"><div class="columns"><div><label>তারিখ</label><input type="date" id="taskDate"></div><div><label>সময়</label><input type="time" id="taskTime"></div></div><label>বিস্তারিত (ঐচ্ছিক)</label><textarea id="taskDetails" rows="2" placeholder="কাজ সম্পর্কে কিছু লিখুন..."></textarea><button class="primary">＋ কাজ যোগ করো</button><p class="hint">নির্ধারিত সময়ে নোটিফিকেশন পেতে Android permission চালু রাখুন।</p></form>
+ <div class="filters"><button class="selected" data-filter="all">সব</button><button data-filter="active">বাকি</button><button data-filter="done">সম্পন্ন</button></div><div id="allTasks" class="stack"></div>
+</section>
+<section class="page" id="timer">
+ <div class="heading"><small>DEEP WORK MODE</small><h1>Focus Timer<em>.</em></h1><p>একটি কাজ বেছে নাও, মনোযোগ ধরে রাখো।</p></div>
+ <div class="panel timerbox"><small id="timerStatus">READY WHEN YOU ARE</small><div class="ring"><b id="timerDisplay">25:00</b><small>MINUTES : SECONDS</small></div><input id="timerLabel" placeholder="কোন কাজের জন্য টাইমার?"><div class="presets"><button data-min="5">5 min</button><button class="selected" data-min="25">25 min</button><button data-min="45">45 min</button><button data-min="60">60 min</button></div><div class="actions"><button class="primary" id="timerStart">▶ শুরু</button><button class="secondary" id="timerReset">↺ Reset</button></div><p class="hint">অন্য পেজে গেলেও টাইমার চলবে। অ্যাপ বন্ধ হলে ফিরে এলে সময় আপডেট হবে।</p></div>
+</section>
+<section class="page" id="notes">
+ <div class="heading"><small>YOUR PRIVATE SPACE</small><h1>Notepad<em>.</em></h1><p>গুরুত্বপূর্ণ কথা ও আইডিয়া লিখে রাখো।</p></div>
+ <form id="noteForm" class="panel"><label>নোটের শিরোনাম</label><input id="noteTitle" maxlength="80" required placeholder="নোটের নাম..."><label>তোমার নোট</label><textarea id="noteBody" rows="5" required placeholder="এখানে লিখুন..."></textarea><button class="primary">＋ নোট সেভ করো</button></form><div class="section-title"><div><small>SAVED LOCALLY</small><h2>তোমার নোট</h2></div></div><div id="notesList" class="stack"></div>
+</section>
+<section class="page" id="ai">
+ <div class="heading"><small>YOUR SMART COMPANION</small><h1>AI Assistant<em>.</em></h1><p>প্রশ্ন করো, আইডিয়া নাও, শেখো।</p></div>
+ <div class="panel notice"><b>✦ AI সংযোগ</b><p>AI চালাতে Settings-এ OpenRouter API Key যোগ করতে হবে। API ব্যবহারে খরচ হতে পারে।</p><button class="secondary" id="aiSettings">API Settings ⚙</button></div>
+ <div class="panel chat"><div class="chathead"><b>Motiva AI</b><button class="link" id="clearChat">Clear chat</button></div><div id="messages" class="messages"><div class="bubble bot">হ্যালো! আমি Motiva AI। কী জানতে চাও? ✦</div></div><form id="chatForm" class="sendrow"><textarea id="chatInput" rows="1" placeholder="এখানে প্রশ্ন লিখুন..." required></textarea><button class="send">➤</button></form><p class="hint">AI-এর উত্তর ভুল হতে পারে। গুরুত্বপূর্ণ বিষয়ে যাচাই করে নেবেন।</p></div>
+</section>
+<section class="page" id="settings">
+ <div class="heading"><small>PERSONALIZE YOUR APP</small><h1>Settings<em>.</em></h1><p>AI সংযোগ ও নোটিফিকেশন নিয়ন্ত্রণ।</p></div>
+ <div class="panel"><label>OpenRouter API Key</label><input id="apiKey" type="password" placeholder="sk-or-..."><label>AI Model</label><input id="modelName" value="openai/gpt-4o-mini"><button class="primary" id="saveSettings">সেটিংস সেভ করো</button><p class="hint">API key এই ডিভাইসের browser storage-এ থাকবে। কারও সঙ্গে শেয়ার করবেন না।</p></div>
+ <div class="panel"><h3>Android Notifications</h3><p class="muted">অ্যাপের নোটিফিকেশন ও সঠিক সময়ের অ্যালার্ম অনুমতি দিন।</p><button class="secondary full" id="enableNotifications">নোটিফিকেশন অনুমতি চালু করো</button><p class="hint" id="permissionStatus">Permission status দেখা হচ্ছে...</p><p class="hint">Native Android APK-তে অ্যাপ বন্ধ থাকলেও নির্ধারিত কাজের নোটিফিকেশন আসবে। ওয়েব/PWA সংস্করণে ব্রাউজারভেদে সীমাবদ্ধতা থাকতে পারে।</p></div>
+ <div class="panel"><h3>ডেটা ব্যাকআপ</h3><p class="muted">কাজ, নোট ও চ্যাট JSON ফাইলে Export করুন।</p><button class="secondary full" id="exportData">ডেটা Export (JSON)</button></div>
+</section>
+</main>
+<nav class="nav"><button class="active" data-page="home"><span>⌂</span><small>Home</small></button><button data-page="tasks"><span>☷</span><small>Tasks</small></button><button data-page="timer"><span>◷</span><small>Timer</small></button><button data-page="notes"><span>▤</span><small>Notes</small></button><button data-page="ai"><span>✦</span><small>AI</small></button></nav>
+</div><script src="app.js"></script>
+</body></html>
