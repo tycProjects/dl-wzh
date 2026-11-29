@@ -82,7 +82,7 @@ public class MainActivity extends Activity {
         root.addView(groupStrip,new LinearLayout.LayoutParams(-1,0,1));
         renderGroups();
 
-        TextView hint = text("Mantén pulsada una app para añadirla a un grupo", 12, (int)0xFFBFC9E8);
+        TextView hint = text("Mantén pulsada una app para añadirla a un grupo", 12, (int)0xFFBFC9E8L);
         root.addView(hint,new LinearLayout.LayoutParams(-1,dp(42)));
         TextView open = text("ABRIR CAJÓN DE APLICACIONES  ↑", 13, Color.WHITE);
         open.setBackground(shape(0x553B82F6,0x554F46E5,24,0x667EA6FF));
@@ -152,7 +152,7 @@ public class MainActivity extends Activity {
         drawerVisible=true;
         LinearLayout panel=new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(18),dp(20),dp(18),dp(12));
-        panel.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{(int)0xFF192440,(int)0xFF303B62}));
+        panel.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{(int)0xFF192440L,(int)0xFF303B62L}));
         TextView title=text("Aplicaciones",24,Color.WHITE); title.setGravity(Gravity.LEFT|Gravity.CENTER_VERTICAL); title.setTypeface(null,1);
         panel.addView(title,new LinearLayout.LayoutParams(-1,dp(48)));
         EditText filter=new EditText(this); filter.setSingleLine(true); filter.setHint("Buscar aplicaciones"); filter.setTextColor(Color.WHITE); filter.setHintTextColor(0xFFBFC9E8);
