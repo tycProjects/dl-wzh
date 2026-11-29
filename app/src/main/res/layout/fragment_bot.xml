@@ -18,13 +18,12 @@
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
 
-        
         <ScrollView android:id="@+id/sv_bot" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="16dp">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
-                    <TextView android:id="@+id/tv_bot_status" style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                    <TextView android:id="@+id/tv_bot_detail" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+                    <TextView android:id="@+id/tv_bot_status" style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/tv_bot_detail" style="@style/TextAppearance.Material3.LabelMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
                         <com.google.android.material.button.MaterialButton android:id="@+id/btn_start" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="@string/start" />
                         <com.google.android.material.button.MaterialButton android:id="@+id/btn_pause" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:text="@string/pause" />
@@ -33,7 +32,7 @@
                     <com.google.android.material.button.MaterialButton android:id="@+id/btn_emergency" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/emergency_stop" android:textColor="@color/tp_text" app:backgroundTint="@color/tp_red" />
                 </LinearLayout>
 
-                <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/pairs" />
+                <TextView style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/pairs" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:orientation="vertical" android:layout_marginTop="8dp" android:padding="8dp">
                     <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cb_btc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="BTC/USDT" android:textColor="@color/tp_text" />
                     <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cb_eth" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ETH/USDT" android:textColor="@color/tp_text" />
@@ -42,34 +41,33 @@
                     <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cb_xrp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="XRP/USDT" android:textColor="@color/tp_text" />
                 </LinearLayout>
 
-                <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/strategy" />
+                <TextView style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/strategy" />
                 <RadioGroup android:id="@+id/rg_strategy" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:layout_marginTop="8dp" android:orientation="vertical" android:padding="8dp">
                     <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/rb_composite" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/strat_composite" android:textColor="@color/tp_text" />
                     <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/rb_trend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/strat_trend" android:textColor="@color/tp_text" />
                     <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/rb_reversion" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/strat_reversion" android:textColor="@color/tp_text" />
                 </RadioGroup>
 
-                <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/risk" />
+                <TextView style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/risk" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:layout_marginTop="8dp" android:orientation="vertical" android:padding="16dp">
-                    <TextView android:id="@+id/tv_position" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/tv_position" style="@style/TextAppearance.Material3.BodyLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                     <com.google.android.material.slider.Slider android:id="@+id/sl_position" android:layout_width="match_parent" android:layout_height="wrap_content" android:stepSize="5" android:value="20" android:valueFrom="5" android:valueTo="50" />
-                    <TextView android:id="@+id/tv_maxopen" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/tv_maxopen" style="@style/TextAppearance.Material3.BodyLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                     <com.google.android.material.slider.Slider android:id="@+id/sl_maxopen" android:layout_width="match_parent" android:layout_height="wrap_content" android:stepSize="1" android:value="3" android:valueFrom="1" android:valueTo="5" />
-                    <TextView android:id="@+id/tv_sl" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/tv_sl" style="@style/TextAppearance.Material3.BodyLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                     <com.google.android.material.slider.Slider android:id="@+id/sl_sl" android:layout_width="match_parent" android:layout_height="wrap_content" android:stepSize="0.5" android:value="2" android:valueFrom="0.5" android:valueTo="10" />
-                    <TextView android:id="@+id/tv_tp" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/tv_tp" style="@style/TextAppearance.Material3.BodyLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                     <com.google.android.material.slider.Slider android:id="@+id/sl_tp" android:layout_width="match_parent" android:layout_height="wrap_content" android:stepSize="0.5" android:value="4" android:valueFrom="1" android:valueTo="20" />
-                    <TextView android:id="@+id/tv_daily" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/tv_daily" style="@style/TextAppearance.Material3.BodyLarge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                     <com.google.android.material.slider.Slider android:id="@+id/sl_daily" android:layout_width="match_parent" android:layout_height="wrap_content" android:stepSize="1" android:value="5" android:valueFrom="1" android:valueTo="20" />
-                    <TextView style="@style/TP.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/risk_warning" />
+                    <TextView style="@style/TextAppearance.Material3.LabelMedium" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/risk_warning" />
                 </LinearLayout>
 
-                <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/bot_log" />
-                <TextView android:id="@+id/tv_log" style="@style/TP.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp" android:padding="14dp" />
+                <TextView style="@style/TextAppearance.Material3.TitleMedium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/bot_log" />
+                <TextView android:id="@+id/tv_log" style="@style/TextAppearance.Material3.LabelMedium" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp" android:padding="14dp" />
             </LinearLayout>
         </ScrollView>
 
-        
         <LinearLayout android:id="@+id/ll_ai" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
 
             <ScrollView android:id="@+id/sv_chat" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingHorizontal="16dp">
@@ -89,7 +87,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
                 <EditText
                     android:id="@+id/et_msg"
-                    style="@style/TP.Text"
+                    style="@style/TextAppearance.Material3.BodyLarge"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
