@@ -1,0 +1,228 @@
+package com.studio.offline;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.webkit.WebViewAssetLoader;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainActivity extends AppCompatActivity {
+
+    // Only the offline notice is bundled. The studio itself is loaded from the online URL.
+    private static final String ASSET_HOST = "appassets.androidplatform.net";
+    private static final String OFFLINE_PAGE = "https://" + ASSET_HOST + "/assets/offline.html";
+    // Used only when studio_url is not configured yet, so the app still opens and works.
+    private static final String BUNDLED_STUDIO = "https://" + ASSET_HOST + "/assets/index.html";
+
+    private WebView webView;
+    private NativeBridge bridge;
+    private String studioUrl;
+    private String studioHost;
+    private boolean studioConfigured;
+    private ValueCallback<Uri[]> filePathCallback;
+    private PermissionRequest pendingWebPermission;
+
+    private final ActivityResultLauncher<Intent> chooserLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (filePathCallback != null) {
+                    Uri[] uris = WebChromeClient.FileChooserParams.parseResult(
+                            result.getResultCode(), result.getData());
+                    filePathCallback.onReceiveValue(uris);
+                    filePathCallback = null;
+                }
+            });
+
+    private final ActivityResultLauncher<String[]> permissionLauncher = registerForActivityResult(
+            new ActivityResultContracts.RequestMultiplePermissions(),
+            granted -> {
+                PermissionRequest request = pendingWebPermission;
+                pendingWebPermission = null;
+                if (request == null) return;
+                if (!granted.containsValue(false)) {
+                    request.grant(request.getResources());
+                } else {
+                    request.deny();
+                    toast("يجب السماح بالكاميرا والمايك لاستخدام التصوير والتسجيل");
+                }
+            });
+
+    // Android 7-9 needs this permission to write directly into DCIM/Facebook.
+    private final ActivityResultLauncher<String> storageLauncher = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(),
+            granted -> {
+                if (!granted) toast("اسمح بالتخزين لحفظ الفيديو في DCIM/Facebook");
+            });
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        webView = findViewById(R.id.webview);
+
+        studioUrl = getString(R.string.studio_url).trim();
+        Uri parsed = Uri.parse(studioUrl);
+        studioHost = parsed.getHost();
+        studioConfigured = "https".equals(parsed.getScheme())
+                && studioHost != null && !studioHost.isEmpty()
+                && !studioHost.startsWith("YOUR-SITE");
+
+        bridge = new NativeBridge(this);
+        setupWebView();
+        loadStudio();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                && !has(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+            storageLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void setupWebView() {
+        WebSettings s = webView.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);          // localStorage
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+
+        WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return loader.shouldInterceptRequest(request.getUrl());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                String host = uri.getHost();
+                if (host != null && (host.equals(studioHost) || host.equals(ASSET_HOST))) {
+                    return false; // stays inside the app
+                }
+                // Any other site opens in the phone's browser, so the save bridge is never exposed to it.
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                } catch (ActivityNotFoundException e) {
+                    toast("لا يوجد تطبيق لفتح هذا الرابط");
+                }
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame() && studioConfigured
+                        && !request.getUrl().toString().startsWith(OFFLINE_PAGE)) {
+                    view.loadUrl(OFFLINE_PAGE);
+                }
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                handleWebPermission(request);
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                                             FileChooserParams params) {
+                if (filePathCallback != null) filePathCallback.onReceiveValue(null);
+                filePathCallback = callback;
+                try {
+                    chooserLauncher.launch(params.createIntent());
+                } catch (ActivityNotFoundException e) {
+                    filePathCallback = null;
+                    toast("لا يوجد تطبيق لاختيار الملفات");
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        webView.addJavascriptInterface(bridge, "AndroidStudio");
+    }
+
+    /** Loads the studio, or a setup notice when the URL has not been configured yet. */
+    private void loadStudio() {
+        webView.loadUrl(studioConfigured ? studioUrl : BUNDLED_STUDIO);
+    }
+
+    /** Called from the offline page's retry button through NativeBridge. */
+    void reloadStudio() {
+        runOnUiThread(this::loadStudio);
+    }
+
+    private void handleWebPermission(PermissionRequest request) {
+        List<String> needed = new ArrayList<>();
+        for (String resource : request.getResources()) {
+            if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource) && !has(Manifest.permission.CAMERA)) {
+                needed.add(Manifest.permission.CAMERA);
+            }
+            if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource) && !has(Manifest.permission.RECORD_AUDIO)) {
+                needed.add(Manifest.permission.RECORD_AUDIO);
+            }
+        }
+        if (needed.isEmpty()) {
+            request.grant(request.getResources());
+            return;
+        }
+        pendingWebPermission = request;
+        permissionLauncher.launch(needed.toArray(new String[0]));
+    }
+
+    private boolean has(String permission) {
+        return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    void toast(String message) {
+        runOnUiThread(() -> Toast.makeText(this, message, Toast.LENGTH_SHORT).show());
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (bridge != null) bridge.closeAll();
+        if (webView != null) webView.destroy();
+        super.onDestroy();
+    }
+}
