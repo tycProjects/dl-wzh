@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView style="@style/TP.Header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/nav_settings" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/appearance" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/sw_dark" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/dark_mode" android:textColor="@color/tp_text" />
+            <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/language" />
+            <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/tg_lang" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" app:selectionRequired="true" app:singleSelection="true">
+                <Button android:id="@+id/btn_en" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="English" />
+                <Button android:id="@+id/btn_es" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Español" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/notifications" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/sw_notif" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/notif_desc" android:textColor="@color/tp_text" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account" />
+            <TextView android:id="@+id/tv_account" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+            <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/start_balance" />
+            <EditText android:id="@+id/et_balance" style="@style/TP.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:inputType="numberDecimal" android:minHeight="48dp" android:padding="12dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_reset" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/reset_account" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/api_config" />
+            <TextView style="@style/TP.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/backend_hint" />
+            <EditText android:id="@+id/et_url" style="@style/TP.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_card" android:hint="http://10.0.2.2:8000" android:inputType="textUri" android:minHeight="48dp" android:padding="12dp" android:textColorHint="@color/tp_text2" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btn_save_url" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="@string/save" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btn_test" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="@string/test_conn" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/TP.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/about" />
+    </LinearLayout>
+</ScrollView>

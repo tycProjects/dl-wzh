@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="nav_home">Inicio</string>
+    <string name="nav_markets">Mercados</string>
+    <string name="nav_bot">Bot IA</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="live">EN VIVO</string>
+    <string name="offline">SIN CONEXIÓN</string>
+    <string name="portfolio_value">Valor de la cartera (virtual)</string>
+    <string name="cash">Efectivo</string>
+    <string name="today_pl">G/P de hoy</string>
+    <string name="open_positions">Posiciones abiertas</string>
+    <string name="market_overview">Resumen del mercado</string>
+    <string name="paper_disclaimer">TradePilot AI es un simulador de operaciones. Todo el dinero es virtual y nunca se envían órdenes reales. Las señales y respuestas de IA no son asesoramiento financiero.</string>
+    <string name="buy">Comprar</string>
+    <string name="sell">Vender</string>
+    <string name="tab_bot">Bot automático</string>
+    <string name="tab_ai">Asistente IA</string>
+    <string name="start">Iniciar</string>
+    <string name="pause">Pausar</string>
+    <string name="stop">Detener</string>
+    <string name="emergency_stop">Parada de emergencia</string>
+    <string name="state_running">En marcha</string>
+    <string name="state_paused">En pausa</string>
+    <string name="state_stopped">Detenido</string>
+    <string name="bot_status">Bot: %1$s</string>
+    <string name="pairs">Pares de trading</string>
+    <string name="strategy">Estrategia</string>
+    <string name="risk">Gestión de riesgo</string>
+    <string name="bot_log">Actividad del bot</string>
+    <string name="chat_hint">Pregunta sobre mercados o señales…</string>
+    <string name="send">Enviar</string>
+    <string name="q_btc">Analiza Bitcoin</string>
+    <string name="q_eth">Analiza Ethereum</string>
+    <string name="q_trends">Explica las tendencias</string>
+    <string name="q_signals">Explica las señales</string>
+    <string name="q_compare">Compara estrategias</string>
+    <string name="realized_pl">G/P realizada</string>
+    <string name="win_rate">Tasa de acierto</string>
+    <string name="closed_trades">Operaciones cerradas</string>
+    <string name="transactions">Transacciones</string>
+    <string name="close">Cerrar</string>
+    <string name="appearance">Apariencia</string>
+    <string name="dark_mode">Modo oscuro</string>
+    <string name="language">Idioma</string>
+    <string name="notifications">Notificaciones</string>
+    <string name="account">Cuenta de simulación</string>
+    <string name="reset_account">Reiniciar cuenta</string>
+    <string name="reset">Reiniciar</string>
+    <string name="api_config">Configuración de API</string>
+    <string name="save">Guardar</string>
+    <string name="test_conn">Probar conexión</string>
+</resources>

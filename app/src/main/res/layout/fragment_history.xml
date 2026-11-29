@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView style="@style/TP.Header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/nav_history" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/realized_pl" />
+            <TextView android:id="@+id/tv_realized" style="@style/TP.Big" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/win_rate" />
+                    <TextView android:id="@+id/tv_winrate" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/closed_trades" />
+                    <TextView android:id="@+id/tv_trades" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/best" />
+                    <TextView android:id="@+id/tv_best" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/worst" />
+                    <TextView android:id="@+id/tv_worst" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/pnl_curve" />
+            <com.tradepilot.ai.ChartView android:id="@+id/chart_pnl" android:layout_width="match_parent" android:layout_height="120dp" android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="@string/open_positions" />
+        <LinearLayout android:id="@+id/ll_positions" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        <TextView android:id="@+id/tv_no_pos" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_positions" />
+
+        <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="@string/transactions" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_orders" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tv_no_orders" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_orders" />
+    </LinearLayout>
+</ScrollView>

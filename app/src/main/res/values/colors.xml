@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tp_bg">#F4F7F5</color>
+    <color name="tp_card">#FFFFFF</color>
+    <color name="tp_stroke">#DCE4DF</color>
+    <color name="tp_text">#0B120E</color>
+    <color name="tp_text2">#5E6F66</color>
+    <color name="tp_green">#00B85C</color>
+    <color name="tp_red">#E53935</color>
+    <color name="tp_amber">#F5A100</color>
+    <color name="tp_on_green">#000000</color>
+    <color name="tp_chip">#CDEFDC</color>
+    <color name="tp_launcher_bg">#000000</color>
+</resources>

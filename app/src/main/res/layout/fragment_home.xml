@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView style="@style/TP.Header" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/app_name" />
+            <TextView
+                android:id="@+id/tv_conn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/tp_on_green"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/portfolio_value" />
+            <TextView android:id="@+id/tv_equity" style="@style/TP.Big" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/tv_total_pnl" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cash" />
+                    <TextView android:id="@+id/tv_cash" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today_pl" />
+                    <TextView android:id="@+id/tv_today" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/open_positions" />
+                    <TextView android:id="@+id/tv_open" style="@style/TP.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:id="@+id/tv_bot_state" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chart_btc" />
+            <com.tradepilot.ai.ChartView
+                android:id="@+id/chart"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="8dp" />
+            <TextView android:id="@+id/tv_chart_err" style="@style/TP.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/tp_red" android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView style="@style/TP.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="@string/market_overview" />
+        <LinearLayout android:id="@+id/ll_coins" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+
+        <TextView style="@style/TP.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/paper_disclaimer" />
+    </LinearLayout>
+</ScrollView>
