@@ -28,10 +28,7 @@
     <com.google.android.material.slider.Slider
         android:id="@+id/heightSlider"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:stepSize="4"
-        app:valueFrom="180"
-        app:valueTo="360" />
+        android:layout_height="wrap_content" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/resetButton"
