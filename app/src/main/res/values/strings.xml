@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vibra Music</string>
+    <string name="vibra_widget_description">Kontrol musik lokal Vibra dari home screen.</string>
+</resources>
