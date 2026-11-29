@@ -1,0 +1,4 @@
+@media (min-width:480px){.grid{grid-template-columns:repeat(3,1fr)}.hrow .card{width:176px}}
+@media (max-width:340px){.grid{gap:8px}.hrow .card{width:140px}.clock b{font-size:13px}}
+@media (orientation:landscape) and (max-height:480px){.banner{height:120px}.sheet{max-height:96vh}#nav button{flex-direction:row;justify-content:center;gap:6px}}
+@media (min-width:700px){body{background:var(--bg)}#app{border-left:1px solid var(--bd);border-right:1px solid var(--bd);background:var(--bg)}}
