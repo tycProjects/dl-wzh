@@ -100,6 +100,8 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 import java.util.Locale
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.draw.rotate
 
 private val Yellow = Color(0xFFFFD60A)
 private val Red = Color(0xFFFF3B30)
