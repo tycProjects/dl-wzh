@@ -1,0 +1,6 @@
+{
+  "name": "VeloCut",
+  "description": "Offline multi-track mobile video editor with real MP4 rendering, filters, text, audio mixing, camera capture, and AI studio tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
