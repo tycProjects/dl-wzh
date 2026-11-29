@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView style="@style/TxtTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="⚙ Settings" />
+
+            <LinearLayout android:id="@+id/stCardOverlay" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Floating bubble &amp; activation" />
+                <Switch android:id="@+id/swBubble" style="@style/TxtBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Floating bubble over games" />
+                <Switch android:id="@+id/swWatch" style="@style/TxtBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Auto-detect game launches (optional)" />
+                <Button android:id="@+id/btnBubbleNow" style="@style/BtnPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Show bubble now" />
+                <Button android:id="@+id/btnPermMgmt" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Permissions management" />
+                <Button android:id="@+id/btnShizukuAct" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Shizuku activation" />
+                <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="The bubble appears when you launch a game from HB GAME SPACE. Overlays can be blocked by some games or phone brands." />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/stCardGeneral" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="General" />
+                <Switch android:id="@+id/swSettingsAutoDnd" style="@style/TxtBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Auto Do Not Disturb in Gaming Mode" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/stCardPerms" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Permissions (all optional)" />
+
+                <TextView android:id="@+id/tvPermDnd" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+                <Button android:id="@+id/btnPermDnd" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Open Do Not Disturb access" />
+
+                <TextView android:id="@+id/tvPermWrite" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+                <Button android:id="@+id/btnPermWrite" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Open brightness access" />
+
+                <TextView android:id="@+id/tvPermAccess" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+                <Button android:id="@+id/btnPermAccess" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Open Accessibility settings" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/stCardAdvanced" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Advanced" />
+                <Switch android:id="@+id/swShizuku" style="@style/TxtBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Shizuku integration (future, optional)" />
+                <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="Shizuku is not required and not used yet. This switch only saves your preference for a future update.\n\nDeveloper Options, USB Debugging and Wireless Debugging are NOT required for any feature in this app." />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/stCardData" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Data" />
+                <Button android:id="@+id/btnResetStats" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Reset gaming statistics" />
+                <Button android:id="@+id/btnClearGames" style="@style/BtnDanger" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Clear game list" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/stCardAbout" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="About" />
+                <TextView android:id="@+id/tvAbout" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/bottom_nav" />
+</LinearLayout>

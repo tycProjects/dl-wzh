@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">HB GAME SPACE</string>
+    <string name="accessibility_description">Lets HB Game Space replay the taps and swipes you recorded, only inside the game you choose. It does not read screen content.</string>
+</resources>

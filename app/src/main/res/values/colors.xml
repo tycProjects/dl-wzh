@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg_dark">#07030F</color>
+    <color name="purple">#B14CFF</color>
+    <color name="magenta">#E040FB</color>
+    <color name="text_main">#F2EAFF</color>
+    <color name="text_muted">#A99BC4</color>
+    <color name="ok_green">#3DDC84</color>
+    <color name="bad_red">#FF5470</color>
+</resources>

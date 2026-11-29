@@ -1,0 +1,36 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.hb.gamespace"
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.hb.gamespace"
+        minSdk 31            // Android 12+
+        targetSdk 33
+        versionCode 4
+        versionName "1.4"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Shizuku (activation helper). Needs internet on the first Gradle sync.
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

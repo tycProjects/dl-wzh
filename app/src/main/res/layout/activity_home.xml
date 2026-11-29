@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:id="@+id/cardHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:src="@drawable/hb_logo" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/TxtTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HB GAME SPACE" android:textSize="21sp" />
+                    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.15" android:text="PLAY • OPTIMIZE • WIN" android:textSize="10sp" />
+                </LinearLayout>
+
+                <com.hb.gamespace.IconButton
+                    android:id="@+id/btnSettingsHome"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:tag="gear" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardSetup"
+                style="@style/Glass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/TxtBody"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Finish setup so the floating bubble works" />
+
+                <Button
+                    android:id="@+id/btnSetup"
+                    style="@style/BtnPrimary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:minHeight="40dp"
+                    android:text="Setup" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardMode"
+                style="@style/Glass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_horizontal">
+
+                <com.hb.gamespace.PowerButtonView
+                    android:id="@+id/powerHome"
+                    android:layout_width="156dp"
+                    android:layout_height="156dp" />
+
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.2" android:text="GAMING MODE" />
+                <TextView android:id="@+id/tvModeStatus" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="OFF" />
+                <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Tap the power button to start or stop" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardStats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout style="@style/Glass" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginRight="6dp" android:layout_weight="1" android:padding="12dp">
+                    <TextView android:id="@+id/tvStatLaunches" style="@style/TxtStat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Game launches" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Glass" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:padding="12dp">
+                    <TextView android:id="@+id/tvStatSessions" style="@style/TxtStat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mode sessions" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Glass" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_weight="1" android:padding="12dp">
+                    <TextView android:id="@+id/tvStatTime" style="@style/TxtStat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" />
+                    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Time in mode" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardGames"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="vertical">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/tvLibrary" style="@style/TxtHeader" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.1" android:text="YOUR GAMES" />
+                    <TextView android:id="@+id/tvSeeAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="true" android:padding="6dp" android:text="See all ›" android:textColor="#E040FB" android:textSize="13sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvNoGames" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No games yet. Open My Games to scan or add some." />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:overScrollMode="never"
+                    android:scrollbars="none">
+
+                    <LinearLayout android:id="@+id/gamesRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardRecent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="vertical">
+
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:letterSpacing="0.1" android:text="RECENTLY PLAYED" />
+                <TextView android:id="@+id/tvNoRecent" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Launch a game from HB GAME SPACE and it will show up here." />
+                <LinearLayout android:id="@+id/recentContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardSystem"
+                style="@style/Glass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Device" />
+                <TextView android:id="@+id/tvBattery" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Battery" />
+                <TextView android:id="@+id/tvRam" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="RAM" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <com.hb.gamespace.GaugeView android:id="@+id/gBattery" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:tag="Battery" />
+                    <com.hb.gamespace.GaugeView android:id="@+id/gRam" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:tag="RAM" />
+                    <com.hb.gamespace.GaugeView android:id="@+id/gTemp" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:tag="Temp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/bottom_nav" />
+</LinearLayout>
