@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["island-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+
+[profile.release]
+# Android native library: size over speed of untested micro-gains.
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"        # keep unwind: panics are caught at the JNI boundary, never abort
+strip = "symbols"

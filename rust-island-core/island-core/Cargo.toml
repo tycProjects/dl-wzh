@@ -1,0 +1,26 @@
+[package]
+name = "island-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Wacana: parser lirik Rust untuk Aether Island. Belum dipakai, tidak dibuild di jalur normal."
+license = "MIT"
+
+[lib]
+name = "island_core"
+# cdylib  = Android .so loaded via System.loadLibrary (JNI entry points live here)
+# rlib    = host unit tests / bench examples link the crate statically
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The JNI bridge compiles on every target: this lets `cargo check` / `cargo test`
+# verify the FULL bridge (including entry-point signatures) on the host, without
+# the Android NDK. The `jni` crate is pure Rust and has no OS requirement.
+jni = { version = "0.21", default-features = false }
+
+# Deliberately minimal otherwise: no runtime, no async, no regex engine.
+# Everything the hot paths need is hand-rolled so the .so stays small
+# (~60-120 KiB per ABI before strip).
+
+[dev-dependencies]
+# none: tests use only std
