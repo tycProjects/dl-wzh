@@ -66,20 +66,20 @@ fun SettingsScreen(settings: AppSettings, onClose: () -> Unit) {
 
             SectionTitle("KAMERA")
             GlassCard {
-                ToggleRow("Garis grid", "Bantu komposisi (aturan sepertiga)", settings.showGrid) { settings.setGrid(it) }
+                ToggleRow("Garis grid", "Bantu komposisi (aturan sepertiga)", settings.showGrid) { settings.showGrid = it }
                 Divider()
-                ToggleRow("Indikator level", "Garis horizon agar foto tidak miring", settings.showLevel) { settings.setLevel(it) }
+                ToggleRow("Indikator level", "Garis horizon agar foto tidak miring", settings.showLevel) { settings.showLevel = it }
                 Divider()
-                ToggleRow("Prioritaskan kualitas foto", "Matikan untuk jepret lebih cepat", settings.maxQuality) { settings.setMaxQuality(it) }
+                ToggleRow("Prioritaskan kualitas foto", "Matikan untuk jepret lebih cepat", settings.maxQuality) { settings.maxQuality = it }
             }
 
             SectionTitle("KONTROL")
             GlassCard {
-                ToggleRow("Getaran rana", "Haptic saat menekan tombol rana", settings.haptic) { settings.setHaptic(it) }
+                ToggleRow("Getaran rana", "Haptic saat menekan tombol rana", settings.haptic) { settings.haptic = it }
                 Divider()
-                ToggleRow("Suara rana", "Bunyi klik saat foto dan rekam video", settings.sound) { settings.setSound(it) }
+                ToggleRow("Suara rana", "Bunyi klik saat foto dan rekam video", settings.sound) { settings.sound = it }
                 Divider()
-                ToggleRow("Tombol volume sebagai rana", "Tekan volume untuk jepret / rekam", settings.volumeShutter) { settings.setVolumeShutter(it) }
+                ToggleRow("Tombol volume sebagai rana", "Tekan volume untuk jepret / rekam", settings.volumeShutter) { settings.volumeShutter = it }
             }
 
             SectionTitle("LIVE PHOTO")
@@ -87,9 +87,9 @@ fun SettingsScreen(settings: AppSettings, onClose: () -> Unit) {
                 ChipSetting(
                     "Durasi klip", "Panjang video yang direkam bersama foto",
                     listOf("2 dtk" to 2, "3 dtk" to 3, "4 dtk" to 4), settings.liveSeconds
-                ) { settings.setLiveSeconds(it) }
+                ) { settings.liveSeconds = it }
                 Divider()
-                ToggleRow("Rekam suara", "Ikut merekam suara di klip Live", settings.liveAudio) { settings.setLiveAudio(it) }
+                ToggleRow("Rekam suara", "Ikut merekam suara di klip Live", settings.liveAudio) { settings.liveAudio = it }
                 Divider()
                 InfoRow("Format", "Motion Photo (JPEG + MP4)")
             }
@@ -105,7 +105,7 @@ fun SettingsScreen(settings: AppSettings, onClose: () -> Unit) {
                 ChipSetting(
                     "Resolusi", "Jika HP tidak mendukung, otomatis turun",
                     listOf("HD" to 0, "Full HD" to 1, "4K" to 2), settings.videoQuality
-                ) { settings.setVideoQuality(it) }
+                ) { settings.videoQuality = it }
             }
 
             SectionTitle("PENYIMPANAN")

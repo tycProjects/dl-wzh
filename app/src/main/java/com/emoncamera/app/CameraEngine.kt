@@ -84,7 +84,15 @@ class CameraEngine(private val context: Context) {
     var timerSeconds by mutableIntStateOf(0); private set
     var countdown by mutableStateOf<Int?>(null); private set
     var liveEnabled by mutableStateOf(true)
-    var videoMode by mutableStateOf(false); private set
+    private val _videoMode = mutableStateOf(false)
+    var videoMode: Boolean
+        get() = _videoMode.value
+        set(value) {
+            if (isRecording) return
+            cancelCountdown()
+            _videoMode.value = value
+            if (!value && torchOn) setTorch(false)
+        }
     var isRecording by mutableStateOf(false); private set
     var isBusy by mutableStateOf(false); private set
     var shutterTick by mutableIntStateOf(0); private set
@@ -246,13 +254,6 @@ class CameraEngine(private val context: Context) {
         lensFacing = if (lensFacing == CameraSelector.LENS_FACING_BACK)
             CameraSelector.LENS_FACING_FRONT else CameraSelector.LENS_FACING_BACK
         owner?.let { bind(it) }
-    }
-
-    fun setVideoMode(v: Boolean) {
-        if (isRecording) return
-        cancelCountdown()
-        videoMode = v
-        if (!v && torchOn) setTorch(false)
     }
 
     // ---------------------------------------------------------------- zoom / flash / exposure / fokus

@@ -43,7 +43,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -79,7 +78,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -502,7 +500,7 @@ private fun ModeSwitcher(engine: CameraEngine) {
             Box(
                 Modifier.clip(RoundedCornerShape(50))
                     .background(if (sel) Color.White.copy(0.28f) else Color.Transparent)
-                    .clickable(enabled = !engine.isRecording) { engine.setVideoMode(isVideo) }
+                    .clickable(enabled = !engine.isRecording) { engine.videoMode = isVideo }
                     .padding(horizontal = 18.dp, vertical = 7.dp)
             ) {
                 Text(
