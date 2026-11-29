@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexora</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--ink:#fff;--mute:#9a9a9f;--cream:#f6f1e6;--edge:rgba(255,255,255,.16);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;min-height:100%}
+.dots{position:fixed;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.5;z-index:0;top:60px;left:24px;box-shadow:260px 70px 0 #fff,120px 190px 0 #fff,320px 330px 0 #fff,40px 420px 0 #fff,300px 560px 0 #fff,90px 640px 0 #fff}
+.app{position:relative;z-index:1;width:100%;max-width:460px;padding:18px 16px 150px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--edge);border-radius:28px;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.6)}
+.screen{display:none}.screen.on{display:block}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:27px;letter-spacing:-.5px}
+.logo svg{width:28px;height:28px;fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.7))}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;overflow:hidden;padding:0}
+.av img,.ring img{width:100%;height:100%;object-fit:cover;display:block}
+.wel{color:var(--mute);font-size:19px;margin-bottom:2px}
+h1{font-size:clamp(34px,13vw,56px);line-height:1.05;font-weight:800;letter-spacing:-1.8px;margin-bottom:22px;overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;padding:26px;margin-bottom:14px;min-height:240px}
+.hero h2{font-size:34px;font-weight:800;letter-spacing:-.8px;margin-bottom:10px}
+.hero p{color:var(--mute);font-size:17px;line-height:1.45;max-width:58%;margin-bottom:22px}
+.bolt{position:absolute;right:-8px;top:8px;width:50%;height:96%;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,255,255,.55)) drop-shadow(0 0 40px rgba(210,225,255,.45));animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 22px rgba(255,255,255,.8)) drop-shadow(0 0 60px rgba(210,225,255,.6))}}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;color:#111;padding:15px 28px;border-radius:99px;background:linear-gradient(180deg,#fffdf7,var(--cream));box-shadow:0 0 24px rgba(255,255,255,.2);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.08);box-shadow:none;border:1px solid var(--edge)}
+.btn.full{width:100%}.btn[disabled]{opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:18px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;border-radius:26px;transition:transform .15s,border-color .2s}
+button.tile:active{transform:scale(.97)}button.tile:hover{border-color:rgba(255,255,255,.4)}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:rgba(255,255,255,.08);border:1px solid var(--edge)}
+svg.l{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:16px;margin-bottom:3px}.tile span{font-size:13px;color:var(--mute)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top h2{font-size:26px;font-weight:800;letter-spacing:-.5px;flex:1;line-height:1.1}
+.top small{display:block;font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.3px;margin-top:3px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.card{padding:18px;margin-bottom:14px}
+.note{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.4}
+.media{position:relative;border-radius:26px;overflow:hidden;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 28px rgba(255,255,255,.12);min-height:150px;display:grid;place-items:center;margin-bottom:12px;text-align:center}
+.media video{width:100%;max-height:300px;object-fit:contain;display:none;background:#000}
+.media .em{padding:22px;color:var(--mute);font-weight:800;letter-spacing:1.5px;font-size:13px}
+.step{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:14px}.step i{font-style:normal;font-size:11px;color:var(--mute);border:1px solid var(--edge);border-radius:8px;padding:4px 7px}
+.pb{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}.pb i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 12px #fff;transition:width .2s}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+.sw b{display:block;font-size:15px}.sw span{font-size:12px;color:var(--mute)}
+.tg{flex:none;width:52px;height:30px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.08);position:relative;cursor:pointer;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#999;transition:transform .2s,background .2s}
+.tg[aria-checked="true"]{background:rgba(255,255,255,.3)}.tg[aria-checked="true"]::after{transform:translateX(22px);background:#fff;box-shadow:0 0 12px #fff}
+.prof{text-align:center;margin-bottom:18px}
+.ring{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:40px;font-weight:800;border:2px solid #fff;box-shadow:0 0 28px rgba(255,255,255,.4);overflow:hidden}
+.prof h2{font-size:26px;font-weight:800;overflow-wrap:anywhere}.prof p{color:var(--mute);font-size:14px;margin:4px 0 10px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.8px;padding:6px 12px;border-radius:99px;border:1px solid #fff;box-shadow:0 0 14px rgba(255,255,255,.3)}
+.lab{font-size:11px;letter-spacing:1.4px;color:var(--mute);font-weight:800;margin:4px 2px 10px}
+.stat{padding:18px;text-align:center;border-radius:24px}.stat b{display:block;font-size:26px;margin-bottom:4px}.stat span{font-size:12px;letter-spacing:1px;color:var(--mute)}
+.hid{display:none!important}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:calc(100% - 40px);max-width:380px;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:99px;background:rgba(18,18,18,.86)}
+.tab{flex:1;height:46px;border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center;border-radius:99px;transition:color .2s,background .2s}
+.tab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.14)}
+.tab[aria-selected="true"] svg{filter:drop-shadow(0 0 6px #fff)}
+.plus{flex:none;width:64px;height:64px;margin:-24px 10px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,#fff,var(--cream));box-shadow:0 0 28px rgba(255,255,255,.5);transition:transform .2s}
+.plus.open{transform:rotate(45deg)}
+.plus svg{width:30px;height:30px;stroke:#111;fill:none;stroke-width:2.8;stroke-linecap:round}
+.scrim{position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .25s}.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:460px;z-index:8;padding:12px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:30px 30px 0 0;background:rgba(14,14,14,.97);transition:transform .32s cubic-bezier(.2,.9,.3,1.05)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+.sheet small{font-size:11px;letter-spacing:1.4px;color:var(--mute);font-weight:800}.sheet h3{font-size:24px;margin:6px 0 4px}.sheet p{font-size:14px;color:var(--mute);margin-bottom:16px}
+.opt{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:#fff;font:inherit;cursor:pointer;padding:14px;border-radius:22px;margin-bottom:10px}
+.opt:active{background:rgba(255,255,255,.1)}.opt .ico{margin:0}.opt b{display:block;font-size:16px}.opt span{font-size:13px;color:var(--mute)}.opt>svg{margin-left:auto}
+.sheet .cancel,.skip{display:block;margin:6px auto 0;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;cursor:pointer;padding:10px}
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 28px calc(30px + env(safe-area-inset-bottom,0px))}
+.gate.on{display:flex}
+.gate::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 30%,rgba(255,255,255,.12),transparent 70%);pointer-events:none}
+.gate>*{position:relative}
+.gate svg.gb{width:92px;height:92px;fill:#fff;margin-bottom:26px;filter:drop-shadow(0 0 18px rgba(255,255,255,.8)) drop-shadow(0 0 48px rgba(210,225,255,.5));animation:pulse 3.2s ease-in-out infinite}
+.gate h1{font-size:38px;letter-spacing:-1px;margin-bottom:12px}
+.gate p{color:var(--mute);font-size:16px;line-height:1.5;margin-bottom:28px;max-width:320px}
+.gate .btn{width:100%;max-width:340px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-140%);padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;z-index:30;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:90%;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="dots"></div>
+
+<div class="gate" id="gate" role="dialog" aria-label="Connect your TikTok">
+  <svg class="gb" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+  <h1>Connect your TikTok</h1>
+  <p>Log in with TikTok to see your profile and upload with TikTok Studio.</p>
+  <button class="btn" id="gConnect">Connect TikTok</button>
+  <button class="skip" id="gSkip">Skip for now</button>
+</div>
+
+<main class="app">
+<!-- HOME -->
+<section class="screen on" data-s="home">
+  <header><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Nexora</div><button class="glass av" id="hAv" data-go="profile" aria-label="Profile">R</button></header>
+  <div class="wel">Welcome back,</div><h1 id="hName">Rafi</h1>
+  <section class="glass hero">
+    <svg class="bolt" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9aa0ad"/><stop offset=".7" stop-color="#2a2d35"/><stop offset="1" stop-color="#d8dde8"/></linearGradient></defs><path d="M80 4L8 114h46l-14 82 72-112H66z" fill="url(#g)" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/></svg>
+    <h2>Nexora Pro</h2><p>Select, patch and upload in one tap</p><button class="btn" data-go="studio">Select video</button>
+  </section>
+  <div class="grid">
+    <button class="glass tile" data-go="studio"><div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></div><b>Select video</b><span>Patch and upload</span></button>
+    <button class="glass tile" id="tStudio"><div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M14 3v11a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/></svg></div><b>TikTok Studio</b><span>Desktop mode</span></button>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section class="screen" data-s="studio">
+  <div class="top"><button class="back" data-go="home" aria-label="Back"><svg class="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Nexora Upload<small>SELECT, PATCH, UPLOAD</small></h2></div>
+  <div class="glass card">
+    <div class="step"><i>01</i>Select video</div>
+    <div class="media"><div class="em" id="em2"><span>NO FILE SELECTED</span><br><span style="font-weight:400;letter-spacing:0;font-size:12px">MP4 or MOV</span></div><video id="vid2" controls playsinline muted></video></div>
+    <p class="note" id="fname" style="margin:0 0 12px">&nbsp;</p>
+    <button class="btn ghost full" id="pick2">Select video</button>
+  </div>
+  <div class="glass card">
+    <div class="step"><i>02</i>Patch</div>
+    <div class="pb"><i id="pbar"></i></div>
+    <p class="note" id="pstat" style="margin:10px 0 14px">Select a video first.</p>
+    <button class="btn full" id="patch" disabled>Patch</button>
+  </div>
+  <div class="glass card">
+    <div class="step"><i>03</i>Upload</div>
+    <p class="note" style="margin:0 0 14px">Opens TikTok Studio in desktop mode inside the app. Pick the patched video from your Gallery.</p>
+    <button class="btn full" id="upl">Upload</button>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="screen" data-s="profile">
+  <div class="prof">
+    <div class="glass ring" id="pRing">R</div>
+    <h2 id="pName">Rafi</h2>
+    <p id="pId">TikTok not connected</p>
+    <span class="chip hid" id="pVer">VERIFIED</span>
+    <p id="pBio" class="hid" style="margin-top:12px"></p>
+  </div>
+  <div id="pConnected" class="hid">
+    <div class="grid" style="margin-bottom:12px">
+      <div class="glass stat"><b id="sFol">0</b><span>FOLLOWERS</span></div>
+      <div class="glass stat"><b id="sFing">0</b><span>FOLLOWING</span></div>
+      <div class="glass stat"><b id="sLike">0</b><span>LIKES</span></div>
+      <div class="glass stat"><b id="sVid">0</b><span>VIDEOS</span></div>
+    </div>
+    <p class="note" id="pMsg" style="text-align:center;margin:0 0 14px"></p>
+    <button class="btn ghost full" id="pRef" style="margin-bottom:10px">Refresh profile</button>
+    <button class="btn ghost full" id="pOut" style="margin-bottom:18px">Disconnect TikTok</button>
+  </div>
+  <div id="pDisc">
+    <button class="btn full" id="pConn" style="margin-bottom:18px">Connect TikTok</button>
+  </div>
+  <div class="glass card"><div class="sw"><div><b>Reduce glow</b><span>Softer bolt glow</span></div><button class="tg" role="switch" aria-checked="false" aria-label="Reduce glow" data-k="calm"></button></div></div>
+</section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="glass sheet" id="sheet" role="dialog" aria-label="Upload options">
+  <small>CREATE &amp; SHARE</small><h3>Where would you like to upload?</h3><p>Choose how you want to share your video.</p>
+  <button class="opt" id="oTT"><div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M14 3v11a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/></svg></div><div><b>TikTok Studio</b><span>Open TikTok&rsquo;s upload tools</span></div><svg class="l" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="opt" id="oNx" style="border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.2)"><div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div><div><b>Nexora Upload</b><span>Select, patch, then upload</span></div><svg class="l" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="cancel" id="cancel">Cancel</button>
+</div>
+<input type="file" id="file2" accept="video/*" hidden>
+
+<nav class="glass" role="tablist" aria-label="Main">
+  <button class="tab" role="tab" aria-selected="true" data-go="home" aria-label="Home"><svg class="l" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+  <button class="plus" id="plus" aria-label="Create" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="tab" role="tab" aria-selected="false" data-go="profile" aria-label="Profile"><svg class="l" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+</nav>
+<div class="glass toast" id="toast" role="status"></div>
+
+<script src="patcher.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  var B=window.NexoraBridge;
+  var toast=$('toast'),tm;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on')},2400)}
+
+  /* navigation */
+  var tabs=document.querySelectorAll('.tab'),sheet=$('sheet'),scrim=$('scrim'),plus=$('plus');
+  function closeAll(){sheet.classList.remove('on');scrim.classList.remove('on');plus.classList.remove('open');plus.setAttribute('aria-expanded','false')}
+  function go(n){
+    closeAll();
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.dataset.s===n)});
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.go===n?'true':'false')});
+    window.scrollTo(0,0)
+  }
+  document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+  plus.addEventListener('click',function(){
+    if(sheet.classList.contains('on')){closeAll();return}
+    sheet.classList.add('on');scrim.classList.add('on');plus.classList.add('open');plus.setAttribute('aria-expanded','true')
+  });
+  scrim.addEventListener('click',closeAll);$('cancel').addEventListener('click',closeAll);
+  function openStudio(mode){if(B&&B.openStudio)B.openStudio(mode);else say('Opens TikTok inside the app')}
+  $('oTT').addEventListener('click',function(){closeAll();openStudio('upload')});
+  $('oNx').addEventListener('click',function(){go('studio')});
+  $('tStudio').addEventListener('click',function(){openStudio('upload')});
+
+  /* TikTok connect + profile */
+  var gate=$('gate'),skipped=false,prof=store.get('tkprof',null),outArm=0;
+  function loggedIn(){try{return !!(B&&B.isLoggedIn&&B.isLoggedIn())}catch(e){return false}}
+  function fmt(n){n=+n||0;if(n>=1e9)return (n/1e9).toFixed(1).replace(/\.0$/,'')+'B';if(n>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(n>=1e4)return (n/1e3).toFixed(1).replace(/\.0$/,'')+'K';return n.toLocaleString('en-US')}
+  function avatar(el,url,letter){
+    el.textContent='';
+    if(url){var im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onerror=function(){el.textContent=letter};im.src=url;el.appendChild(im)}
+    else el.textContent=letter
+  }
+  function renderProfile(){
+    var on=loggedIn(),p=on?prof:null;
+    $('pConnected').classList.toggle('hid',!on);$('pDisc').classList.toggle('hid',on);
+    var name=(p&&p.name)||'Rafi',letter=(name.charAt(0)||'R').toUpperCase();
+    $('hName').textContent=name;$('pName').textContent=name;
+    avatar($('hAv'),p&&p.avatar,letter);avatar($('pRing'),p&&p.avatar,letter);
+    $('pId').textContent=p&&p.id?'@'+p.id:(on?'Loading TikTok profile...':'TikTok not connected');
+    $('pVer').classList.toggle('hid',!(p&&p.verified));
+    var bio=$('pBio');bio.textContent=(p&&p.bio)||'';bio.classList.toggle('hid',!(p&&p.bio));
+    $('sFol').textContent=fmt(p&&p.followers);$('sFing').textContent=fmt(p&&p.following);
+    $('sLike').textContent=fmt(p&&p.likes);$('sVid').textContent=fmt(p&&p.videos)
+  }
+  function refresh(){
+    if(!(B&&B.fetchProfile)||!loggedIn())return;
+    $('pMsg').textContent='Loading profile...';
+    B.fetchProfile()
+  }
+  window.nxProfile=function(p){
+    if(p&&p.ok){prof=p;store.set('tkprof',p);$('pMsg').textContent='Profile updated'}
+    else $('pMsg').textContent='Could not load the profile. Tap Refresh to try again.';
+    renderProfile()
+  };
+  function checkGate(){
+    if(loggedIn()){gate.classList.remove('on');if(!prof||!prof.ok)renderProfile();refresh()}
+    else{prof=null;if(!skipped)gate.classList.add('on')}
+    renderProfile()
+  }
+  window.nxResume=function(){var was=gate.classList.contains('on')||!loggedIn();if(loggedIn()&&was)say('TikTok connected');checkGate()};
+  $('gConnect').addEventListener('click',function(){openStudio('login')});
+  $('pConn').addEventListener('click',function(){openStudio('login')});
+  $('gSkip').addEventListener('click',function(){skipped=true;gate.classList.remove('on')});
+  $('pRef').addEventListener('click',refresh);
+  $('pOut').addEventListener('click',function(){
+    var now=Date.now();
+    if(now-outArm>3000){outArm=now;say('Tap again to disconnect');return}
+    try{B&&B.logout&&B.logout()}catch(e){}
+    prof=null;store.set('tkprof',null);skipped=false;checkGate();say('TikTok disconnected')
+  });
+
+  /* select > patch > upload */
+  var vid2=$('vid2'),url2=null,file2=$('file2'),picked=null;
+  function setBar(p){$('pbar').style.width=p+'%'}
+  function stat(t){$('pstat').textContent=t}
+  function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'')};r.onerror=rej;r.readAsDataURL(blob)})}
+  async function saveOut(u8,name){
+    if(B&&B.beginSave){
+      var id=B.beginSave(name);
+      if(!id||id.indexOf('ERR')===0)throw new Error(id||'Cannot create file');
+      var CH=3*1024*1024;
+      try{
+        for(var o=0;o<u8.length;o+=CH){
+          var part=await b64(new Blob([u8.subarray(o,o+CH)]));
+          if(B.writeChunk(id,part)!=='ok')throw new Error('Write failed');
+          setBar(40+Math.round(55*Math.min(1,(o+CH)/u8.length)))
+        }
+      }catch(e){B.abortSave(id);throw e}
+      var r=B.endSave(id);if(String(r).indexOf('ERR')===0)throw new Error(r)
+    }else{
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u8],{type:'video/mp4'}));a.download=name;
+      document.body.appendChild(a);a.click();a.remove()
+    }
+  }
+  $('pick2').addEventListener('click',function(){file2.click()});
+  file2.addEventListener('change',function(){
+    var f=file2.files[0];if(!f)return;
+    picked=f;
+    if(url2)URL.revokeObjectURL(url2);url2=URL.createObjectURL(f);
+    vid2.src=url2;vid2.style.display='block';$('em2').style.display='none';
+    $('fname').textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB)';
+    $('patch').disabled=false;setBar(0);stat('Ready. Tap Patch.')
+  });
+  $('patch').addEventListener('click',async function(){
+    if(!picked)return;
+    var btn=$('patch');btn.disabled=true;
+    try{
+      if(!window.HidzzMp4Patcher)throw new Error('Patcher not loaded');
+      stat('Reading file...');setBar(5);
+      var u8=new Uint8Array(await picked.arrayBuffer());
+      var c=HidzzMp4Patcher.checkCompatibility(u8);
+      if(!c.compatible)throw new Error(c.reason||'Not an MP4 or MOV');
+      stat('Patching...');setBar(20);
+      await new Promise(function(r){setTimeout(r,40)});
+      var res=HidzzMp4Patcher.processAndReport(u8);
+      var rp=res.report,name='Nexora_'+Date.now()+'.mp4';
+      stat('Saving to Gallery...');setBar(40);
+      await saveOut(res.bytes,name);
+      setBar(100);
+      stat('Saved to Gallery (Movies/Nexora): '+name+'  '+rp.width+'x'+rp.height+(rp.fps?' @ '+Math.round(rp.fps)+' fps':''));
+      say('Patched and saved')
+    }catch(e){setBar(0);stat('Failed: '+((e&&e.message)||e))}
+    btn.disabled=false
+  });
+  $('upl').addEventListener('click',function(){openStudio('upload')});
+
+  /* settings */
+  var prefs=store.get('prefs',{calm:false});
+  function applyPrefs(){
+    document.querySelectorAll('.tg').forEach(function(t){t.setAttribute('aria-checked',!!prefs[t.dataset.k])});
+    var b=document.querySelector('.bolt');b.style.animation=prefs.calm?'none':'';b.style.opacity=prefs.calm?.7:1
+  }
+  document.querySelectorAll('.tg').forEach(function(t){t.addEventListener('click',function(){prefs[t.dataset.k]=!prefs[t.dataset.k];store.set('prefs',prefs);applyPrefs()})});
+  applyPrefs();
+
+  /* Android back */
+  window.nxBack=function(){
+    if(gate.classList.contains('on'))return false;
+    if(sheet.classList.contains('on')){closeAll();return true}
+    var o=document.querySelector('.screen.on');
+    if(o&&o.dataset.s!=='home'){go('home');return true}
+    return false
+  };
+
+  checkGate();
+})();
+</script>
+</body>
+</html>
