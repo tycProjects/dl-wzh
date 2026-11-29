@@ -1,0 +1,18 @@
+version: 2.9.3
+apkFileName: LauncherX.apk
+isFrameworkApk: false
+usesFramework:
+  ids: []
+sdkInfo:
+  minSdkVersion: 23
+  targetSdkVersion: 28
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 1
+  versionName: '1.0'
+resourcesAreCompressed: false
+sharedLibrary: false
+doNotCompress:
+- resources.arsc
