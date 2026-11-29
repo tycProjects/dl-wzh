@@ -1,3 +1,4 @@
+@file:OptIn(ExperimentalFoundationApi::class)
 package com.emoncamera.app
 
 import android.content.ActivityNotFoundException
@@ -71,6 +72,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.foundation.ExperimentalFoundationApi
 
 private val Yellow = Color(0xFFFFD60A)
 private val Red = Color(0xFFFF453A)
