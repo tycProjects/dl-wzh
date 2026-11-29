@@ -54,6 +54,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.roundToInt
+import androidx.compose.foundation.layout.fillMaxHeight
 
 /** Rounded, softly shadowed card used across the redesigned screens. */
 @Composable
