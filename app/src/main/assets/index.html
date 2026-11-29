@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VORTEX BOOST</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="logo">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M24 4a20 20 0 1 1-20 20"/><path d="M24 14a10 10 0 1 1-10 10"/><circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none"/></svg>
+  </div>
+  <nav>
+    <button class="nav on" data-a="go" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
+    <button class="nav" data-a="go" data-v="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add game</span></button>
+    <button class="nav" data-a="go" data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Settings</span></button>
+  </nav>
+  <div class="edition">Basic</div>
+</aside>
+
+<main id="main">
+  <section id="v-home" class="page on">
+    <header class="top">
+      <div><h1 class="brand">VORTEX <b>BOOST</b></h1><p class="sub">Game hub untuk game yang sudah ada di perangkatmu.</p></div>
+      <button class="btn primary" data-a="go" data-v="add">ADD GAME</button>
+    </header>
+    <div class="stats">
+      <div class="stat"><em id="s-lib">0</em><span>Game di library</span></div>
+      <div class="stat"><em id="s-fav">0</em><span>Favorit</span></div>
+      <div class="stat hot" data-a="go" data-v="add"><em id="s-det">0</em><span>Game terdeteksi di perangkat</span></div>
+    </div>
+    <div id="favwrap" hidden><h2>Favorit</h2><div id="favrow" class="grid"></div></div>
+    <h2>Library</h2>
+    <div id="lib" class="grid"></div>
+  </section>
+
+  <section id="v-add" class="page">
+    <header class="top">
+      <div><h1>Add game</h1><p class="sub" id="add-sub"></p></div>
+      <div class="searchbox"><input id="q" type="search" placeholder="Cari aplikasi" autocomplete="off"></div>
+    </header>
+    <div class="chips">
+      <button class="chip on" data-a="filt" data-f="games">Game terdeteksi</button>
+      <button class="chip" data-a="filt" data-f="all">Semua aplikasi</button>
+    </div>
+    <div id="applist" class="rows"></div>
+  </section>
+
+  <section id="v-detail" class="page">
+    <button class="btn ghost back" data-a="back">Kembali</button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="v-settings" class="page">
+    <header class="top"><div><h1>Settings</h1><p class="sub">Informasi aplikasi</p></div></header>
+    <div class="info">
+      <div><span>Aplikasi</span><b>VORTEX BOOST</b></div>
+      <div><span>Versi</span><b id="i-ver">-</b></div>
+      <div><span>Edisi</span><b>Basic</b></div>
+      <div><span>Developer</span><b>apizh</b></div>
+      <div><span>Package</span><b id="i-pkg">-</b></div>
+    </div>
+    <div class="about">
+      <h2>Tentang VORTEX BOOST</h2>
+      <p>VORTEX BOOST adalah game launcher: tempat mengumpulkan, mengelola, dan membuka game yang sudah terpasang di perangkat Android. Setiap game dijalankan sebagai aplikasi tersendiri.</p>
+      <p>Aplikasi ini bukan game booster performa dan tidak mengubah FPS maupun kinerja perangkat. Library disimpan secara lokal di perangkat ini.</p>
+    </div>
+    <button class="btn danger" data-a="reset">Kosongkan library</button>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
