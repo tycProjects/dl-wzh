@@ -1,0 +1,6 @@
+{
+  "name": "IQ Edit",
+  "description": "Think Smarter. Create Better. Complete personal AI assistant with multi-turn chat, specialized AI tools, image studio, and persistent cloud history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

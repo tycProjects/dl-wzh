@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">IQ Edit</string>
+    <string name="app_tagline">Think Smarter. Create Better.</string>
+    <string name="nav_new_chat">New Chat</string>
+    <string name="nav_ai_chat">AI Chat</string>
+    <string name="nav_ai_tools">AI Tools</string>
+    <string name="nav_image_studio">Image Studio</string>
+    <string name="nav_api_settings">API Settings</string>
+    <string name="nav_user_settings">User Settings</string>
+    <string name="search_conversations_hint">Search conversations...</string>
+    <string name="chat_input_hint">Ask IQ Edit anything (English or বাংলা)...</string>
+    <string name="firebase_notice_banner">Preview Mode active. Configure your Google AI Studio (AIza...), Vertex Express (AQ.), or OpenAI API key in API Settings for live responses.</string>
+    <string name="image_setup_notice">No live Image Generation API is configured. Add your Google AI Studio, Vertex Express (AQ.), or OpenAI API key in API Settings to generate real images.</string>
+    <string name="cd_open_drawer">Open navigation menu</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_iq_edit_logo">IQ Edit logo</string>
+    <string name="cd_copy_response">Copy response</string>
+    <string name="cd_regenerate_response">Regenerate response</string>
+    <string name="cd_edit_message">Edit and resend message</string>
+    <string name="cd_download_image">Save image to device</string>
+</resources>
