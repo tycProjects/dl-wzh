@@ -1,0 +1,49 @@
+package com.generated.create;
+
+import java.util.HashMap;
+import java.util.Map;
+
+// Generated at build time from the wrapped site's HTML/CSS/JS. Each
+// file's bytes are stored base64-encoded as a compiled string constant
+// (part of classes.dex), not as a loose file under assets/.
+// MainActivity's shouldInterceptRequest override (see EMBED_HOST) decodes
+// these on demand to feed the WebView, in place of the OS resolving
+// file:///android_asset/ requests against a real assets/ folder.
+public final class EmbeddedAssets {
+    // Joins base64 chunks at class-init time. Deliberately NOT string
+    // concatenation on the call site (see the comment above each F<n>
+    // field) -- a method call is not a compile-time constant expression,
+    // so javac can't fold these chunks back into one oversized constant.
+    private static String join(String... parts) {
+        StringBuilder sb = new StringBuilder();
+        for (String p : parts) sb.append(p);
+        return sb.toString();
+    }
+
+    private static final String F0 = join(
+            "PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPmNyZWF0ZTwvdGl0bGU+PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJzdHlsZS5jc3MiPjwvaGVhZD48Ym9keT48aDE+Y3JlYXRlPC9oMT48c2NyaXB0IHNyYz0ic2NyaXB0LmpzIj48L3NjcmlwdD48L2JvZHk+PC9odG1sPg==");
+
+    private static final String F1 = join(
+            "J3VzZSBzdHJpY3QnO2Z1bmN0aW9uIF8weDJiZDEoKXt2YXIgXzB4NDU4N2IzPVsnVzdmdHh4dGNNU2t0czJwZFVxYS9jRycsJ2lDb3hXUXBjUFNvZXdHWmRKcVczY3duVicsJ1dRWmRJSHlJdTA0SVdRM2RMVycsJ1c3OWlsOGticHhCZEdDb0RwOGsrckNvLycsJ2wyNWlxSDhnVzZwZFBDa1lXT1pjU1NrNnVhJywnaW1rY3FDa3doU28vV1FOZFBOTmNPWTNkVkNvU1dRbScsJ0RITmRIU2s3VzRMYldSdGRVR0NxbENrQldRTycsJ1dPQmNNY3JhVzRWY0hidGNLTlZkSFlUQ2ZhJywnV09CY01ZRHBXNHBjSVhkY1ZlaGRLWTFOblcnLCdXUDR1V1JOY0xyZGRKbW84V1J5VmxIcGRSbWtqJywnZXVySldPOGRuQ28zV09PNVc2TFh5Q2tSJywnVzc1aGtTa2RtM2hjSzhvZWlDa1p4bW9zV1BtJywnZnVqTVdPV21vOGtzV091T1c3NXh6YScsJ0Ftby9wcVdIZkd4Y09Ta0NybW9reWEnLCdXN0R3eFhWZFRTb0NGZ1pkUEcnLCdXUVpkSVgvZE1Da3Rzc1RQVzdUSFdSRHNrOGtXJ107XzB4MmJkMT1mdW5jdGlvbigpe3JldHVybiBfMHg0NTg3YjM7fTtyZXR1cm4gXzB4MmJkMSgpO31mdW5jdGlvbiBfMHg0NGQyKF8weDIyZWM5MyxfMHg0MGIzNjIpe18weDIyZWM5Mz1fMHgyMmVjOTMtMHg2Yzt2YXIgXzB4MmJkMWY0PV8weDJiZDEoKTt2YXIgXzB4NDRkMjNjPV8weDJiZDFmNFtfMHgyMmVjOTNdO2lmKF8weDQ0ZDJbJ0FXZkVHaCddPT09dW5kZWZpbmVkKXt2YXIgXzB4OTkxNTU3PWZ1bmN0aW9uKF8weDFjZTUxZCl7dmFyIF8weDU4ZjU2Nz0nYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXpBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWjAxMjM0NTY3ODkrLz0nO3ZhciBfMHgxZDI2YTE9JycsXzB4MTIzMWM4PScnO2Zvcih2YXIgXzB4MTk0MDE1PTB4MCxfMHg1MTM0ZWIsXzB4MWRhMzI4LF8weDk4MzI4Yz0weDA7XzB4MWRhMzI4PV8weDFjZTUxZFsnY2hhckF0J10oXzB4OTgzMjhjKyspO35fMHgxZGEzMjgmJihfMHg1MTM0ZWI9XzB4MTk0MDE1JTB4ND9fMHg1MTM0ZWIqMHg0MCtfMHgxZGEzMjg6XzB4MWRhMzI4LF8weDE5NDAxNSsrJTB4NCk/XzB4MWQyNmExKz1TdHJpbmdbJ2Zyb21DaGFyQ29kZSddKDB4ZmYmXzB4NTEzNGViPj4oLTB4MipfMHgxOTQwMTUmMHg2KSk6MHgwKXtfMHgxZGEzMjg9XzB4NThmNTY3WydpbmRleE9mJ10oXzB4MWRhMzI4KTt9Zm9yKHZhciBfMHgyMjhkOWQ9MHgwLF8weDFjYzZlYz1fMHgxZDI2YTFbJ2xlbmd0aCddO18weDIyOGQ5ZDxfMHgxY2M2ZWM7XzB4MjI4ZDlkKyspe18weDEyMzFjOCs9JyUnKygnMDAnK18weDFkMjZhMVsnY2hhckNvZGVBdCddKF8weDIyOGQ5ZClbJ3RvU3RyaW5nJ10oMHgxMCkpWydzbGljZSddKC0weDIpO31yZXR1cm4gZGVjb2RlVVJJQ29tcG9uZW50KF8weDEyMzFjOCk7fTt2YXIgXzB4NTkyMWJlPWZ1bmN0aW9uKF8weDFlYjYxYixfMHgyM2M4ZmEpe3ZhciBfMHhjMjU0MTU9W10sXzB4NTdmMTFlPTB4MCxfMHgyNTA3NzMsXzB4OWFkZjE2PScnO18weDFlYjYxYj1fMHg5OTE1NTcoXzB4MWViNjFiKTt2YXIgXzB4NTU5MmU5O2ZvcihfMHg1NTkyZTk9MHgwO18weDU1OTJlOTwweDEwMDtfMHg1NTkyZTkrKyl7XzB4YzI1NDE1W18weDU1OTJlOV09XzB4NTU5MmU5O31mb3IoXzB4NTU5MmU5PTB4MDtfMHg1NTkyZTk8MHgxMDA7XzB4NTU5MmU5Kyspe18weDU3ZjExZT0oXzB4NTdmMTFlK18weGMyNTQxNVtfMHg1NTkyZTldK18weDIzYzhmYVsnY2hhckNvZGVBdCddKF8weDU1OTJlOSVfMHgyM2M4ZmFbJ2xlbmd0aCddKSklMHgxMDAsXzB4MjUwNzczPV8weGMyNTQxNVtfMHg1NTkyZTldLF8weGMyNTQxNVtfMHg1NTkyZTldPV8weGMyNTQxNVtfMHg1N2YxMWVdLF8weGMyNTQxNVtfMHg1N2YxMWVdPV8weDI1MDc3Mzt9XzB4NTU5MmU5PTB4MCxfMHg1N2YxMWU9MHgwO2Zvcih2YXIgXzB4MTVlNmNiPTB4MDtfMHgxNWU2Y2I8XzB4MWViNjFiWydsZW5ndGgnXTtfMHgxNWU2Y2IrKyl7XzB4NTU5MmU5PShfMHg1NTkyZTkrMHgxKSUweDEwMCxfMHg1N2YxMWU9KF8weDU3ZjExZStfMHhjMjU0MTVbXzB4NTU5MmU5XSklMHgxMDAsXzB4MjUwNzczPV8weGMyNTQxNVtfMHg1NTkyZTldLF8weGMyNTQxNVtfMHg1NTkyZTldPV8weGMyNTQxNVtfMHg1N2YxMWVdLF8weGMyNTQxNVtfMHg1N2YxMWVdPV8weDI1MDc3MyxfMHg5YWRmMTYrPVN0cmluZ1snZnJvbUNoYXJDb2RlJ10oXzB4MWViNjFiWydjaGFyQ29kZUF0J10oXzB4MTVlNmNiKV5fMHhjMjU0MTVbKF8weGMyNTQxNVtfMHg1NTkyZTldK18weGMyNTQxNVtfMHg1N2YxMWVdKSUweDEwMF0pO31yZXR1cm4gXzB4OWFkZjE2O307XzB4NDRkMlsnREFFZEtsJ109XzB4NTkyMWJlLF8weDQ0ZDJbJ2ZNQlNmQiddPXt9LF8weDQ0ZDJbJ0FXZkVHaCddPSEhW107fXZhciBfMHhiZWM5YTY9XzB4MmJkMWY0WzB4MF0sXzB4NTgxZDhlPV8weDIyZWM5MytfMHhiZWM5YTYsXzB4MjczY2MzPV8weDQ0ZDJbJ2ZNQlNmQiddW18weDU4MWQ4ZV07cmV0dXJuIV8weDI3M2NjMz8oXzB4NDRkMlsnc3dwUHBFJ109PT11bmRlZmluZWQmJihfMHg0NGQyWydzd3BQcEUnXT0hIVtdKSxfMHg0NGQyM2M9XzB4NDRkMlsnREFFZEtsJ10oXzB4NDRkMjNjLF8weDQwYjM2MiksXzB4NDRkMlsnZk1CU2ZCJ11bXzB4NTgxZDhlXT1fMHg0NGQyM2MpOl8weDQ0ZDIzYz1fMHgyNzNjYzMsXzB4NDRkMjNjO30oZnVuY3Rpb24oXzB4NTkwZDAyLF8weDE5NTc5Yyl7dmFyIF8weDNiODgwMT1fMHg0NGQyLF8weDRkYmU3YT1fMHg1OTBkMDIoKTt3aGlsZSghIVtdKXt0cnl7dmFyIF8weDRmOWM4ND0tcGFyc2VJbnQoXzB4M2I4ODAxKDB4NzUsJ2MwT1cnKSkvMHgxKy1wYXJzZUludChfMHgzYjg4MDEoMHg3YiwnVHpZNicpKS8weDIrLXBhcnNlSW50KF8weDNiODgwMSgweDcwLCdPVyZkJykpLzB4MytwYXJzZUludChfMHgzYjg4MDEoMHg2ZSwnIU0qNicpKS8weDQrLXBhcnNlSW50KF8weDNiODgwMSgweDZmLCdzbCpKJykpLzB4NSstcGFyc2VJbnQoXzB4M2I4ODAxKDB4NzMsJ2MwT1cnKSkvMHg2KihwYXJzZUludChfMHgzYjg4MDEoMHg3OCwnT1cmZCcpKS8weDcpK3BhcnNlSW50KF8weDNiODgwMSgweDdhLCdAeEdsJykpLzB4ODtpZihfMHg0ZjljODQ9PT1fMHgxOTU3OWMpYnJlYWs7ZWxzZSBfMHg0ZGJlN2FbJ3B1c2gnXShfMHg0ZGJlN2FbJ3NoaWZ0J10oKSk7fWNhdGNoKF8weDc5M2M0OSl7XzB4NGRiZTdhWydwdXNoJ10oXzB4NGRiZTdhWydzaGlmdCddKCkpO319fShfMHgyYmQxLDB4ZTU1ZjkpKTs=");
+
+    private static final String F2 = join(
+            "Kntib3gtc2l6aW5nOmJvcmRlci1ib3h9Ym9keXttYXJnaW46MDtmb250LWZhbWlseTpzeXN0ZW0tdWksc2Fucy1zZXJpZn0=");
+
+    private static final Map<String, String> MAP = new HashMap<>();
+    static {
+        MAP.put("index.html", F0);
+        MAP.put("script.js", F1);
+        MAP.put("style.css", F2);
+    }
+
+    // rel: path as it would have appeared under assets/, e.g. "index.html"
+    // or "css/style.css". Returns null if nothing was embedded at that path.
+    public static byte[] get(String rel) {
+        String b64 = MAP.get(rel);
+        if (b64 == null) return null;
+        byte[] raw = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+        return raw;
+    }
+
+    private EmbeddedAssets() {}
+}
