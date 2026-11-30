@@ -1,0 +1,6 @@
+{
+  "name": "United for Humans",
+  "description": "Anvex™ — বাংলাদেশ সেবামূলক সংগঠন। মানুষের পাশে, মানবতার জন্য — রক্তদান, মানবিক সেবা, স্বেচ্ছাসেবক, আর্থিক স্বচ্ছতা ও সামাজিক কল্যাণের সমন্বিত নেটিভ অ্যান্ড্রয়েড প্ল্যাটফর্ম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

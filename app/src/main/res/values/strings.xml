@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">United for Humans</string>
+    <string name="org_name">Anvex™</string>
+    <string name="org_type_bn">বাংলাদেশ সেবামূলক সংগঠন</string>
+    <string name="tagline_bn">মানুষের পাশে, মানবতার জন্য</string>
+    <string name="tagline_en">Together for a Better Tomorrow.</string>
+    <string name="powered_by_anvex">POWERED BY ANVEX ™</string>
+</resources>
