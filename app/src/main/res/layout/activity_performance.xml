@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView style="@style/TxtTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="📈 Performance Monitor" />
+
+            <LinearLayout android:id="@+id/pfCardDevice" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Device" />
+                <TextView android:id="@+id/tvPerfDevice" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="…" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                    <com.hb.gamespace.GaugeView android:id="@+id/gBattery" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:tag="Battery" />
+                    <com.hb.gamespace.GaugeView android:id="@+id/gRam" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:tag="RAM" />
+                    <com.hb.gamespace.GaugeView android:id="@+id/gTemp" android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:tag="Temp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/pfCardBattery" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔋 Battery &amp; temperature" />
+                <TextView android:id="@+id/tvPerfBattery" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="…" />
+                <TextView android:id="@+id/tvPerfTemp" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="…" />
+                <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Battery temperature (°C), last ~80 s" />
+                <com.hb.gamespace.LineGraphView android:id="@+id/graphTemp" android:layout_width="match_parent" android:layout_height="90dp" android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/pfCardRam" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🧠 Memory &amp; storage" />
+                <TextView android:id="@+id/tvPerfRam" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="…" />
+                <ProgressBar android:id="@+id/pbPerfRam" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:progressTint="#B14CFF" />
+                <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="RAM used (%), last ~80 s" />
+                <com.hb.gamespace.LineGraphView android:id="@+id/graphRam" android:layout_width="match_parent" android:layout_height="90dp" android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/tvPerfStorage" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="…" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/pfCardTips" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔋 Battery-friendly operation" />
+                <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• This screen refreshes every 2 seconds only while it is open.\n• CPU temperature isn’t available without root, so battery temperature is shown.\n• HB GAME SPACE never force-stops or clears other apps; Android manages memory itself.\n• For best battery life, use Gaming Mode only while you play." />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/bottom_nav" />
+</LinearLayout>

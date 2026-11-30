@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView style="@style/TxtTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="🔁 Macro Center" />
+
+            <LinearLayout android:id="@+id/mcAccess" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <TextView style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Accessibility permission" />
+                <TextView android:id="@+id/tvService" style="@style/TxtBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="…" />
+                <TextView android:id="@+id/tvMacroStatus" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:layout_marginTop="4dp" android:text="Idle" />
+                <Button android:id="@+id/btnEnableAccess" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Why it’s needed / Enable" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/mcAck" style="@style/Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+                <CheckBox android:id="@+id/cbAck" style="@style/TxtBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="I will only use macros in games and apps where automation is allowed, and never in competitive or online play that forbids it." />
+            </LinearLayout>
+
+            <Button android:id="@+id/btnNewMacro" style="@style/BtnPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="＋ New macro profile" />
+
+            <TextView android:id="@+id/tvEmptyMacro" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No macro profiles yet." />
+            <LinearLayout android:id="@+id/macroList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/bottom_nav" />
+</LinearLayout>

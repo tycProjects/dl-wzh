@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView style="@style/TxtTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎮 My Games" />
+        <TextView android:id="@+id/tvGamesCount" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 games" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnAddGame" style="@style/BtnPrimary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginRight="6dp" android:layout_weight="1" android:text="＋ Add game" />
+            <Button android:id="@+id/btnScanGames" style="@style/BtnOutline" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_weight="1" android:text="Scan for games" />
+        </LinearLayout>
+
+        <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Tap a game to launch it. Long-press to remove it from the list." />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvEmptyGames"
+        style="@style/TxtBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="No games yet. Tap “Scan for games” or “Add game”."
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/gamesList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"
+        android:paddingBottom="12dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp" />
+
+    <include layout="@layout/bottom_nav" />
+</LinearLayout>

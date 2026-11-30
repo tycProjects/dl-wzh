@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Profile name" />
+    <EditText android:id="@+id/eName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="e.g. Daily check-in" android:inputType="text" android:maxLength="40" android:textColor="#F2EAFF" android:textColorHint="#7A6E94" />
+
+    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Target game (macro only runs inside it)" />
+    <Spinner android:id="@+id/spGame" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Repeat count (1–9999)" />
+    <EditText android:id="@+id/eLoops" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="4" android:textColor="#F2EAFF" />
+
+    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Pause between repeats (ms, 0–60000)" />
+    <EditText android:id="@+id/eGap" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="5" android:textColor="#F2EAFF" />
+
+    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Start delay after launching the game (sec, 1–60)" />
+    <EditText android:id="@+id/eStart" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="2" android:textColor="#F2EAFF" />
+</LinearLayout>

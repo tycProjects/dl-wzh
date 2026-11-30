@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView style="@style/TxtTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="Account" />
+
+            <LinearLayout
+                android:id="@+id/acCardProfile"
+                style="@style/Glass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/acAvatar"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_play"
+                    android:gravity="center"
+                    android:text="P"
+                    android:textColor="#FFFFFF"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/acName" style="@style/TxtHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Player" android:textSize="20sp" />
+                    <TextView android:id="@+id/acId" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="HB-XXXXXX" android:textSize="13sp" />
+                </LinearLayout>
+
+                <Button android:id="@+id/acEdit" style="@style/BtnOutline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="40dp" android:text="Edit" />
+            </LinearLayout>
+
+            <Button android:id="@+id/acCopy" style="@style/BtnOutline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="Copy my User ID" />
+
+            <LinearLayout
+                android:id="@+id/acCardStats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:orientation="horizontal">
+
+                <LinearLayout style="@style/Glass" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginRight="6dp" android:layout_weight="1" android:padding="12dp">
+                    <TextView android:id="@+id/acLaunches" style="@style/TxtStat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Game launches" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Glass" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="3dp" android:layout_marginRight="3dp" android:layout_weight="1" android:padding="12dp">
+                    <TextView android:id="@+id/acSessions" style="@style/TxtStat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mode sessions" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Glass" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_weight="1" android:padding="12dp">
+                    <TextView android:id="@+id/acTime" style="@style/TxtStat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" />
+                    <TextView style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Time in mode" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/acMsgTitle" style="@style/TxtHeader" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:letterSpacing="0.1" android:text="MESSAGES" />
+                <TextView android:id="@+id/acMarkAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="true" android:padding="6dp" android:text="Mark all read" android:textColor="#E040FB" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/acRefresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="true" android:padding="6dp" android:text="Refresh" android:textColor="#E040FB" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/acMsgEmpty" style="@style/TxtMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No messages yet." />
+            <LinearLayout android:id="@+id/acMsgList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/bottom_nav" />
+</LinearLayout>

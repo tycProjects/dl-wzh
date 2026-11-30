@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">HB GAME SPACE</string>
+    <string name="accessibility_description">Lets HB Game Space (1) replay the taps you recorded, (2) turn the keys you choose into taps, only inside your chosen game, and (3) know which app is in front. It does not read your screen, passwords or messages.</string>
+</resources>

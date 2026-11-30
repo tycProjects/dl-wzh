@@ -1,0 +1,58 @@
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_main</item>
+        <item name="android:statusBarColor">#07030F</item>
+        <item name="android:navigationBarColor">#07030F</item>
+        <item name="android:colorAccent">#B14CFF</item>
+        <item name="android:textColorPrimary">#F2EAFF</item>
+        <item name="android:textColorSecondary">#A99BC4</item>
+    </style>
+
+    <style name="Glass">
+        <item name="android:background">@drawable/bg_glass</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="TxtTitle">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#F2EAFF</item>
+    </style>
+    <style name="TxtHeader">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#E9C8FF</item>
+    </style>
+    <style name="TxtBody">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#F2EAFF</item>
+    </style>
+    <style name="TxtMuted">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">#A99BC4</item>
+    </style>
+    <style name="TxtStat">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#E040FB</item>
+    </style>
+
+    <style name="BtnPrimary">
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="BtnOutline" parent="BtnPrimary">
+        <item name="android:background">@drawable/bg_button_outline</item>
+    </style>
+    <style name="BtnDanger" parent="BtnPrimary">
+        <item name="android:background">@drawable/bg_button_danger</item>
+    </style>
+</resources>
