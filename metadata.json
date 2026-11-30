@@ -1,0 +1,6 @@
+{
+  "name": "Deshi Edit",
+  "description": "ভিডিও, অডিও, ভয়েস ওভার, ওভারলে, ইফেক্ট এবং অ্যানিমেশনসহ সম্পূর্ণ ভিডিও এডিটিং অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
