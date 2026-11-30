@@ -1,0 +1,1 @@
+The supplied mockup-studio.html is preserved as a design reference only. It is a standalone device/mockup editor, not a Tone Control equalizer UI or Android layout. Its CSS/interaction code is not imported into the Android app. Tone Maxxing uses a native Android UI refresh inspired by its dark, animated, layered visual direction.
