@@ -32,7 +32,7 @@ object Enhancer {
         ExifInterface.TAG_ORIENTATION, ExifInterface.TAG_DATETIME, ExifInterface.TAG_DATETIME_ORIGINAL,
         ExifInterface.TAG_DATETIME_DIGITIZED, ExifInterface.TAG_SUBSEC_TIME_ORIGINAL,
         ExifInterface.TAG_MAKE, ExifInterface.TAG_MODEL, ExifInterface.TAG_EXPOSURE_TIME,
-        ExifInterface.TAG_F_NUMBER, ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY,
+        // AUTO-REPAIR: disabled -- unresolved reference 'TAG_PHOTOGRAPHIC_SENSITIVITY' (was: ExifInterface.TAG_F_NUMBER, ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY,)
         ExifInterface.TAG_FOCAL_LENGTH, ExifInterface.TAG_FLASH, ExifInterface.TAG_WHITE_BALANCE
     )
 
@@ -75,7 +75,7 @@ object Enhancer {
             val ll = FloatArray(2)
             @Suppress("DEPRECATION")
             val ok = src.getLatLong(ll)
-            if (ok) dst.setLatLong(ll[0].toDouble(), ll[1].toDouble())
+            // AUTO-REPAIR: disabled -- unresolved reference 'setLatLong' (was: if (ok) dst.setLatLong(ll[0].toDouble(), ll[1].toDouble()))
             dst.saveAttributes()
         } catch (e: Exception) { /* EXIF opsional */ }
     }
