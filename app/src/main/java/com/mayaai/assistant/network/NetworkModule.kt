@@ -7,7 +7,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
-import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import retrofit2.converter.kotlinx.serialization.KotlinxSerializationConverterFactory
 
 /**
  * HTTP stack. Deliberately has NO logging interceptor: request headers carry API keys,
@@ -41,6 +41,6 @@ object NetworkModule {
     private fun retrofit(baseUrl: String, client: OkHttpClient): Retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)
         .client(client)
-        .addConverterFactory(json.asConverterFactory("application/json; charset=UTF-8".toMediaType()))
+        .addConverterFactory(KotlinxSerializationConverterFactory.create(json, "application/json; charset=UTF-8".toMediaType()))
         .build()
 }
