@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Ethio Tik</string>
+    <string name="tagline">Create, Groove, and Share Ethiopia\'s Pulse</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="tab_for_you">For You</string>
+    <string name="tab_following">Following</string>
+    <string name="tab_friends">Friends</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_profile">Profile</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="empty_feed_title">Your Ethio Tik Stage Awaits</string>
+    <string name="empty_feed_subtitle">Record a 15–60s video, import from your gallery, or publish an HLS/MP4 stream to launch the feed.</string>
+    <string name="action_record_video">Record Video</string>
+    <string name="action_pick_video">Pick from Gallery</string>
+    <string name="action_publish">Publish Video</string>
+    <string name="action_save_draft">Save Draft</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="cd_app_logo">Ethio Tik emblem</string>
+    <string name="cd_like_video">Like video</string>
+    <string name="cd_comment_video">Open comments</string>
+    <string name="cd_bookmark_video">Save video</string>
+    <string name="cd_share_video">Share video</string>
+    <string name="cd_follow_creator">Follow creator</string>
+    <string name="cd_search">Search Ethio Tik</string>
+    <string name="cd_live">Watch or start LIVE</string>
+    <string name="cd_back">Navigate back</string>
+</resources>

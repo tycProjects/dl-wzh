@@ -1,0 +1,6 @@
+{
+  "name": "Ethio Tik",
+  "description": "Short-form video social media platform with vertical video feeds, camera recording, creator studio, social interactions, and real-time messaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
