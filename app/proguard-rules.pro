@@ -1,0 +1,6 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.mayaai.assistant.**$$serializer { *; }
+-keepclassmembers class com.mayaai.assistant.** { *** Companion; }
+-keep interface com.mayaai.assistant.gemini.GeminiApiService { *; }
+-keep interface com.mayaai.assistant.elevenlabs.ElevenLabsApiService { *; }
+-keep class retrofit2.Response
