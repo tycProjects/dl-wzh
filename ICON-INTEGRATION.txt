@@ -1,0 +1,3 @@
+Tone Maxxing premium launcher icon
+
+The custom glossy black, metallic silver, and electric-green Tone Maxxing icon is installed in all legacy Android launcher density folders (mdpi through xxxhdpi) and app/src/main/assets/tone_maxxing_icon.png. AndroidManifest.xml points to @mipmap/ic_launcher.
