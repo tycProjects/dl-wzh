@@ -1,0 +1,6 @@
+{
+  "name": "Nexus AI",
+  "description": "Enterprise dual-engine AI workspace featuring Gemini via Firebase AI Logic, custom secondary AI API key integration, multi-agent orchestration, multimodal vision, image studio, canvas, and cloud RAG memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

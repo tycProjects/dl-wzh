@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Long-term AI user profile, role, language preference, and custom instructions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (max 100 chars)."
+        },
+        "roleTitle": {
+          "type": "string",
+          "description": "User professional role or focus area (max 100 chars)."
+        },
+        "customInstructions": {
+          "type": "string",
+          "description": "Persistent system prompt instructions injected into AI sessions (max 2000 chars)."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred response language such as Auto, Amharic, or English (max 40 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "roleTitle",
+        "customInstructions",
+        "preferredLanguage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI chat conversation metadata synced to Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title (1-160 chars)."
+        },
+        "agentRole": {
+          "type": "string",
+          "enum": ["ORCHESTRATOR", "PLANNER", "RESEARCH", "CODING", "CRITIC"],
+          "description": "Selected multi-agent persona."
+        },
+        "engineId": {
+          "type": "string",
+          "description": "Active AI engine identifier (1-64 chars)."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview of the latest message (max 300 chars)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "agentRole",
+        "engineId",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual user or assistant turn inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant", "system"],
+          "description": "Message author role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text payload (1-30000 chars)."
+        },
+        "engineLabel": {
+          "type": "string",
+          "description": "Human-readable engine label that generated this message (max 80 chars)."
+        },
+        "agentRole": {
+          "type": "string",
+          "enum": ["ORCHESTRATOR", "PLANNER", "RESEARCH", "CODING", "CRITIC"],
+          "description": "Agent role active during this turn."
+        },
+        "latencyMs": {
+          "type": "integer",
+          "description": "Measured inference latency in milliseconds."
+        },
+        "ragSourcesCount": {
+          "type": "integer",
+          "description": "Number of RAG knowledge base documents injected."
+        },
+        "piiScrubbedCount": {
+          "type": "integer",
+          "description": "Number of PII items redacted locally before sending."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "content",
+        "engineLabel",
+        "agentRole",
+        "latencyMs",
+        "ragSourcesCount",
+        "piiScrubbedCount",
+        "createdAt"
+      ]
+    },
+    "CanvasDoc": {
+      "title": "CanvasDoc",
+      "description": "Editable code or document artifact stored in the Canvas Workspace.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Document title (1-160 chars)."
+        },
+        "language": {
+          "type": "string",
+          "description": "Language or document format such as Kotlin, Python, Markdown, Architecture (1-40 chars)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full code or document body (max 50000 chars)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Brief summary (max 300 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "language",
+        "content",
+        "summary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "KnowledgeDoc": {
+      "title": "KnowledgeDoc",
+      "description": "Knowledge base document used for local RAG context retrieval.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Knowledge item title (1-160 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category label such as Architecture, API Spec, Notes, Policy (1-50 chars)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Knowledge content body indexed for RAG context injection (1-30000 chars)."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 10 keyword tags."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this document is active for RAG retrieval."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "content",
+        "tags",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Observability and telemetry event recording AI calls, latencies, and guardrail redactions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "engine": {
+          "type": "string",
+          "description": "Engine name such as Gemini AI Logic or Secondary AI (1-80 chars)."
+        },
+        "modelName": {
+          "type": "string",
+          "description": "Exact model identifier invoked (1-100 chars)."
+        },
+        "agentRole": {
+          "type": "string",
+          "enum": ["ORCHESTRATOR", "PLANNER", "RESEARCH", "CODING", "CRITIC"],
+          "description": "Agent role used."
+        },
+        "actionType": {
+          "type": "string",
+          "description": "Operation type such as chat, vision, image_gen, canvas_refine, connection_test (1-40 chars)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["success", "error"],
+          "description": "Execution outcome."
+        },
+        "latencyMs": {
+          "type": "integer",
+          "description": "Execution duration in milliseconds."
+        },
+        "piiRedacted": {
+          "type": "integer",
+          "description": "Number of PII patterns redacted by local guardrails."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "engine",
+        "modelName",
+        "agentRole",
+        "actionType",
+        "status",
+        "latencyMs",
+        "piiRedacted",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user long-term profile and custom AI instructions."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Per-user AI conversation sessions."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user's AI conversation."
+    },
+    "/users/{userId}/canvasDocs/{docId}": {
+      "schema": { "$ref": "#/entities/CanvasDoc" },
+      "description": "Per-user code and document Canvas artifacts."
+    },
+    "/users/{userId}/knowledgeDocs/{docId}": {
+      "schema": { "$ref": "#/entities/KnowledgeDoc" },
+      "description": "Per-user RAG knowledge base documents."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Per-user AI observability and guardrail audit logs."
+    }
+  }
+}
