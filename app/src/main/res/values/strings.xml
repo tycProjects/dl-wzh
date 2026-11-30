@@ -1,0 +1,6 @@
+<resources>
+    <string name="shortcut_home_short">Home</string>
+    <string name="shortcut_home_long">Open My Project 2026-09-19 at 08.23.36</string>
+    <string name="shortcut_reload_short">Reload</string>
+    <string name="shortcut_reload_long">Reload the app</string>
+</resources>
