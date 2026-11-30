@@ -71,7 +71,7 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
     implementation(libs.retrofit)
-    implementation(libs.retrofit.serialization)
+    implementation("com.squareup.retrofit2:converter-kotlinx-serialization:${libs.retrofit.get().version}")
     implementation(libs.okhttp)
     implementation(libs.serialization.json)
     implementation(libs.coroutines.android)
