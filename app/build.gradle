@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.deltahelper.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.deltahelper.app'
+        minSdk 23
+        targetSdk 28
+        versionCode 161
+        versionName '1.6.1'
+    }
+}
