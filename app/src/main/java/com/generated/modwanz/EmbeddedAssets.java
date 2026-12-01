@@ -1,0 +1,43 @@
+package com.generated.modwanz;
+
+import java.util.HashMap;
+import java.util.Map;
+
+// Generated at build time from the wrapped site's HTML/CSS/JS. Each
+// file's bytes are stored base64-encoded as a compiled string constant
+// (part of classes.dex), not as a loose file under assets/.
+// MainActivity's shouldInterceptRequest override (see EMBED_HOST) decodes
+// these on demand to feed the WebView, in place of the OS resolving
+// file:///android_asset/ requests against a real assets/ folder.
+// Additionally AES-encrypted -- see AssetCrypto -- so the decoded bytes
+// aren't the real file content until AssetCrypto.decrypt() runs on them.
+public final class EmbeddedAssets {
+    // Joins base64 chunks at class-init time. Deliberately NOT string
+    // concatenation on the call site (see the comment above each F<n>
+    // field) -- a method call is not a compile-time constant expression,
+    // so javac can't fold these chunks back into one oversized constant.
+    private static String join(String... parts) {
+        StringBuilder sb = new StringBuilder();
+        for (String p : parts) sb.append(p);
+        return sb.toString();
+    }
+
+    private static final String F0 = join(
+            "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");
+
+    private static final Map<String, String> MAP = new HashMap<>();
+    static {
+        MAP.put(UrlObfuscator.decode(new int[] { 70, 32, 9, 233, 211, 228, 129, 124, 74, 42 }, 47), F0);
+    }
+
+    // rel: path as it would have appeared under assets/, e.g. "index.html"
+    // or "css/style.css". Returns null if nothing was embedded at that path.
+    public static byte[] get(String rel) {
+        String b64 = MAP.get(rel);
+        if (b64 == null) return null;
+        byte[] raw = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+        return AssetCrypto.decrypt(raw);
+    }
+
+    private EmbeddedAssets() {}
+}
