@@ -1,0 +1,11 @@
+{
+  "prefix": ".",
+  "botName": "WormBot V2 Ultra",
+  "autoReconnect": true,
+  "reconnectDelayMs": 5000,
+  "aiEndpoint": "",
+  "aiKey": "",
+  "aiModel": "llama-3.3-70b-versatile",
+  "commandCooldownMs": 1500,
+  "groupCooldownMs": 2500
+}

@@ -1,0 +1,11 @@
+{
+  "name": "wormbot-v2-ultra",
+  "version": "2.0.0",
+  "private": true,
+  "main": "bot.js",
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.18",
+    "pino": "9.4.0",
+    "axios": "1.7.7"
+  }
+}

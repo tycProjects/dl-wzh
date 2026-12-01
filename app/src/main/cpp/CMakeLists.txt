@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.18)
+project(wormbot LANGUAGES CXX)
+add_library(wormbot SHARED node_bridge.cpp)
+target_include_directories(wormbot PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+find_library(log-lib log)
+find_library(dl-lib dl)
+set(NODE_LIB ${CMAKE_CURRENT_SOURCE_DIR}/../jniLibs/${ANDROID_ABI}/libnode.so)
+target_link_libraries(wormbot ${log-lib} ${NODE_LIB} ${dl-lib})
