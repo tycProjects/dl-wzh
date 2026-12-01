@@ -223,7 +223,7 @@ public class MainActivity extends Activity {
     }
 
     private String normalizeBase64(String value) {
-        return value.replace("\/", "/").replace("\\u003d", "=")
+        return value.replace("/", "/").replace("\\u003d", "=")
             .replace("\\n", "").replace("\\r", "").trim();
     }
 
@@ -316,7 +316,7 @@ public class MainActivity extends Activity {
         "<script>" +
         "let busy=false;function byId(x){return document.getElementById(x)}" +
         "function escapeHtml(s){return String(s).replace(/[&<>\\\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\\\"':'&quot;',\"'\":'&#39;'}[c]))}" +
-        "function convertPreset(){if(busy)return;let u=byId('url').value.trim();if(!/^https:\/\//i.test(u)){byId('result').className='result error';byId('result').textContent='Masukkan link HTTPS yang valid.';return;}" +
+        "function convertPreset(){if(busy)return;let u=byId('url').value.trim();if(!/^https:///i.test(u)){byId('result').className='result error';byId('result').textContent='Masukkan link HTTPS yang valid.';return;}" +
         "busy=true;byId('go').disabled=true;byId('go').textContent='PROCESSING...';byId('result').className='result';byId('result').textContent='Mengambil data preset...';" +
         "setTimeout(()=>{try{let j=JSON.parse(window.AMX.convert(u));if(j.status==='ok'){byId('result').innerHTML='✓ XML BERHASIL DISIMPAN<br><span style=\"font-size:11px\">'+escapeHtml(j.name)+' · '+Number(j.bytes).toLocaleString('id-ID')+' bytes</span><button onclick=\"window.AMX.share('+JSON.stringify(j.uri).replace(/</g,'\\\\u003c')+')\">BAGIKAN FILE XML ↗</button>';}else{byId('result').className='result error';byId('result').textContent='GAGAL: '+j.error;}}catch(e){byId('result').className='result error';byId('result').textContent='Error: '+e.message;}finally{busy=false;byId('go').disabled=false;byId('go').textContent='CONVERT TO XML ↗';}},60);}" +
         "</script></body></html>";
