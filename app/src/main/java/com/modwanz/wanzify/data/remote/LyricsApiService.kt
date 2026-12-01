@@ -48,15 +48,15 @@ object LyricsApiClient {
      */
     fun cleanQuery(title: String, artist: String): String {
         val cleanedTitle = title
-            .replace(Regex("\[.*?\]"), " ")
-            .replace(Regex("\(.*?\)"), " ")
-            .replace(Regex("(?i)(official\s+music\s+video|official\s+video|official\s+audio|lyrics|lirik|hd|4k|mv|ft\.|feat\.)"), " ")
+            .replace(Regex(""\[\[.*?\]\]""), " ")
+            .replace(Regex(""\(\(.*?\)\)""), " ")
+            .replace(Regex("""(?i)(official\s+music\s+video|official\s+video|official\s+audio|lyrics|lirik|hd|4k|mv|ft\.|feat\.)"""), " ")
             .replace("|", " ")
-            .replace(Regex("\s+"), " ")
+            .replace(Regex("""\s+"""), " ")
             .trim()
 
         val cleanedArtist = artist
-            .replace(Regex("(?i)(vevo|official|topic|music|channel)"), "")
+            .replace(Regex("""(?i)(vevo|official|topic|music|channel)"""), "")
             .trim()
 
         return if (cleanedArtist.isNotBlank() && !cleanedTitle.contains(cleanedArtist, ignoreCase = true)) {
@@ -72,7 +72,7 @@ object LyricsApiClient {
     fun stripTimestamps(syncedLrc: String): String {
         return syncedLrc
             .lineSequence()
-            .map { it.replace(Regex("\[\d{2}:\d{2}\.\d{2,3}\]"), "").trim() }
+            .map { it.replace(Regex(""\[\[\d{2}:\d{2}\.\d{2,3}\]\]""), "").trim() }
             .filter { it.isNotEmpty() }
             .joinToString("\n")
     }

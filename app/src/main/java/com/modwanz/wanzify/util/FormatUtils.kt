@@ -28,7 +28,7 @@ object FormatUtils {
         var hours = 0L
         var minutes = 0L
         var seconds = 0L
-        val regex = Regex("PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
+        val regex = Regex("""PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?""")
         val match = regex.find(iso) ?: return 0L
         hours = match.groupValues[1].toLongOrNull() ?: 0L
         minutes = match.groupValues[2].toLongOrNull() ?: 0L
