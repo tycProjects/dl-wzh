@@ -53,9 +53,9 @@ object LyricsBottomSheetHelper {
                         val list = LyricsApiClient.service.searchLyrics(query)
                         val best = list.firstOrNull { !it.plainLyrics.isNullOrBlank() || !it.syncedLyrics.isNullOrBlank() }
                         when {
-                            best == null -> "Lyrics not found for "$query".
+                            best == null -> """Lyrics not found for "$query".
 
-Try editing the song title in the search bar above."
+Try editing the song title in the search bar above."""
                             !best.plainLyrics.isNullOrBlank() -> best.plainLyrics
                             !best.syncedLyrics.isNullOrBlank() -> LyricsApiClient.stripTimestamps(best.syncedLyrics)
                             else -> "Instrumental / No lyrics available."
