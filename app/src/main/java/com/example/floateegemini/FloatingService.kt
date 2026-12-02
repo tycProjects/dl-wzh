@@ -371,7 +371,7 @@ class FloatingService : Service() {
         val geminiPanel = rootView.findViewById<LinearLayout>(R.id.geminiPanel)
 
         val headerMenuDrag = rootView.findViewById<View>(R.id.headerMenuDrag)
-        val headerCropDrag = rootView.findViewById<View>(R.id.headerCropDrag)
+        val headerCropDrag: View? = rootView.findViewById(R.id.headerCropDrag)
         val headerCustomDrag = rootView.findViewById<View>(R.id.headerCustomDrag)
         val headerCalcDrag = rootView.findViewById<View>(R.id.headerCalcDrag)
         val headerTimerDrag = rootView.findViewById<View>(R.id.headerTimerDrag)
