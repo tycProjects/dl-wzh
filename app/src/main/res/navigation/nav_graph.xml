@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.modwanz.wanzify.ui.home.HomeFragment"
+        android:label="@string/nav_home" />
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.modwanz.wanzify.ui.search.SearchFragment"
+        android:label="@string/nav_search" />
+
+    <fragment
+        android:id="@+id/categoriesFragment"
+        android:name="com.modwanz.wanzify.ui.categories.CategoriesFragment"
+        android:label="@string/title_categories" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.modwanz.wanzify.ui.detail.ArtistAlbumDetailFragment"
+        android:label="@string/title_artist_album" />
+
+    <fragment
+        android:id="@+id/playlistFragment"
+        android:name="com.modwanz.wanzify.ui.playlist.PlaylistFragment"
+        android:label="@string/title_playlists" />
+
+    <fragment
+        android:id="@+id/onlinePlayerFragment"
+        android:name="com.modwanz.wanzify.ui.onlineplayer.OnlinePlayerFragment"
+        android:label="@string/title_online_player" />
+
+    <fragment
+        android:id="@+id/offlineLibraryFragment"
+        android:name="com.modwanz.wanzify.ui.library.OfflineLibraryFragment"
+        android:label="@string/nav_library" />
+
+    <fragment
+        android:id="@+id/downloadManagerFragment"
+        android:name="com.modwanz.wanzify.ui.downloads.DownloadManagerFragment"
+        android:label="@string/nav_downloads" />
+
+    <fragment
+        android:id="@+id/nowPlayingFragment"
+        android:name="com.modwanz.wanzify.ui.nowplaying.NowPlayingFragment"
+        android:label="@string/title_now_playing" />
+
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.modwanz.wanzify.ui.favorites.FavoritesFragment"
+        android:label="@string/title_favorites" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.modwanz.wanzify.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings" />
+
+</navigation>
