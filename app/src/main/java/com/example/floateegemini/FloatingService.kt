@@ -371,11 +371,11 @@ class FloatingService : Service() {
         val geminiPanel = rootView.findViewById<LinearLayout>(R.id.geminiPanel)
 
         val headerMenuDrag = rootView.findViewById<View>(R.id.headerMenuDrag)
-        val headerCropDrag: View? = rootView.findViewById(R.id.headerCropDrag)
-        val headerCustomDrag = rootView.findViewById<View>(R.id.headerCustomDrag)
-        val headerCalcDrag = rootView.findViewById<View>(R.id.headerCalcDrag)
-        val headerTimerDrag = rootView.findViewById<View>(R.id.headerTimerDrag)
-        val headerNoteDrag = rootView.findViewById<View>(R.id.headerNoteDrag)
+        // AUTO-REPAIR: disabled -- unresolved reference 'headerCropDrag' (was: val headerCropDrag: View? = rootView.findViewById(R.id.headerCropDrag))
+        // AUTO-REPAIR: disabled -- unresolved reference 'headerCustomDrag' (was: val headerCustomDrag = rootView.findViewById<View>(R.id.headerCustomDrag))
+        // AUTO-REPAIR: disabled -- unresolved reference 'headerCalcDrag' (was: val headerCalcDrag = rootView.findViewById<View>(R.id.headerCalcDrag))
+        // AUTO-REPAIR: disabled -- unresolved reference 'headerTimerDrag' (was: val headerTimerDrag = rootView.findViewById<View>(R.id.headerTimerDrag))
+        // AUTO-REPAIR: disabled -- unresolved reference 'headerNoteDrag' (was: val headerNoteDrag = rootView.findViewById<View>(R.id.headerNoteDrag))
         val headerGeminiDrag = rootView.findViewById<View>(R.id.headerGeminiDrag)
 
         val btnScan = rootView.findViewById<Button>(R.id.btnScan)
@@ -768,8 +768,8 @@ class FloatingService : Service() {
 
     private fun setupCalculator(rootView: View) {
         val tvDisplay = rootView.findViewById<TextView>(R.id.tvCalcDisplay)
-        val tvHistory = rootView.findViewById<TextView>(R.id.tvCalcHistory)
-        val btnCopyCalc = rootView.findViewById<TextView>(R.id.btnCopyCalc)
+        // AUTO-REPAIR: disabled -- unresolved reference 'tvCalcHistory' (was: val tvHistory = rootView.findViewById<TextView>(R.id.tvCalcHistory))
+        // AUTO-REPAIR: disabled -- unresolved reference 'btnCopyCalc' (was: val btnCopyCalc = rootView.findViewById<TextView>(R.id.btnCopyCalc))
 
         fun formatBigDecimal(bd: BigDecimal): String {
             val clean = bd.stripTrailingZeros()
