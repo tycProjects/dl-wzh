@@ -228,7 +228,6 @@ object LyricsApiClient {
             .lineSequence()
             .map { it.replace(Regex("\[\d{2}:\d{2}\.\d{2,3}\]"), "").trim() }
             .filter { it.isNotEmpty() }
-            .joinToString("
-")
+            .joinToString("\n")
     }
 }

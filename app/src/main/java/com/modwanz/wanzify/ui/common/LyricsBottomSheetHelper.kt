@@ -50,9 +50,7 @@ object LyricsBottomSheetHelper {
                 }
                 b.progressLyrics.visibility = View.GONE
                 b.tvLyricsBody.text = result
-                    ?: "Lyrics not found automatically for "$initialQuery".
-
-Tip: Edit the song title above (e.g. Artist - Title) and tap Search."
+                    ?: "Lyrics not found automatically for \"$initialQuery\".\nTip: Edit the song title above (e.g. Artist - Title) and tap Search."
             }
         }
 
@@ -65,7 +63,7 @@ Tip: Edit the song title above (e.g. Artist - Title) and tap Search."
                 }
                 b.progressLyrics.visibility = View.GONE
                 b.tvLyricsBody.text = result
-                    ?: "No lyrics matched "$query". Try using just the song title."
+                    ?: "No lyrics matched \"$query\". Try using just the song title."
             }
         }
 
