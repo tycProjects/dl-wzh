@@ -38,6 +38,15 @@ import java.util.Locale
 import kotlin.math.abs
 
 class FloatingService : Service() {
+    // Added missing view references that are used later in the file
+    private lateinit var headerCropDrag: View
+    private lateinit var headerCustomDrag: View
+    private lateinit var headerCalcDrag: View
+    private lateinit var headerTimerDrag: View
+    private lateinit var headerNoteDrag: View
+    private lateinit var headerGeminiDrag: View
+    private lateinit var tvHistory: TextView
+    private lateinit var btnCopyCalc: Button
 
     companion object {
         const val ACTION_SHOW_BUBBLE = "ACTION_SHOW_BUBBLE"
