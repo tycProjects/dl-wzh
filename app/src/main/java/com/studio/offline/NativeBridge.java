@@ -45,7 +45,7 @@ public class NativeBridge {
     @JavascriptInterface
     public String openGallerySave(String name, String mime) {
         try {
-            String safeName = (name == null || name.isEmpty()) ? "studio.mp4" : name.replaceAll("[\\\/:*?\"<>|]", "_");
+            String safeName = (name == null || name.isEmpty()) ? "studio.mp4" : name.replaceAll("[\\/:*?\"<>|]", "_");
             String type = (mime == null || mime.isEmpty()) ? "video/mp4" : mime;
             Pending p = new Pending();
             p.mime = type;
