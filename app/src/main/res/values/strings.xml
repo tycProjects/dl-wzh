@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nocta Floating</string>
+    <string name="a11y_desc">Menampilkan tombol melayang Nocta di atas aplikasi lain, selalu aktif otomatis. Mengambil tangkapan layar area yang kamu pilih untuk dibaca (OCR) dan dicari di Google, Gemini, atau ChatGPT. Untuk fitur Auto Jawab, service juga mengetuk dan menggulir layar atas perintahmu. Tidak membaca isi layar di latar belakang.</string>
+</resources>
