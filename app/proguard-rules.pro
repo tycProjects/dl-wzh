@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class app.tonex.wallet.**$$serializer { *; }
+-keepclassmembers class app.tonex.wallet.** { *** Companion; }
+-keepclasseswithmembers class app.tonex.wallet.** { kotlinx.serialization.KSerializer serializer(...); }
