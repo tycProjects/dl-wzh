@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <include
+        android:id="@+id/page_home"
+        layout="@layout/page_home"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <include
+        android:id="@+id/page_projects"
+        layout="@layout/page_projects"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/page_history"
+        layout="@layout/page_history"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/page_settings"
+        layout="@layout/page_settings"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/navCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
+            app:cardCornerRadius="40dp"
+            app:cardElevation="8dp"
+            app:strokeColor="?attr/colorOutlineVariant"
+            app:strokeWidth="0.5dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp">
+
+                <View
+                    android:id="@+id/navIndicator"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_gravity="start|center_vertical" />
+
+                <LinearLayout
+                    android:id="@+id/tabsRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:animateLayoutChanges="true"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/tab_home"
+                        style="@style/Widget.DroidForge.Tab">
+                        <ImageView android:id="@+id/icon_home" style="@style/Widget.DroidForge.TabIcon"
+                            android:src="@drawable/ic_home" android:contentDescription="@string/tab_home" />
+                        <TextView android:id="@+id/label_home" style="@style/Widget.DroidForge.TabLabel"
+                            android:text="@string/tab_home" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tab_projects"
+                        style="@style/Widget.DroidForge.Tab">
+                        <ImageView android:id="@+id/icon_projects" style="@style/Widget.DroidForge.TabIcon"
+                            android:src="@drawable/ic_folder" android:contentDescription="@string/tab_projects" />
+                        <TextView android:id="@+id/label_projects" style="@style/Widget.DroidForge.TabLabel"
+                            android:text="@string/tab_projects" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tab_history"
+                        style="@style/Widget.DroidForge.Tab">
+                        <ImageView android:id="@+id/icon_history" style="@style/Widget.DroidForge.TabIcon"
+                            android:src="@drawable/ic_history" android:contentDescription="@string/tab_history" />
+                        <TextView android:id="@+id/label_history" style="@style/Widget.DroidForge.TabLabel"
+                            android:text="@string/tab_history" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tab_settings"
+                        style="@style/Widget.DroidForge.Tab">
+                        <ImageView android:id="@+id/icon_settings" style="@style/Widget.DroidForge.TabIcon"
+                            android:src="@drawable/ic_settings" android:contentDescription="@string/tab_settings" />
+                        <TextView android:id="@+id/label_settings" style="@style/Widget.DroidForge.TabLabel"
+                            android:text="@string/tab_settings" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabAdd"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/sheet_title"
+            app:backgroundTint="?attr/colorPrimary"
+            app:elevation="8dp"
+            app:fabSize="normal"
+            app:srcCompat="@drawable/ic_plus"
+            app:tint="?attr/colorOnPrimary" />
+    </LinearLayout>
+</FrameLayout>

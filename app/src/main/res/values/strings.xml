@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidForge</string>
+
+    <string name="tab_home">Главная</string>
+    <string name="tab_projects">Проекты</string>
+    <string name="tab_history">История</string>
+    <string name="tab_settings">Настройки</string>
+
+    <string name="home_title">DroidForge</string>
+    <string name="home_subtitle">Соберите Android-приложение из сайта, HTML или ZIP</string>
+    <string name="new_project_title">Новый проект</string>
+    <string name="new_project_text">Выберите источник и начните сборку</string>
+    <string name="btn_create">Создать</string>
+    <string name="quick_zip">ZIP-архив</string>
+    <string name="quick_html">HTML</string>
+    <string name="quick_site">Сайт</string>
+    <string name="last_project">Последний проект</string>
+    <string name="no_projects">Проектов пока нет</string>
+    <string name="no_projects_hint">Создайте первый проект, и он появится здесь</string>
+    <string name="stat_projects">Проекты</string>
+    <string name="stat_builds">Импорты</string>
+
+    <string name="projects_title">Проекты</string>
+    <string name="history_title">История</string>
+    <string name="history_empty">Здесь появятся результаты сборок</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_version">Версия</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_value">Как в системе</string>
+    <string name="settings_color">Цвета</string>
+    <string name="settings_color_value">Material You на Android 12 и новее</string>
+
+    <string name="sheet_title">Новый проект</string>
+    <string name="opt_zip_title">Импорт ZIP</string>
+    <string name="opt_zip_text">Архив с сайтом или Android-проектом</string>
+    <string name="opt_html_title">Выбрать HTML</string>
+    <string name="opt_html_text">Один HTML-файл или папка</string>
+    <string name="opt_url_title">Создать из сайта</string>
+    <string name="opt_url_text">Адрес сайта для WebView-обёртки</string>
+    <string name="opt_open_title">Открыть проект</string>
+    <string name="opt_open_text">Продолжить сохранённый проект</string>
+
+    <string name="not_ready">Подключим в следующем модуле</string>
+    <string name="delete_title">Удалить проект?</string>
+    <string name="delete_text">Файлы проекта будут удалены с телефона.</string>
+    <string name="btn_delete">Удалить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="url_title">Адрес сайта</string>
+    <string name="url_hint">example.com</string>
+    <string name="btn_add">Добавить</string>
+    <string name="import_ok">Проект добавлен</string>
+    <string name="no_index">В проекте нет index.html для просмотра</string>
+    <string name="status_ok">Успешно</string>
+    <string name="status_error">Ошибка</string>
+    <string name="empty_history">Здесь появятся результаты импорта</string>
+    <string name="back">Назад</string>
+    <string name="badge_ok">OK</string>
+    <string name="quick_start">Быстрый старт</string>
+    <string name="quick_zip_hint">Сайт или проект</string>
+    <string name="quick_html_hint">Один файл</string>
+    <string name="quick_site_hint">По адресу</string>
+    <string name="sheet_subtitle">Выберите, из чего создать приложение</string>
+    <string name="empty_history_title">История пуста</string>
+    <string name="settings_version_value">1.1 (сборка 2)</string>
+    <string name="settings_storage">Хранение</string>
+    <string name="settings_storage_value">Проекты хранятся внутри приложения</string>
+</resources>

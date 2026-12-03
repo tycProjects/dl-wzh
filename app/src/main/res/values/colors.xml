@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#1F6FEB</color>
+    <color name="accent_fab">#E53935</color>
+    <color name="nav_bg">#F2F2F4</color>
+    <color name="nav_active">#FFFFFF</color>
+    <color name="nav_icon">#8E8E93</color>
+    <color name="nav_icon_active">#111111</color>
+    <color name="text_primary">#111111</color>
+    <color name="screen_bg">#FAFAFB</color>
+</resources>
