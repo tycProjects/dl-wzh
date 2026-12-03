@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Ronaldo Bongo</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap');
+:root{font-family:'DM Sans',system-ui,sans-serif;color:#302c35;background:#f5f3ee;font-synthesis:none;--ink:#302c35;--muted:#85818a;--purple:#8569d9;--peach:#f6b28d}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#fff 0,transparent 50%),#f5f3ee}.app{width:min(100%,520px);margin:auto;padding:0 22px 18px}.topbar{height:76px;display:flex;align-items:center;gap:14px}.back,.icon-button{width:40px;height:40px;border:1px solid #eae7e1;border-radius:14px;background:#fff;color:#514b56;display:grid;place-items:center;text-decoration:none;font-size:20px;cursor:pointer}.brand{display:flex;align-items:center;gap:10px;flex:1}.brand-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:#ede7fb;color:#8063d1;font-size:22px}.brand b{display:block;font:900 16px Nunito,sans-serif;letter-spacing:-.03em}.brand small{display:block;margin-top:1px;font-size:8px;font-weight:800;letter-spacing:.17em;color:#a6a0aa}.hero{text-align:center;padding-top:20px}.hello{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #e8e2d8;border-radius:20px;color:#857a6d;font-size:9px;font-weight:800;letter-spacing:.1em;background:#fff9}.live-dot{width:6px;height:6px;border-radius:50%;background:#82c59a;box-shadow:0 0 0 3px #82c59a20}h1{font:900 clamp(34px,10vw,45px)/1.04 Nunito,sans-serif;letter-spacing:-.055em;margin:17px 0 9px}h1 span{color:#886bd7}.hero>p{max-width:320px;margin:0 auto;color:#89848c;font-size:13px;line-height:1.6}.stage{position:relative;height:302px;margin:20px 0 12px;border:1px solid #eee9e2;border-radius:27px;overflow:hidden;background:radial-gradient(ellipse at 50% 73%,#fff0e6 0,transparent 45%),linear-gradient(155deg,#fffdfa,#faf8f3);box-shadow:0 12px 35px #73634b0d}.stage:after{content:'';position:absolute;bottom:41px;left:10%;right:10%;height:1px;background:#e9e2d9}.spark,.music-note{position:absolute;color:#bea4ed;font-family:serif;z-index:2;animation:float 2.5s ease-in-out infinite}.spark-one{left:24%;top:36px;font-size:23px}.spark-two{right:23%;top:64px;font-size:20px;animation-delay:.7s}.note-one{left:27%;top:91px;font-size:27px;color:#e9a47f;animation-delay:.25s}.note-two{right:25%;top:36px;font-size:23px;animation-delay:1s}.stage-caption{position:absolute;bottom:17px;width:100%;z-index:4;font-size:8px;letter-spacing:.18em;color:#aaa29a;font-weight:800}.stage-caption span{color:#deb396;margin:0 7px}.cat{position:absolute;z-index:2;width:180px;height:193px;left:50%;top:28px;transform:translateX(-50%) scale(var(--cat-scale,1));transform-origin:bottom center;transition:transform .18s}.body{position:absolute;width:118px;height:116px;left:31px;top:68px;border-radius:52% 52% 40% 40%;background:linear-gradient(140deg,#fff 20%,#eee9e7);box-shadow:inset -5px -5px 0 #e8e1df}.body:after{content:'';position:absolute;width:47px;height:68px;left:36px;top:44px;border-radius:50%;background:#f5efed}.head{position:absolute;z-index:2;width:143px;height:127px;left:18px;top:12px;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#fff 15%,#f0eae8);box-shadow:inset -4px -4px 0 #e9e1df,0 5px 9px #76655a10}.ear{position:absolute;z-index:1;top:2px;width:52px;height:65px;background:#f1eae7;clip-path:polygon(5% 100%,19% 14%,92% 65%,100% 100%)}.ear:after{content:'';position:absolute;inset:14px 10px 8px;background:#efb1aa;clip-path:polygon(5% 100%,19% 14%,92% 65%,100% 100%)}.ear-left{left:25px;transform:rotate(-11deg)}.ear-right{right:25px;transform:scaleX(-1) rotate(-11deg)}.tuft{position:absolute;width:26px;height:19px;left:59px;top:-6px;background:#f1eae7;border-radius:60% 10% 60% 10%;transform:rotate(39deg)}.eye{position:absolute;top:57px;width:9px;height:13px;border-radius:50%;background:#514650}.eye-left{left:39px}.eye-right{right:39px}.eye:after{content:'';position:absolute;left:2px;top:2px;width:3px;height:3px;border-radius:50%;background:white}.blush{position:absolute;top:77px;width:19px;height:10px;border-radius:50%;background:#f2b6b0a8;filter:blur(1px)}.blush-left{left:19px}.blush-right{right:19px}.muzzle{position:absolute;left:62px;top:72px;width:18px;height:13px;border-bottom:1.5px solid #6d5b60;border-radius:50%}.muzzle i{position:absolute;width:5px;height:4px;top:0;left:6px;border-radius:40% 40% 55% 55%;background:#d99191}.whisker{position:absolute;top:78px;width:24px;height:1px;background:#bfb4b2}.whisker-left{left:2px;transform:rotate(8deg)}.whisker-right{right:2px;transform:rotate(-8deg)}.arm{position:absolute;z-index:3;top:110px;width:23px;height:49px;border-radius:14px;background:#fff;box-shadow:inset -3px -2px #e9e1df}.arm-left{left:43px;transform:rotate(-20deg)}.arm-right{right:43px;transform:rotate(20deg)}.paw{position:absolute;z-index:5;top:143px;width:29px;height:25px;border-radius:50%;background:#fff;box-shadow:0 3px 4px #6852451b}.paw-left{left:35px}.paw-right{right:35px}.drums{position:absolute;z-index:4;top:178px;left:50%;transform:translateX(-50%);display:flex;gap:17px}.drum{width:57px;height:38px;border:0;border-radius:13px 13px 10px 10px;background:#efac83;box-shadow:inset 0 -6px #d88c6c,0 4px 0 #cf8a70;position:relative}.drum:before{content:'';position:absolute;left:4px;right:4px;top:-5px;height:12px;border-radius:50%;background:#ffd9bd;border:2px solid #e79e7a}.drum span{position:absolute;width:3px;height:3px;bottom:5px;left:12px;background:#ffe8d9;border-radius:50%}.drum.hit{transform:translateY(6px);box-shadow:inset 0 -2px #d88c6c,0 1px #cf8a70}.cat.hit .paw-left{animation:paw .18s ease}.cat.hit.right .paw-right{animation:paw .18s ease}.cat.hit.left .paw-right{animation:paw .18s ease .04s}@keyframes paw{50%{transform:translateY(17px) rotate(12deg)}}@keyframes float{50%{transform:translateY(-7px) rotate(5deg)}}.keyboard{height:48px;display:flex;justify-content:center;align-items:center;gap:9px}.keyboard button{width:38px;height:37px;border:1px solid #e7e0d9;border-radius:11px;background:white;color:#665e69;font:800 13px Nunito,sans-serif;box-shadow:0 2px 0 #e5dfd8;cursor:pointer;touch-action:manipulation}.keyboard span{font-size:11px;color:#aaa2aa;margin:0 3px}.keyboard .tap-key{display:none;color:#9a7ad8}.controls{margin-top:30px;border:1px solid #ebe7df;border-radius:22px;padding:19px 17px 17px;background:#fff;box-shadow:0 9px 25px #65574108}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 1px 12px}.section-title small{font-size:8px;color:#a8a0aa;letter-spacing:.17em;font-weight:800}.section-title h2{font:900 18px Nunito,sans-serif;letter-spacing:-.035em;margin:3px 0 0}.paw-print{font-size:24px;filter:grayscale(1);opacity:.35}.control-row{display:flex;align-items:center;gap:11px;padding:13px 1px}.control-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;font-size:19px}.purple{background:#f0eafa;color:#9071d2}.orange{background:#fff0e7;color:#dc9b6e}.pink{background:#fcecf0;color:#d586a0}.control-copy{flex:1;min-width:0}.control-copy b{display:block;font-size:12px;font-weight:800}.control-copy small{display:block;color:#a09aa2;font-size:10px;margin-top:3px;line-height:1.35}.switch{width:43px;height:25px;border:0;border-radius:18px;background:#e5e2e7;padding:3px;cursor:pointer;transition:background .2s}.switch span{display:block;width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .2s}.switch[aria-checked=true]{background:#8e72d8}.switch[aria-checked=true] span{transform:translateX(18px)}.float-help{margin:0 0 7px 47px;padding:10px 12px;background:#f7f3ff;border-radius:11px;color:#73638a;font-size:10px;line-height:1.5}.size-row{padding-bottom:4px}.size-row output{color:#8b70d0;font-size:11px;font-weight:800}.range{display:block;width:calc(100% - 48px);margin:0 0 8px 48px;height:4px;accent-color:#8b70d0}.upload-row{border-top:1px solid #f0ede9;padding-top:14px}.upload-button{padding:9px 12px;border-radius:10px;color:#795ec4;background:#f2edfc;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}.chibi-result{position:relative;display:flex;align-items:center;gap:12px;background:#faf8ff;border-radius:14px;padding:10px;margin:3px 0 0}.chibi-frame{width:64px;height:64px;flex:0 0 64px;border-radius:18px;overflow:hidden;background:#eee6fa}.chibi-frame canvas{width:100%;height:100%;object-fit:cover}.chibi-result b,.chibi-result small{display:block}.chibi-result b{font-size:11px}.chibi-result small{font-size:9px;color:#958ca0;margin:4px 20px 5px 0}.chibi-result #use-chibi{padding:0;border:0;background:none;color:#8267ce;font-size:10px;font-weight:800;cursor:pointer}.remove-photo{position:absolute;right:8px;top:7px;border:0;background:none;color:#aaa;font-size:18px}footer{text-align:center;color:#a39ca3;font-size:10px;padding:18px 0 4px}footer span{color:#dd9aab;margin-right:4px}.floating-cat{position:fixed;z-index:20;right:18px;top:22%;width:104px;height:104px;border:1px solid #e5d7c8;border-radius:28px;background:#fffaf2;box-shadow:0 10px 35px #4a382a3d;touch-action:none;cursor:grab;display:grid;place-items:center}.floating-cat[hidden]{display:none}.floating-cat>button{position:absolute;right:-6px;top:-7px;width:24px;height:24px;border:0;border-radius:50%;background:#635b65;color:white;font-size:16px}.mini-cat{text-align:center}.mini-cat i{display:block;font-size:44px;font-style:normal}.mini-cat b{display:block;font-size:16px;letter-spacing:8px;margin-left:7px}.floating-cat.dragging{cursor:grabbing}body.floating-preview .stage{opacity:.48}.floating-cat.hit{animation:float-hit .2s ease}@keyframes float-hit{50%{transform:scale(.93)}}@media(min-width:700px){.app{padding-top:8px}.hero{padding-top:28px}.stage{height:325px}.controls{margin-top:24px}}@media(max-width:360px){.app{padding-left:15px;padding-right:15px}.stage{height:280px}.keyboard .tap-key{display:block}.control-copy small{font-size:9px}}
+
+/* Chibi footballer in place of the cat */
+.ronaldo{position:absolute;z-index:3;width:142px;height:192px;left:50%;top:31px;transform:translateX(-50%) scale(var(--cat-scale,1));transform-origin:bottom center;transition:transform .18s}
+.hair{position:absolute;z-index:4;top:4px;left:39px;width:65px;height:34px;background:#302728;border-radius:55% 52% 22% 25%;transform:rotate(-4deg)}
+.hair:after{content:"";position:absolute;right:-2px;top:2px;width:23px;height:22px;background:#302728;clip-path:polygon(0 0,100% 0,33% 100%)}
+.face{position:absolute;z-index:3;left:37px;top:16px;width:69px;height:77px;border-radius:42% 42% 46% 46%;background:linear-gradient(145deg,#f3c49d,#dfa77f);box-shadow:inset -3px -4px #cd9677}
+.eye{position:absolute;top:37px;width:5px;height:7px;border-radius:50%;background:#382e31}.e1{left:19px}.e2{right:19px}.smile{position:absolute;left:29px;top:53px;width:12px;height:6px;border-bottom:2px solid #915e54;border-radius:50%}
+.neck{position:absolute;z-index:2;top:78px;left:61px;width:21px;height:18px;background:#dfa77f}
+.kit{position:absolute;z-index:2;top:88px;left:34px;width:75px;height:61px;background:linear-gradient(90deg,#fff 0 20%,#d53a46 20% 80%,#fff 80%);clip-path:polygon(20% 0,80% 0,100% 20%,87% 100%,13% 100%,0 20%);border-radius:12px}
+.kit span{position:absolute;left:26px;top:10px;color:#fff;font:900 29px Nunito,sans-serif;text-shadow:0 1px 2px #921f2c}
+.shorts{position:absolute;z-index:2;top:138px;left:42px;width:60px;height:27px;background:#273c71;clip-path:polygon(0 0,100% 0,88% 100%,56% 100%,50% 43%,42% 100%,10% 100%)}
+.leg{position:absolute;z-index:1;top:157px;width:17px;height:23px;background:#dfa77f;border-radius:0 0 8px 8px}.l1{left:52px}.l2{right:52px}
+.arm{position:absolute;z-index:2;top:98px;width:15px;height:48px;background:#dfa77f;border-radius:12px}.a1{left:28px;transform:rotate(28deg)}.a2{right:28px;transform:rotate(-28deg)}
+.hand{position:absolute;z-index:5;top:137px;width:20px;height:17px;border-radius:50%;background:#edbd96}.h1{left:22px}.h2{right:22px}
+.ronaldo.hit .h1{animation:paw .18s ease}.ronaldo.hit.right .h2{animation:paw .18s ease}.ronaldo.hit.left .h1{animation:paw .18s ease}
+.permission-box{margin-top:18px;border-radius:15px;background:#f7f4ff;padding:13px 14px;color:#625774;font-size:10px;line-height:1.5}.permission-box b{display:block;font-size:11px;color:#483b5a;margin-bottom:4px}.permission-actions{display:flex;gap:8px;margin-top:10px}.permission-actions button{border:0;border-radius:9px;padding:9px 11px;background:#8b70d0;color:white;font:800 10px 'DM Sans',sans-serif}.permission-actions .secondary{background:#ebe6f4;color:#625774}.mouse-mode{margin-top:8px;border:0;border-radius:9px;padding:9px 11px;background:#ebe6f4;color:#625774;font:800 10px 'DM Sans',sans-serif}.permission-status{margin-top:8px;color:#7d7188;font-size:9px}
+
+.drums{display:none!important}
+.mini-keyboard{position:absolute;z-index:4;left:50%;top:207px;transform:translateX(-50%);height:24px;padding:4px 6px;display:flex;gap:3px;border-radius:6px;background:#49434e;box-shadow:0 3px 0 #d7c7bd}
+.mini-key{display:block;width:11px;height:15px;border-radius:2px;background:#fffaf5;box-shadow:0 1px #d5c8c0}
+.mini-key.active{background:#f1b77e;transform:translateY(2px);box-shadow:none}
+.ronaldo .arm{transform-origin:50% 0}
+.ronaldo.hit.left .a1{animation:type-left .18s ease}.ronaldo.hit.right .a2{animation:type-right .18s ease}
+.ronaldo.hit.left .h1,.ronaldo.hit.right .h2{animation:hand-tap .18s ease}
+.keyboard button.active{background:#f1b77e;transform:translateY(2px);box-shadow:none}
+@keyframes type-left{50%{transform:rotate(57deg) translateY(5px)}}
+@keyframes type-right{50%{transform:rotate(-57deg) translateY(5px)}}
+@keyframes hand-tap{50%{transform:translateY(12px)}}
+
+.desk-art{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;transform-box:fill-box;transform-origin:center;transition:transform .15s ease}
+.desk-art .avatar{transform-box:fill-box;transform-origin:50% 50%;transform:scale(var(--cat-scale,1));transition:transform .12s ease}
+.desk-art .avatar.hit{transform:scale(var(--cat-scale,1)) translateY(2px)}
+.desk-art .arm-left,.desk-art .arm-right,.desk-art .hand-left,.desk-art .hand-right{transform-box:fill-box;transform-origin:top center;transition:transform .08s ease-out}
+.desk-art.hit-left .arm-left,.desk-art.hit-left .hand-left{animation:tap-left .16s ease}
+.desk-art.hit-right .arm-right,.desk-art.hit-right .hand-right{animation:tap-right .16s ease}
+.desk-art .svg-key{fill:#f6f6f3;stroke:#999a99;stroke-width:.7;transition:fill .08s,transform .08s;transform-box:fill-box;transform-origin:center}
+.desk-art .svg-key.active{fill:#f3b477;transform:translateY(2px)}
+.desk-art .key-label{font:500 4.5px system-ui,sans-serif;fill:#5d5560;pointer-events:none}.desk-art .key-unit.active .key-label{fill:#57351f;font-weight:800}
+.desk-art.mouse-moving .arm-left{animation:mouse-follow .12s ease}
+@keyframes mouse-follow{50%{transform:rotate(8deg) translateY(2px)}}
+.desk-art .mouse-device.active{animation:mouse-click .12s ease}
+.desk-art .cursor-glint{pointer-events:none;transition:transform .04s linear}
+.floating-cat{width:190px;height:124px;padding:4px;overflow:hidden}
+.floating-cat .mini-cat{width:100%;height:100%;display:block}
+.floating-cat .mini-cat svg{display:block;width:100%;height:100%}
+@keyframes tap-left{50%{transform:rotate(13deg) translateY(4px)}}@keyframes tap-right{50%{transform:rotate(-13deg) translateY(4px)}}@keyframes mouse-click{50%{transform:translateY(2px)}}
+
+/* Layered CR7 bongo scene */
+.stage{height:auto!important;padding:10px 8px 30px;background:#fff!important}.stage:after{display:none}
+.scene{position:relative;width:100%;aspect-ratio:960/609;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.scene .layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.scene .cr-paw{will-change:transform}.scene .paw-r{transform-origin:71% 62%}.scene .paw-l{transform-origin:20% 50%}.scene .arms path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#paw-left{transform-origin:20% 50%}#paw-right{transform-origin:71% 60%}
+
+.glow{position:absolute;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe27a 35%,#ffe27a00 70%);mix-blend-mode:screen;opacity:0;transition:opacity .12s;pointer-events:none;z-index:2}
+.glow.on{opacity:.95}.mouse-glow{background:radial-gradient(circle,#fff 0,#47d7ff 38%,#47d7ff00 70%);left:25%;top:69%}
+.floating-cat{width:230px!important;height:auto!important;aspect-ratio:960/609;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.floating-cat .mini-cat{width:100%}.floating-cat .scene{width:100%}
+.scene .kb{pointer-events:auto}.kb polygon{fill:#fff;stroke:#3a3a44;stroke-width:1.8;stroke-linejoin:round}.kb .plate{fill:#e9ecef;stroke:#25252c;stroke-width:4}
+.kb text{font:800 19px 'DM Sans',system-ui,sans-serif;fill:#2b2b33;text-anchor:middle;dominant-baseline:central}.kb text.sm{font-size:12.5px}
+.kb polygon.on{fill:#a6ecff;stroke:#10bdf7;stroke-width:5;filter:drop-shadow(0 0 7px #10bdf7)}
+body.floating-preview .stage{visibility:hidden}
+.kbtop{pointer-events:none!important}.kbtop .frame{fill:none;stroke:#10d0ff;stroke-width:5;stroke-linejoin:round;filter:drop-shadow(0 0 8px #10d0ff)}
+</style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar"><a class="back" href="index.html" aria-label="Mở lại ứng dụng">←</a><div class="brand"><span class="brand-icon">♫</span><div><b>Ronaldo Bongo</b><small>CHIBI RHYTHM BUDDY</small></div></div><button class="icon-button" id="sound-toggle" aria-label="Bật hoặc tắt âm thanh">♫</button></header>
+    <section class="hero">
+      <div class="hello"><span class="live-dot"></span> GAME OVERLAY MODE</div>
+      <h1>Ronaldo chơi game<br><span>cùng bạn</span></h1>
+      <p>Nhân vật nổi gõ theo phím vật lý, nhún khi chạm màn hình hoặc click chuột trong lúc chơi game.</p>
+      <div class="stage" id="stage">
+        
+        <div class="scene" id="scene" role="img" aria-label="Ronaldo chibi gõ phím và dùng chuột">
+          <img class="layer" src="assets/ronaldo-base.png" alt="" draggable="false"><svg class="layer kb" viewBox="0 0 960 609" aria-hidden="true"></svg>
+          <i class="glow mouse-glow" id="mouse-glow"></i>
+          <svg class="layer arms" viewBox="0 0 960 609" aria-hidden="true"><path class="arm-l-o" stroke="#050303" stroke-width="104"/><path class="arm-l" stroke="#0c0505" stroke-width="92"/><path class="arm-r-o" stroke="#050303" stroke-width="96"/><path class="arm-r" stroke="#b31622" stroke-width="84"/></svg>
+          <img class="layer cr-paw paw-l" id="paw-left" src="assets/ronaldo-pawL.png" alt="" draggable="false">
+          <img class="layer cr-paw paw-r" id="paw-right" src="assets/ronaldo-pawR.png" alt="" draggable="false">
+          <svg class="layer kbtop" viewBox="0 0 960 609" aria-hidden="true"></svg>
+        </div>
+        <div class="stage-caption">GÕ PHÍM · CLICK CHUỘT · TAY CỦA CR7 CỬ ĐỘNG THEO</div>
+      </div>
+      <div class="keyboard" aria-label="Hướng dẫn thao tác"><span>Chạm phím hoặc rê chuột ngay trên hình để thử hoạt ảnh.</span></div>
+    </section>
+    <section class="permission-box" aria-label="Quyền ứng dụng"><b>Bật chế độ overlay cho game</b>Cấp quyền phủ màn hình để đặt Ronaldo lên trên game. Bật Accessibility để nhận mã phím vật lý; không đọc hay lưu nội dung. Chạm/click ngoài bubble sẽ nhún tay mà vẫn chuyển thao tác xuống game.
+      <div class="permission-actions"><button id="overlay-permission">1 · Quyền phủ màn hình</button><button id="input-permission" class="secondary">2 · Bật phím vật lý</button></div><div class="permission-status" id="permission-status" role="status">Bật hai quyền rồi bật “Overlay khi chơi game”.</div>
+      <button id="mouse-tracking" class="mouse-mode" aria-pressed="false">Rê chuột toàn màn hình: Tắt</button>
+      <button id="move-mode" class="mouse-mode" aria-pressed="false">Di chuyển Ronaldo: Tắt</button>
+      <div class="permission-status">Mặc định Ronaldo “xuyên thấu”: chạm và click đi thẳng vào game như bình thường. Chỉ bật mục này khi cần kéo Ronaldo sang chỗ khác, xong thì tắt lại.</div>
+      <button id="key-capture" class="mouse-mode" aria-pressed="true">Bắt phím vật lý: Bật</button>
+      <div class="permission-status">Nếu game không nhận phím/chuột khi overlay đang chạy, hãy tắt mục này để bàn phím và chuột hoạt động bình thường (Ronaldo sẽ không gõ theo phím).</div>
+      <div class="permission-status">Chế độ này cần Android 14+. Android có thể chuyển sự kiện rê chuột khỏi game khi đang bật.</div>
+    </section>
+    <section class="controls">
+      <div class="section-title"><div><small>TÙY CHỈNH</small><h2>Góc nhỏ của Ronaldo</h2></div><span class="paw-print">⚽</span></div>
+      <div class="control-row float-row"><div class="control-icon purple">◉</div><div class="control-copy"><b>Overlay khi chơi game</b><small>Ronaldo nổi trên màn hình game / livestream</small></div><button id="float-toggle" class="switch" role="switch" aria-checked="false"><span></span></button></div>
+      <div class="float-help" id="float-help" hidden>Bật overlay trong APK rồi chuyển sang game. Để kéo Ronaldo, bật “Di chuyển Ronaldo”; còn lại mọi chạm/click đều đi thẳng vào game.</div>
+      <div class="control-row size-row"><div class="control-icon orange">↗</div><div class="control-copy"><b>Kích thước Ronaldo</b><small>Kéo để chỉnh cỡ overlay</small></div><output id="size-value">100%</output></div>
+      <input class="range" id="size-slider" type="range" min="30" max="200" step="5" value="100" aria-label="Kích thước Ronaldo">
+      <div class="control-row upload-row"><div class="control-icon pink">✿</div><div class="control-copy"><b>Tạo chibi từ ảnh</b><small>Ảnh được xử lý ngay trên thiết bị</small></div><label class="upload-button" for="photo-input">Chọn ảnh</label><input id="photo-input" type="file" accept="image/*" hidden></div>
+      <div class="chibi-result" id="chibi-result" hidden><div class="chibi-frame"><canvas id="chibi-canvas" width="256" height="256"></canvas></div><div><b>Chibi của bạn đã sẵn sàng!</b><small>Ảnh vuông, màu sắc dịu và nét mềm</small><button id="use-chibi">Dùng làm nhân vật</button></div><button class="remove-photo" id="remove-photo" aria-label="Đóng">×</button></div>
+    </section>
+    <footer><span>♡</span> Một chút nhịp điệu cùng CR7</footer>
+  </main>
+  <div class="floating-cat" id="floating-cat" hidden aria-label="Ronaldo chibi nổi trước bàn phím và chuột, kéo để di chuyển"><button id="float-close" aria-label="Đóng cửa sổ nổi">×</button><div class="mini-cat"></div></div>
+  <script>
+const stage=document.querySelector('#stage'),scene=document.querySelector('#scene');
+const previewScene=scene.cloneNode(true);previewScene.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+document.querySelector('.mini-cat').replaceChildren(previewScene);
+const permissionStatus=document.querySelector('#permission-status');
+document.querySelector('#overlay-permission').addEventListener('click',()=>{
+  if(window.BongoAndroid?.requestOverlayPermission){if(window.BongoAndroid.hasOverlayPermission()){permissionStatus.textContent='Đã cấp quyền phủ màn hình.'}else{window.BongoAndroid.requestOverlayPermission();permissionStatus.textContent='Bật “Hiển thị trên ứng dụng khác”, rồi quay lại đây.'}}
+  else{permissionStatus.textContent='Mở trong APK Android để cấp quyền phủ màn hình.'}
+});
+document.querySelector('#input-permission').addEventListener('click',()=>{
+  if(window.BongoAndroid?.requestInputPermission){window.BongoAndroid.requestInputPermission();permissionStatus.textContent='Trong cài đặt Trợ năng, bật Ronaldo Bongo Input. Chỉ mã phím vật lý dùng cho hoạt ảnh, nội dung không được đọc hoặc lưu.'}
+  else permissionStatus.textContent='Mở trong APK Android để bật quyền bắt sự kiện bàn phím vật lý.'
+});
+
+// ---- animation engine: scene + floating preview share the same rig ----
+const P=[[.395,.655],[.915,.75],[.905,.995],[.275,.895]],Q=[[.43,.695],[.875,.775],[.865,.955],[.325,.875]];
+const lerp=(a,b,t)=>a+(b-a)*t;
+function bil(C,u,v){const t=[lerp(C[0][0],C[1][0],u),lerp(C[0][1],C[1][1],u)],b=[lerp(C[3][0],C[2][0],u),lerp(C[3][1],C[2][1],u)];return[lerp(t[0],b[0],v),lerp(t[1],b[1],v)]}
+const chars=t=>[...t].map(k=>[k,1]);
+const ROWS=[[['~',1],...chars('1234567890-='),['Bksp',2]],[['Tab',1.5],...chars('QWERTYUIOP[]'),['\\',1.5]],[['Caps',1.75],...chars("ASDFGHJKL;'"),['Enter',2.25]],[['Shift',2.25],...chars('ZXCVBNM,./'),['Shift',2.75]],[['Ctrl',1.5],['Win',1.25],['Alt',1.25],['Space',7],['Alt',1.25],['Fn',1.25],['Ctrl',1.5]]];
+const NS='http://www.w3.org/2000/svg',pt=(C,u,v)=>{const p=bil(C,u,v);return(p[0]*960).toFixed(1)+','+(p[1]*609).toFixed(1)};
+function buildKeyboard(svg){
+  const map=new Map(),mk=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);svg.append(e);return e};
+  mk('polygon',{class:'plate',points:[[0,0],[1,0],[1,1],[0,1]].map(c=>pt(P,c[0],c[1])).join(' ')});
+  ROWS.forEach((row,r)=>{let x=0;row.forEach(([label,w])=>{
+    const u0=x/15+.004,u1=(x+w)/15-.004,v0=r/5+.025,v1=(r+1)/5-.025;x+=w;
+    const poly=mk('polygon',{points:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(c=>pt(Q,c[0],c[1])).join(' ')});
+    const c=bil(Q,(u0+u1)/2,(v0+v1)/2),t=mk('text',{x:c[0]*960,y:c[1]*609,class:label.length>1?'sm':''});t.textContent=label;
+    if(!map.has(label))map.set(label,{c,polys:[]});map.get(label).polys.push(poly)})});
+  return map}
+const rigs=[scene,previewScene].map(root=>{const p=root.querySelectorAll('.cr-paw'),q=c=>root.querySelector('.'+c);return{pl:p[0],pr:p[1],al:[q('arm-l-o'),q('arm-l')],ar:[q('arm-r-o'),q('arm-r')],mg:root.querySelector('.glow'),keys:buildKeyboard(root.querySelector('.kb')),top:root.querySelector('.kbtop'),lit:[]}});
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const FALIAS={F1:'1',F2:'2',F3:'3',F4:'4',F5:'5',F6:'6',F7:'7',F8:'8',F9:'9',F10:'0',F11:'-',F12:'=',Esc:'~',Prt:'Bksp',Scr:'Bksp',Pau:'Bksp',Ins:'Bksp',Del:'Bksp',Home:'Tab',End:'Enter',PgUp:'Tab',PgDn:'Enter',Menu:'Ctrl'};
+function clearLit(r){r.lit.forEach(p=>p.classList.contains('frame')?p.remove():p.classList.remove('on'));r.lit=[]}
+let lastSide='right',audioContext=null,soundOn=true;
+// Raise the fist, hold a beat, then slam it down onto the key/mouse.
+// v = hand height: 1 fully raised, 0 resting on the surface, <0 pressed in.
+const RAISE=65,HOLD=5,SLAM=45,REB=85,TOTAL=RAISE+HOLD+SLAM+REB,IMPACT=RAISE+HOLD+SLAM,PRESS=.12;
+const LIFT={left:.12,right:.17},REST={left:[20.3,58.5],right:[70.8,70]},ANCHOR={left:[225,300],right:[690,372]};
+const H={left:{t0:0,from:0,live:false,hit:false,tx:0,ty:0,name:null},right:{t0:0,from:0,live:false,hit:false,tx:0,ty:0,name:null}};
+function liftOf(h,now){if(!h.live)return 0;const t=now-h.t0;
+  if(t<RAISE){const u=t/RAISE;return h.from+(1-h.from)*(1-(1-u)*(1-u))}
+  if(t<RAISE+HOLD)return 1;
+  if(t<IMPACT){const u=(t-RAISE-HOLD)/SLAM;return 1-(1+PRESS)*u*u}
+  if(t<TOTAL){const u=(t-IMPACT)/REB;return -PRESS*(1-u)*(1-u)}
+  return 0}
+function pose(r,side,h,v){
+  const paw=side==='left'?r.pl:r.pr,arm=side==='left'?r.al:r.ar,sgn=side==='left'?-1:1;
+  const dx=h.tx+sgn*1.1*v,dy=h.ty-LIFT[side]*100*v+(v<0?-v/PRESS*1.8:0),s=v>=0?1+.05*v:1+.03*(v/PRESS);
+  paw.style.transform=`translate(${dx.toFixed(2)}%,${dy.toFixed(2)}%) rotate(${(-sgn*9*v).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+  const A=ANCHOR[side],cx=(REST[side][0]+dx)*9.6,cy=(REST[side][1]+dy)*6.09,d=`M${A[0]},${A[1]}L${cx.toFixed(1)},${cy.toFixed(1)}`;
+  arm.forEach(e=>e.setAttribute('d',d))}
+function hitOn(side,h){
+  if(side==='left'){rigs.forEach(r=>r.mg.classList.add('on'))}
+  else rigs.forEach(r=>{clearLit(r);const e=r.keys.get(h.name)||r.keys.get(FALIAS[h.name]);
+    if(e)e.polys.forEach(p=>{p.classList.add('on');const c=p.cloneNode();c.setAttribute('class','frame');r.top.append(c);r.lit.push(p,c)})});
+  beep(side)}
+function hitOff(side){if(side==='left')rigs.forEach(r=>r.mg.classList.remove('on'));else rigs.forEach(clearLit)}
+let raf=0;
+function frame(now){
+  raf=0;let busy=false;
+  for(const side of['left','right']){const h=H[side],v=liftOf(h,now);
+    if(h.live){busy=true;if(!h.hit&&now-h.t0>=IMPACT){h.hit=true;hitOn(side,h)}
+      if(now-h.t0>=TOTAL){h.live=false;h.hit=false;hitOff(side)}}
+    rigs.forEach(r=>pose(r,side,h,h.live?v:0))}
+  if(busy)raf=requestAnimationFrame(frame)}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+function startHand(side,tx,ty,name){const h=H[side],now=performance.now();
+  h.from=h.live?liftOf(h,now):0;if(h.hit)hitOff(side);h.hit=false;h.t0=now;h.live=true;h.tx=tx;h.ty=ty;h.name=name;kick()}
+function beep(side){
+  if(!soundOn)return;
+  try{audioContext??=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='square';o.frequency.setValueAtTime(side==='left'?340:520,audioContext.currentTime);g.gain.setValueAtTime(.045,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.035);o.connect(g).connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.04)}catch{}
+}
+function play(side,keyName=null,mouse=null){
+  lastSide=side;
+  if(side==='left'){
+    const l=H.left;if(mouse){l.tx=(mouse.x-.5)*7;l.ty=(mouse.y-.5)*4}
+    startHand('left',l.tx,l.ty,null)
+  }else{
+    const e=rigs[0].keys.get(keyName)||rigs[0].keys.get(FALIAS[keyName]),c=e?e.c:[.7,.84];
+    startHand('right',clamp((c[0]-.71)*.9,-.3,.2)*100,clamp((c[1]-.86)*.9,-.12,.1)*100,keyName)
+  }
+}
+// Mouse hand glides along the surface while the pointer moves; it only slams on a click.
+function glide(x,y){const l=H.left;l.tx=(x-.5)*7;l.ty=(y-.5)*4;if(!l.live)kick()}
+// Tap a key on the demo keyboard to try it
+stage.addEventListener('pointerdown',e=>{const b=scene.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+  const poly=e.target.closest?.('polygon:not(.plate)');if(poly){const row=[...rigs[0].keys].find(([k,v])=>v.polys.includes(poly));if(row)return play('right',row[0])}
+  if(x<.34)play('left',null,{x,y});else play('right',null)});
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.buttons)return;const b=scene.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;glide(x,y)});
+// Native overlay hooks (called from Android)
+window.bongoKey=name=>play('right',name);window.bongoClick=(x,y)=>play('left',null,{x,y});
+const moveBtn=document.querySelector('#move-mode');
+{const on=window.BongoAndroid?.hasMoveMode?.()===true;moveBtn.setAttribute('aria-pressed',String(on));moveBtn.textContent=`Di chuyển Ronaldo: ${on?'Bật':'Tắt'}`}
+moveBtn.addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=`Di chuyển Ronaldo: ${on?'Bật':'Tắt'}`;window.BongoAndroid?.setMoveMode?.(on)});
+const keyMode=document.querySelector('#key-capture');
+{const on=window.BongoAndroid?.hasKeyCapture?.()!==false;keyMode.setAttribute('aria-pressed',String(on));keyMode.textContent=`Bắt phím vật lý: ${on?'Bật':'Tắt'}`}
+keyMode.addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=`Bắt phím vật lý: ${on?'Bật':'Tắt'}`;window.BongoAndroid?.setKeyCapture?.(on)});
+const mouseMode=document.querySelector('#mouse-tracking');
+if(window.BongoAndroid?.hasMouseTracking?.()===true){mouseMode.setAttribute('aria-pressed','true');mouseMode.textContent='Rê chuột toàn màn hình: Bật'}
+mouseMode.addEventListener('click',event=>{let enabled=event.currentTarget.getAttribute('aria-pressed')!=='true';if(enabled&&window.BongoAndroid?.getAndroidApiLevel&&window.BongoAndroid.getAndroidApiLevel()<34){permissionStatus.textContent='Theo dõi rê chuột toàn màn hình cần Android 14 trở lên.';return}event.currentTarget.setAttribute('aria-pressed',String(enabled));event.currentTarget.textContent=`Rê chuột toàn màn hình: ${enabled?'Bật':'Tắt'}`;if(window.BongoAndroid?.setMouseTracking)window.BongoAndroid.setMouseTracking(enabled);else permissionStatus.textContent='Bản thử trong khung hình sẽ theo con trỏ chuột.'});
+document.addEventListener('keydown',event=>{if(event.repeat||event.target.matches('input,textarea,button'))return;const code=event.code;const aliases={Escape:'Esc',Backspace:'Bksp',Tab:'Tab',CapsLock:'Caps',Enter:'Enter',ShiftLeft:'Shift',ShiftRight:'Shift',ControlLeft:'Ctrl',ControlRight:'Ctrl',MetaLeft:'Win',MetaRight:'Win',AltLeft:'Alt',AltRight:'Alt',Space:'Space',Insert:'Ins',Home:'Home',PageUp:'PgUp',Delete:'Del',End:'End',PageDown:'PgDn',ArrowUp:'↑',ArrowLeft:'←',ArrowDown:'↓',ArrowRight:'→',PrintScreen:'Prt',ScrollLock:'Scr',Pause:'Pau',NumpadDivide:'/',NumpadMultiply:'*',NumpadSubtract:'-',NumpadAdd:'+',NumpadDecimal:'.',NumpadEnter:'Ent',NumLock:'Num'};let key=/^Key[A-Z]$/.test(code)?code.slice(3):/^Digit[0-9]$/.test(code)?code.slice(5):/^Numpad[0-9]$/.test(code)?code.slice(6):/^F([1-9]|1[0-2])$/.test(code)?code:aliases[code]||null;if(key)play('right',key)});
+document.querySelector('#sound-toggle').addEventListener('click',event=>{soundOn=!soundOn;event.currentTarget.textContent=soundOn?'♫':'♪';event.currentTarget.setAttribute('aria-label',soundOn?'Tắt âm thanh':'Bật âm thanh')});
+document.querySelector('#size-slider').addEventListener('input',event=>{const size=Number(event.target.value);document.querySelector('#size-value').value=`${size}%`;floating.style.transform=`scale(${size/100})`;if(window.BongoAndroid?.setOverlaySize)window.BongoAndroid.setOverlaySize(size)});
+{const sl=document.querySelector('#size-slider'),saved=window.BongoAndroid?.getOverlaySize?.();if(saved){sl.value=saved;document.querySelector('#size-value').value=`${saved}%`}}
+const toggle=document.querySelector('#float-toggle'),floatHelp=document.querySelector('#float-help'),floating=document.querySelector('#floating-cat');
+toggle.addEventListener('click',()=>{const enabled=toggle.getAttribute('aria-checked')!=='true';toggle.setAttribute('aria-checked',String(enabled));const inApp=!!window.BongoAndroid;floating.hidden=inApp||!enabled;floatHelp.hidden=!enabled;document.body.classList.toggle('floating-preview',enabled&&!inApp);if(window.BongoAndroid?.setOverlayEnabled)window.BongoAndroid.setOverlayEnabled(enabled);else permissionStatus.textContent='Overlay thật chỉ chạy trong APK Android.'});
+document.querySelector('#float-close').addEventListener('click',()=>toggle.click());
+let drag=null;floating.addEventListener('pointerdown',event=>{if(event.target.id==='float-close')return;drag={x:event.clientX-floating.offsetLeft,y:event.clientY-floating.offsetTop};floating.classList.add('dragging');floating.setPointerCapture(event.pointerId)});floating.addEventListener('pointermove',event=>{if(!drag)return;floating.style.left=`${Math.max(0,Math.min(innerWidth-floating.offsetWidth,event.clientX-drag.x))}px`;floating.style.top=`${Math.max(0,Math.min(innerHeight-floating.offsetHeight,event.clientY-drag.y))}px`;floating.style.right='auto'});floating.addEventListener('pointerup',()=>{drag=null;floating.classList.remove('dragging')});floating.addEventListener('pointercancel',()=>{drag=null;floating.classList.remove('dragging')});
+const photoInput=document.querySelector('#photo-input'),result=document.querySelector('#chibi-result'),canvas=document.querySelector('#chibi-canvas'),ctx=canvas.getContext('2d');let photoUrl='';
+photoInput.addEventListener('change',()=>{const file=photoInput.files?.[0];if(!file)return;if(!file.type.startsWith('image/'))return; if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const image=new Image();image.onload=()=>{ctx.clearRect(0,0,256,256);ctx.save();ctx.beginPath();ctx.roundRect(0,0,256,256,44);ctx.clip();ctx.fillStyle='#f4eafa';ctx.fillRect(0,0,256,256);const scale=Math.max(256/image.width,256/image.height),w=image.width*scale,h=image.height*scale;ctx.filter='saturate(1.12) contrast(.94)';ctx.drawImage(image,(256-w)/2,(256-h)/2,w,h);ctx.filter='none';ctx.restore();ctx.fillStyle='#ffffff55';ctx.beginPath();ctx.arc(35,39,14,0,Math.PI*2);ctx.fill();result.hidden=false;URL.revokeObjectURL(photoUrl);photoUrl=''};image.src=photoUrl});
+document.querySelector('#use-chibi').addEventListener('click',()=>{const url=canvas.toDataURL('image/png');floating.querySelector('.mini-cat').innerHTML=`<img alt="Avatar chibi" src="${url}" style="width:72px;height:72px;object-fit:cover;border-radius:22px">`;document.querySelector('.stage').style.backgroundImage=`linear-gradient(#fff9,#fff9),url(${url})`;document.querySelector('.stage').style.backgroundSize='cover';result.hidden=true;toggle.setAttribute('aria-checked','true');floating.hidden=!!window.BongoAndroid;floatHelp.hidden=false;document.body.classList.toggle('floating-preview',!window.BongoAndroid)});
+document.querySelector('#remove-photo').addEventListener('click',()=>{result.hidden=true;photoInput.value=''});
+
+  </script>
+</body>
+</html>
