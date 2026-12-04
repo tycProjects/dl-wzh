@@ -11,6 +11,7 @@ import android.media.ImageReader
 import android.os.*
 import android.provider.MediaStore
 import android.view.*
+import android.util.Size
 import android.widget.*
 import java.io.OutputStream
 import java.nio.ByteBuffer
