@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">BlastBot</string>
+    <string name="accessibility_description">Mengirim gerakan seret saat Auto Play BlastBot dijalankan.</string>
+</resources>
