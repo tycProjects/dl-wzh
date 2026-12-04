@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary">
+
+    
+    <com.modwanz.wanzify.ui.common.DynamicLyricsBackgroundView
+        android:id="@+id/lyricsDynamicBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    
+    <ImageView
+        android:id="@+id/ivFragLyricsArtBlur"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.22"
+        android:scaleType="centerCrop" />
+
+    
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66080812" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="10dp">
+
+        
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LYRICS"
+                        android:textColor="#DDD6FE"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFragLyricsBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="#33FFFFFF"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="1dp"
+                        android:text="SYNCED"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvFragLyricsTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Lyrics"
+                    android:textColor="@color/white"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvFragLyricsArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Play any song or search lyrics below"
+                    android:textColor="#CBD5E1"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            
+            <TextView
+                android:id="@+id/btnLyricsSizeDown"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="#26FFFFFF"
+                android:gravity="center"
+                android:text="A-"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnLyricsSizeUp"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="6dp"
+                android:background="#26FFFFFF"
+                android:gravity="center"
+                android:text="A+"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnLyricsHeightMode"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="6dp"
+                android:background="#26FFFFFF"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="Mid"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnFragLyricsFullScreen"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:background="#26FFFFFF"
+                android:contentDescription="Toggle Full Screen"
+                android:src="@drawable/ic_fullscreen" />
+        </LinearLayout>
+
+        
+        <LinearLayout
+            android:id="@+id/layoutFragLyricsSearch"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_search_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <EditText
+                android:id="@+id/etFragLyricsQuery"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Search Artist - Song Title..."
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:textColorHint="#94A3B8"
+                android:textSize="13sp" />
+
+            <ImageButton
+                android:id="@+id/btnFragSearchLyrics"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Search Lyrics"
+                android:src="@drawable/ic_search" />
+        </LinearLayout>
+
+        
+        <LinearLayout
+            android:id="@+id/layoutFragSyncOffset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical|end"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnFragOffsetMinus"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:background="#26FFFFFF"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="-0.5s"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvFragOffsetLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginHorizontal="6dp"
+                android:background="#1AFFFFFF"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Sync: Auto"
+                android:textColor="#DDD6FE"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnFragOffsetPlus"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:background="#26FFFFFF"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="+0.5s"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressFragLyrics"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginVertical="32dp"
+            android:indeterminateTint="@color/accent_purple"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvFragLyricsEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
+            android:lineSpacingExtra="6dp"
+            android:textColor="#E2E8F0"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFragLyricsLines"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingTop="40dp"
+            android:paddingBottom="96dp" />
+
+        
+        <LinearLayout
+            android:id="@+id/layoutFragLyricsControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="#33000000"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingVertical="8dp"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/btnFragLyricsPrev"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Previous"
+                android:src="@drawable/ic_skip_previous" />
+
+            <ImageButton
+                android:id="@+id/btnFragLyricsPlayPause"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="22dp"
+                android:background="@drawable/bg_circle_accent"
+                android:contentDescription="Play or Pause"
+                android:src="@drawable/ic_pause" />
+
+            <ImageButton
+                android:id="@+id/btnFragLyricsNext"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Next"
+                android:src="@drawable/ic_skip_next" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>
