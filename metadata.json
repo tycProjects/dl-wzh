@@ -1,0 +1,6 @@
+{
+  "name": "Man of Fajar",
+  "description": "Premium Islamic lifestyle, accurate solar prayer times, smart Azan alarm with bundled Adhan audio, Qibla compass, Fajr challenge, and spiritual tracker by ANVEX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

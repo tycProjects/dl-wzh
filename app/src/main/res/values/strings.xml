@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Man of Fajar</string>
+    <string name="brand_title">MAN OF FAJAR™</string>
+    <string name="brand_tagline">Rise With Faith. Live With Purpose.</string>
+    <string name="powered_by_anvex">POWERED BY ANVEX™</string>
+    <string name="designed_by_anvex">Designed &amp; Developed by ANVEX™</string>
+    <string name="default_azan_label">Default Azan Sound — Uploaded Audio</string>
+    <string name="azan_channel_name">Azan Prayer Alarms</string>
+    <string name="azan_channel_desc">Full-screen Adhan alarm alerts for the five daily prayers</string>
+    <string name="reminder_channel_name">Prayer &amp; Spiritual Reminders</string>
+    <string name="reminder_channel_desc">Pre-prayer reminders, Daily Hadith, and Daily Dua notifications</string>
+    <string name="stop_adhan_action">Stop Adhan</string>
+</resources>
