@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Chat Lock</string>
+    <string name="service_desc">WhatsApp ki sirf wo chats lock karne ke liye jo aap ne chunni hon. Ye service sirf WhatsApp ki screen par contact ka naam dekhti hai; koi data save ya bheja nahi jata.</string>
+</resources>
