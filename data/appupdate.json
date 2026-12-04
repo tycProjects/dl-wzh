@@ -1,15 +1,12 @@
 {
-  "latestVersionCode": 1792447890,
-  "latestVersionName": "11.0.0",
-  "apkUrl": "https://t.me/tycept/163",
+  "latestVersionCode": 1792447891,
+  "latestVersionName": "13.1.1",
+  "apkUrl": "https://t.me/tycept/169",
   "title": "New version available",
   "notes": [
-    "⌯⌲WHAT'S NEW?",
-    "»some minor changes in the store",
-    "»fixed bugs",
-    "»optimized"
+    "code editor and store update"
   ],
   "updateButtonText": "Download update",
   "laterButtonText": "Later",
-  "updatedAt": 1795866966381
+  "updatedAt": 1796356833310
 }
