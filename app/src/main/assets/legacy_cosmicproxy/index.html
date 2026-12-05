@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="7b8133daa3fbd4dd91069adde9b2dc7d351b846cc97df9f0">
+    <title>COSMIC PROXY GENERATOR — Sign In</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#050506',
+                        carbon: '#0a0a0c',
+                        surface: '#111115',
+                        accent: {
+                            DEFAULT: '#e4e4e7',
+                            hover: '#ffffff',
+                            muted: '#a1a1aa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050506;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body::-webkit-scrollbar {
+            display: none;
+        }
+        .dot-matrix {
+            background-color: #070709;
+            background-image: 
+                radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.055), transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px;
+        }
+        @media (max-width: 1023px) {
+            .mobile-spotlight {
+                background-image: 
+                    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+                    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+                background-size: 100% 100%, 28px 28px;
+            }
+        }
+    </style>
+</head>
+<body class="text-zinc-100 font-sans min-h-screen overflow-x-hidden lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-2 antialiased selection:bg-white selection:text-black">
+
+    <!-- LEFT PANEL: Clean Sign In Form -->
+    <main class="mobile-spotlight flex flex-col justify-between lg:justify-center items-center p-5 sm:p-10 lg:p-14 bg-obsidian relative min-h-screen lg:min-h-0">
+        <!-- Top Brand Bar -->
+        <div class="w-full max-w-sm lg:max-w-none lg:absolute lg:top-10 lg:left-12 flex items-center justify-between pt-2 lg:pt-0">
+            <a href="/login" class="inline-flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-b from-zinc-200 to-zinc-600 p-[1px] shadow-md shadow-white/5">
+                    <div class="w-full h-full bg-obsidian rounded-[11px] flex items-center justify-center">
+                        <span class="font-mono font-bold text-xs tracking-tighter text-white">C</span>
+                    </div>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-white">COSMIC<span class="text-violet-400 font-medium">PROXY</span></span>
+            </a>
+            <span class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-[11px] text-zinc-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online
+            </span>
+        </div>
+
+        <!-- Form Container -->
+        <div class="w-full max-w-sm my-auto bg-carbon/90 lg:bg-transparent border border-zinc-800/80 lg:border-none rounded-2xl lg:rounded-none p-6 sm:p-8 lg:p-0 shadow-2xl lg:shadow-none backdrop-blur-xl lg:backdrop-blur-none relative overflow-hidden">
+            <div class="lg:hidden absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-400/50 to-transparent"></div>
+
+            <!-- Title & Subtitle -->
+            <div class="mb-7">
+                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Sign in</h1>
+                <p class="text-sm text-zinc-400 mt-1.5">Welcome back. Enter your account details below.</p>
+            </div>
+
+            <!-- Dynamic Client-Side Notification Box -->
+            <div id="alertBox" class="hidden mb-4 p-3 rounded-xl border text-xs font-medium flex items-center gap-2.5"></div>
+
+            <!-- Server-Side Flask Flash Messages -->
+            
+                
+            
+
+            <!-- Login Form -->
+            <form id="loginForm" action="/login" method="POST" class="space-y-4" novalidate>
+                <input type="hidden" name="csrf_token" value="7b8133daa3fbd4dd91069adde9b2dc7d351b846cc97df9f0">
+                <!-- Username or Email Input -->
+                <div>
+                    <label for="username" class="block text-xs font-medium text-zinc-300 mb-1.5">
+                        Username or Email
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-500 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                            </svg>
+                        </span>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            required
+                            autocomplete="username"
+                            placeholder="Enter your username or email"
+                            class="w-full pl-10 pr-4 py-3 bg-surface border border-zinc-800/90 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="password" class="block text-xs font-medium text-zinc-300">
+                            Password
+                        </label>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-500 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                            </svg>
+                        </span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            class="w-full pl-10 pr-11 py-3 bg-surface border border-zinc-800/90 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all"
+                        >
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Toggle password visibility"
+                            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors"
+                        >
+                            <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6-Digit 2FA Authenticator Code Input (Revealed automatically if account has 2FA enabled) -->
+                <div id="twoFactorInputBox" class="hidden">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="totp_code" class="block text-xs font-medium text-emerald-300">
+                            6-Digit 2FA Authenticator Code
+                        </label>
+                        <span class="text-[10px] font-mono text-zinc-400">2FA Required</span>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                            </svg>
+                        </span>
+                        <input
+                            type="text"
+                            id="totp_code"
+                            name="totp_code"
+                            maxlength="6"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            placeholder="Enter 6-digit code from Authenticator"
+                            class="w-full pl-10 pr-4 py-3 bg-surface border border-emerald-500/40 rounded-xl font-mono text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                        >
+                    </div>
+                </div>
+
+                
+                <!-- hCaptcha Security Widget -->
+                <div id="loginHcaptchaBox" class="pt-1 flex justify-center">
+                    <div class="h-captcha" data-sitekey="b18cd79c-f092-44c4-9c02-8c38275c850c" data-theme="dark"></div>
+                </div>
+                
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                        class="w-full py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-obsidian font-semibold text-sm shadow-lg shadow-white/5 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 focus:ring-offset-obsidian transition-all flex items-center justify-center gap-2"
+                    >
+                        <span id="btnText">Sign In</span>
+                        <svg id="btnArrow" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Footer Link -->
+            <p class="mt-7 text-center text-xs text-zinc-500">
+                Don't have an account?
+                <a href="/register" class="text-white font-semibold hover:underline ml-1">Create one</a>
+            </p>
+        </div>
+
+        <div class="lg:hidden h-4"></div>
+    </main>
+
+    <!-- RIGHT PANEL: Brand & Developer Showcase -->
+    <section class="hidden lg:flex flex-col justify-between p-12 xl:p-16 dot-matrix border-l border-zinc-900 relative overflow-hidden">
+        <!-- Top Status Pill -->
+        <div class="flex items-center justify-end z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Residential Proxy Network • Operational</span>
+            </div>
+        </div>
+
+        <!-- Middle Hero Copy & Terminal Preview -->
+        <div class="my-auto max-w-lg mx-auto w-full space-y-6 z-10">
+            <div class="space-y-3">
+                <h2 class="text-4xl xl:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                    Sign back in to <br>
+                    <span class="text-zinc-400">your proxy network.</span>
+                </h2>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Access high-speed residential HTTP and SOCKS5 endpoints with real-time bandwidth tracking and instant plan generation.
+                </p>
+            </div>
+
+            <!-- Interactive-look Terminal Card (Sanitized Gateway Preview) -->
+            <div class="rounded-2xl bg-[#0b0b0e]/95 border border-zinc-800/90 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 border-b border-zinc-800/80 flex items-center justify-between bg-zinc-900/40">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                    </div>
+                    <span class="font-mono text-[11px] text-zinc-500">~/CosmicProxy-cli</span>
+                </div>
+                <div class="p-4 font-mono text-xs leading-relaxed text-zinc-300 space-y-1">
+                    <div><span class="text-zinc-500">$</span> curl -x <span class="text-white">http://&lt;plan_gateway&gt;:&lt;port&gt;</span> \</div>
+                    <div class="pl-4">--proxy-user <span class="text-zinc-400">plan_user:••••••••</span> \</div>
+                    <div class="pl-4">https://api.ipify.org</div>
+                    <div class="pt-1 text-emerald-400">→ Authenticated <span class="text-zinc-500">// HTTP &amp; SOCKS5 Ready</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Metrics Row -->
+        <div class="pt-6 border-t border-zinc-900/90 flex items-center justify-between text-xs z-10 max-w-lg mx-auto w-full">
+            <div class="flex items-center gap-10">
+                <div>
+                    <div class="text-xl font-bold text-white tracking-tight">HTTP &amp; SOCKS5</div>
+                    <div class="text-zinc-500 mt-0.5">Dual Protocol Support</div>
+                </div>
+                <div>
+                    <div class="text-xl font-bold text-white tracking-tight">99.9%</div>
+                    <div class="text-zinc-500 mt-0.5">Residential Uptime</div>
+                </div>
+                <div>
+                    <div class="text-xl font-bold text-white tracking-tight">₱50 / GB</div>
+                    <div class="text-zinc-500 mt-0.5">Flexible Plans</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client-Side Interactivity -->
+    <script>
+        const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        togglePasswordBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            eyeIcon.innerHTML = isPassword
+                ? '<path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/>'
+                : '<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>';
+        });
+
+        const loginForm = document.getElementById('loginForm');
+        const alertBox = document.getElementById('alertBox');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const twoFactorBox = document.getElementById('twoFactorInputBox');
+        const totpInput = document.getElementById('totp_code');
+
+        function showAlert(message, type = 'error') {
+            alertBox.className = 'mb-5 p-3.5 rounded-xl border text-xs font-medium flex items-center gap-2.5 ' +
+                (type === 'success'
+                    ? 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300'
+                    : 'bg-rose-950/40 border-rose-500/30 text-rose-300');
+            const dotColor = type === 'success' ? 'bg-emerald-400' : 'bg-rose-400';
+            alertBox.innerHTML = `<span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}"></span><span></span>`;
+            alertBox.querySelector('span:last-child').textContent = message;
+            alertBox.classList.remove('hidden');
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            alertBox.classList.add('hidden');
+
+            const username = document.getElementById('username').value.trim();
+            const password = passwordInput.value;
+            const totp_code = totpInput ? totpInput.value.trim() : '';
+
+            if (!username || !password) {
+                showAlert('Please enter both your username/email and password.');
+                return;
+            }
+
+            let hcaptcha_token = '';
+            const hcaptchaField = loginForm.querySelector('[name="h-captcha-response"]');
+            if (hcaptchaField && !totp_code) {
+                hcaptcha_token = hcaptchaField.value.trim();
+                if (!hcaptcha_token) {
+                    showAlert('Please complete the hCaptcha security check.');
+                    return;
+                }
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            btnText.textContent = 'Authenticating...';
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': CSRF_TOKEN
+                    },
+                    body: JSON.stringify({ username, password, totp_code, hcaptcha_token })
+                });
+
+                const result = await response.json();
+                if (response.ok && result.ok) {
+                    showAlert(result.message || 'Login successful! Redirecting...', 'success');
+                    window.location.href = result.redirect || '/dashboard';
+                } else {
+                    if (result.redirect) {
+                        window.location.href = result.redirect;
+                        return;
+                    }
+                    if (result.require_2fa && twoFactorBox) {
+                        twoFactorBox.classList.remove('hidden');
+                        const hcBox = document.getElementById('loginHcaptchaBox');
+                        if (hcBox) hcBox.classList.add('hidden');
+                        if (totpInput) totpInput.focus();
+                    } else if (window.hcaptcha) {
+                        try { window.hcaptcha.reset(); } catch (_) {}
+                    }
+                    showAlert(result.error || 'Invalid credentials. Please try again.');
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    btnText.textContent = result.require_2fa ? 'Verify 2FA & Sign In' : 'Sign In';
+                }
+            } catch (err) {
+                loginForm.submit();
+            }
+        });
+    </script>
+</body>
+</html>

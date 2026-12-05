@@ -1,0 +1,31 @@
+URL: https://CosmicProxy.cosmicproxy.local/login
+Title: CosmicProxy — Sign In
+Description: 
+Language: en
+Theme color: -
+Server: nginx/1.24.0 (Ubuntu)
+
+Logos:
+  [Default /favicon.ico] https://CosmicProxy.cosmicproxy.local/favicon.ico
+
+Resources:
+  [CSS] https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap
+  [JS] https://cdn.tailwindcss.com
+  [JS] https://js.hcaptcha.com/1/api.js
+  [LINK] https://CosmicProxy.cosmicproxy.local/login
+  [LINK] https://CosmicProxy.cosmicproxy.local/register
+
+Hidden & deeper files:
+  [FONT] https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwgknk-6nFg.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwgknk-6nFg.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwgknk-6nFg.woff2  (found in css2 • HTTP 200)
+  [FONT] https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwgknk-6nFg.woff2  (found in css2 • HTTP 200)
