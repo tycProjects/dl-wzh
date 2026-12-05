@@ -1,0 +1,6 @@
+# Git ignore rules / Android Gradle project; target: 8cordVR.
+.gradle/
+.idea/
+local.properties
+**/build/
+.DS_Store
