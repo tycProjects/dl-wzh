@@ -92,12 +92,13 @@ private fun ModeTile(modifier: Modifier, title: String, caption: String, glyph: 
             .clickable(interactionSource = src, indication = LocalIndication.current, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        val g = (maxHeight * 0.34f).coerceIn(34.dp, 64.dp)
+        val maxH = maxHeight
+        val g = (maxH * 0.34f).coerceIn(34.dp, 64.dp)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             ModeGlyph(glyph, g, Color.White.copy(alpha = 0.9f))
-            Spacer(Modifier.height(maxHeight * 0.08f))
+            Spacer(Modifier.height(maxH * 0.08f))
             Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium, letterSpacing = 3.sp)
-            if (maxHeight > 120.dp) Text(caption, color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+            if (maxH > 120.dp) Text(caption, color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         }
     }
 }
