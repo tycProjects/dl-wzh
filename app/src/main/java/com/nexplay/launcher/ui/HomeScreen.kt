@@ -96,7 +96,8 @@ fun ConsoleCard(
         modifier.scale(scale).clip(shape)
             .then(if (focused) Modifier.border(3.dp, Color.White, shape) else Modifier)
     ) {
-        val g = (maxHeight * 0.4f).coerceIn(40.dp, 96.dp) // se adapta a la altura disponible
+        val maxH = maxHeight
+        val g = (maxH * 0.4f).coerceIn(40.dp, 96.dp) // se adapta a la altura disponible
         Box(
             Modifier.fillMaxSize()
                 .background(Brush.linearGradient(colors.map { it.copy(alpha = if (enabled) 1f else 0.55f) }))
@@ -106,7 +107,7 @@ fun ConsoleCard(
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 glyph(g)
                 Text(title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp)
-                if (maxHeight > 150.dp) Text(subtitle, color = Color(0xCCFFFFFF), fontSize = 13.sp)
+                if (maxH > 150.dp) Text(subtitle, color = Color(0xCCFFFFFF), fontSize = 13.sp)
             }
         }
     }
