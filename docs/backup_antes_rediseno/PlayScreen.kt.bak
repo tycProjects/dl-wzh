@@ -1,0 +1,248 @@
+package com.nexplay.launcher.ui
+
+import androidx.compose.animation.*
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.input.key.*
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nexplay.launcher.*
+import com.nexplay.launcher.data.*
+
+enum class PTab(val es: String, val en: String) {
+    Home("Inicio", "Home"), Games("Juegos", "Games"), Apps("Aplicaciones", "Apps"), Library("Biblioteca", "Library")
+}
+
+/**
+ * MODO PLAY: barra superior con pestañas, fila horizontal de tarjetas donde la seleccionada crece,
+ * fondo teñido con el color de la selección, panel de detalle con acción principal y menú de opciones.
+ * Mando/teclado: ←→ mover, ↑↓ (biblioteca), L1/R1 pestañas, A abrir, Y/Menú opciones, X info, B volver.
+ * Táctil: tocar selecciona; tocar la seleccionada abre; pulsación larga = opciones.
+ */
+@Composable
+fun PlayScreen(vm: MainVM, p: Prefs) {
+    val ctx = LocalContext.current
+    val l = p.lang
+    val apps by vm.apps.collectAsState()
+    var tab by remember { mutableStateOf(PTab.Home) }
+    var sel by remember { mutableIntStateOf(0) }
+    var filter by remember { mutableStateOf(LibFilter.All) }
+    var info by remember { mutableStateOf<AppInfo?>(null) }
+    var menu by remember { mutableStateOf(false) }
+
+    val vis = remember(apps, p.hidden, p.sortAsc) { visibleApps(apps, p) }
+    val list = remember(vis, p, tab, filter) {
+        when (tab) {
+            PTab.Home -> homeOrder(vis, p)
+            PTab.Games -> vis.filter { it.pkg in p.games || it.pkg in p.emus }
+            PTab.Apps -> vis
+            PTab.Library -> libList(vis, p, filter)
+        }
+    }
+    LaunchedEffect(list.size) { sel = sel.coerceIn(0, (list.size - 1).coerceAtLeast(0)) }
+    val cur = list.getOrNull(sel)
+
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(info, menu) { if (info == null && !menu) runCatching { focus.requestFocus() } }
+
+    fun actionsFor(a: AppInfo) = AppActions(
+        open = { Sfx.ok(); vm.open(ctx, a.pkg, l) },
+        fav = { vm.toggle(SetKey.FAVS, a.pkg) },
+        info = { info = a },
+        hide = { vm.toggle(SetKey.HIDDEN, a.pkg) },
+    )
+    fun move(d: Int) {
+        if (list.isEmpty()) return
+        val n = (sel + d).coerceIn(0, list.size - 1)
+        if (n != sel) { sel = n; Sfx.move() }
+    }
+    fun switchTab(d: Int) {
+        val n = (tab.ordinal + d).coerceIn(0, PTab.entries.size - 1)
+        if (n != tab.ordinal) { tab = PTab.entries[n]; sel = 0; Sfx.tab() }
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val base = (maxHeight * 0.30f).coerceIn(90.dp, 150.dp)
+        val cell = 104.dp
+        val cols = gridCols(maxWidth, cell)
+        val target = remember(cur?.pkg) { dominant(cur?.icon) }
+        val tint by animateColorAsState(target, tween(450), label = "tint")
+
+        Box(
+            Modifier.fillMaxSize()
+                .onKeyEvent { e ->
+                    if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
+                    val grid = tab == PTab.Library
+                    when (e.key) {
+                        Key.DirectionRight -> { move(1); true }
+                        Key.DirectionLeft -> { move(-1); true }
+                        Key.DirectionDown -> if (grid) { move(cols); true } else false
+                        Key.DirectionUp -> if (grid) { move(-cols); true } else false
+                        Key.ButtonR1, Key.PageDown -> { switchTab(1); true }
+                        Key.ButtonL1, Key.PageUp -> { switchTab(-1); true }
+                        Key.Enter, Key.NumPadEnter, Key.DirectionCenter, Key.ButtonA -> { cur?.let { actionsFor(it).open() }; true }
+                        Key.ButtonY, Key.ButtonStart, Key.Menu -> { if (cur != null) menu = true; true }
+                        Key.ButtonX -> { cur?.let { info = it }; true }
+                        Key.ButtonB, Key.Escape -> { Sfx.back(); vm.screen = Screen.Home; true }
+                        else -> false
+                    }
+                }
+                .focusRequester(focus).focusable()
+        ) {
+            // Fondo teñido con el color dominante de la selección
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.65f), Color.Transparent, Color(0xDD0B0B1A)))))
+
+            Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+                PlayTopBar(vm, p, tab) { t -> if (t != tab) { tab = t; sel = 0; Sfx.tab() } }
+
+                when {
+                    list.isEmpty() -> Column(
+                        Modifier.weight(1f).fillMaxWidth(), Arrangement.Center, Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            if (tab == PTab.Games) tr(l, "Aún no has elegido juegos ni emuladores.", "You haven't chosen games or emulators yet.")
+                            else tr(l, "No hay elementos para mostrar.", "Nothing to show."),
+                            color = Color(0xCCFFFFFF), fontSize = 18.sp,
+                        )
+                        if (tab == PTab.Games) Button({ SettingsJump.target = Sec.Games; vm.goSettings() }, Modifier.padding(top = 12.dp)) {
+                            Text(tr(l, "Elegir en Ajustes", "Choose in Settings"))
+                        }
+                    }
+                    tab == PTab.Library -> {
+                        val gs = rememberLazyGridState()
+                        Column(Modifier.weight(1f).padding(horizontal = 48.dp)) {
+                            FilterRow(filter, l) { filter = it; sel = 0; Sfx.tab() }
+                            LibraryGrid(
+                                list, sel, p.favs, cell, true, Color.White, gs, Modifier.weight(1f),
+                                onTap = { i -> if (i == sel) actionsFor(list[i]).open() else { sel = i; Sfx.move() } },
+                                onLong = { i -> sel = i; menu = true },
+                            )
+                        }
+                        PlayDetail(cur, p, l, menu, { menu = it }, cur?.let { actionsFor(it) })
+                    }
+                    else -> {
+                        val ls = rememberLazyListState()
+                        LaunchedEffect(sel, tab) { if (list.isNotEmpty()) ls.animateScrollToItem(sel) }
+                        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
+                            LazyRow(
+                                state = ls,
+                                contentPadding = PaddingValues(start = 56.dp, end = (maxWidth - 56.dp - base).coerceAtLeast(56.dp)),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                verticalAlignment = Alignment.Bottom,
+                            ) {
+                                itemsIndexed(list, key = { _, a -> a.pkg }) { i, a ->
+                                    PlayTile(a, i == sel, base, a.pkg in p.favs,
+                                        onTap = { if (i == sel) actionsFor(a).open() else { sel = i; Sfx.move() } },
+                                        onLong = { sel = i; menu = true })
+                                }
+                            }
+                        }
+                        PlayDetail(cur, p, l, menu, { menu = it }, cur?.let { actionsFor(it) })
+                    }
+                }
+            }
+        }
+    }
+
+    info?.let { a ->
+        AppInfoDialog(a, p, { info = null }, actionsFor(a), { openAppInfo(ctx, a.pkg) })
+    }
+}
+
+@Composable
+private fun PlayTopBar(vm: MainVM, p: Prefs, tab: PTab, onTab: (PTab) -> Unit) {
+    val l = p.lang
+    val clock = rememberClock()
+    val bat = rememberBattery()
+    val prof = p.profiles.getOrElse(p.profileIdx) { p.profiles.first() }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        PTab.entries.forEach { t ->
+            val s = t == tab
+            val bg by animateColorAsState(if (s) Color(0x33FFFFFF) else Color.Transparent, tween(180), label = "tabbg")
+            Text(
+                tr(l, t.es, t.en), color = if (s) Color.White else Color(0x99FFFFFF),
+                fontSize = 17.sp, fontWeight = if (s) FontWeight.Bold else FontWeight.Normal,
+                modifier = Modifier.padding(end = 6.dp).clip(RoundedCornerShape(50)).background(bg)
+                    .pointerInput(t) { detectTapGestures { onTab(t) } }.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+        Spacer(Modifier.weight(1f))
+        Text(clock + if (bat >= 0) "   $bat%" else "", color = Color.White, fontSize = 15.sp)
+        IconButton({ vm.goSettings() }) { GearGlyph(24.dp) }
+        IconButton({ Sfx.back(); vm.screen = Screen.Home }) { Icon(Icons.Default.Home, tr(l, "Inicio", "Home"), tint = Color.White) }
+        Box(
+            Modifier.size(34.dp).clip(CircleShape).background(ProfileColors[prof.color.coerceIn(0, ProfileColors.lastIndex)]),
+            contentAlignment = Alignment.Center,
+        ) { Text(prof.name.take(1).uppercase(), color = Color.White, fontWeight = FontWeight.Bold) }
+    }
+}
+
+@Composable
+private fun PlayTile(a: AppInfo, selected: Boolean, base: Dp, fav: Boolean, onTap: () -> Unit, onLong: () -> Unit) {
+    // Selección: crece 25 % en 220 ms (FastOutSlowIn), borde en 180 ms, resto atenuado
+    val size by animateDpAsState(if (selected) base * 1.25f else base, tween(220, easing = FastOutSlowInEasing), label = "size")
+    val ring by animateFloatAsState(if (selected) 1f else 0f, tween(180), label = "ring")
+    val dim by animateFloatAsState(if (selected) 1f else 0.72f, tween(220), label = "dim")
+    val tint = remember(a.pkg) { dominant(a.icon) }
+    val shape = RoundedCornerShape(24.dp)
+    Box(
+        Modifier.size(size).graphicsLayer { alpha = dim }.clip(shape)
+            .background(Brush.linearGradient(listOf(tint, lerp(tint, Color.Black, 0.5f))))
+            .border(3.dp, Color.White.copy(alpha = ring), shape)
+            .pointerInput(a.pkg) { detectTapGestures(onTap = { onTap() }, onLongPress = { onLong() }) },
+        contentAlignment = Alignment.Center,
+    ) {
+        a.icon?.let { Image(it, a.label, Modifier.fillMaxSize(0.6f)) }
+        if (fav) Text("★", color = Color(0xFFFFD54F), modifier = Modifier.align(Alignment.TopEnd).padding(8.dp))
+    }
+}
+
+@Composable
+private fun PlayDetail(cur: AppInfo?, p: Prefs, l: String, menu: Boolean, setMenu: (Boolean) -> Unit, act: AppActions?) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 56.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AnimatedContent(
+            cur,
+            transitionSpec = { (fadeIn(tween(220, delayMillis = 60)) + slideInVertically(tween(220)) { it / 6 }) togetherWith fadeOut(tween(100)) },
+            label = "detail",
+        ) { a ->
+            if (a != null) Column {
+                Text(a.label, color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(kindLabel(p, a.pkg, l) + if (a.pkg in p.favs) "  ★" else "", color = Color(0xB3FFFFFF), fontSize = 14.sp)
+            } else Spacer(Modifier.height(1.dp))
+        }
+        if (cur != null && act != null) Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Button(
+                act.open, shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF0B0B1A)),
+            ) { Text(tr(l, "Abrir", "Open"), fontWeight = FontWeight.Bold) }
+            Box {
+                OutlinedButton({ setMenu(true) }, shape = RoundedCornerShape(50)) { Text(tr(l, "Opciones", "Options"), color = Color.White) }
+                AppMenu(menu, { setMenu(false) }, cur.pkg in p.favs, l, act)
+            }
+            TextButton(act.info) { Text(tr(l, "Información", "Info"), color = Color.White) }
+        }
+    }
+}

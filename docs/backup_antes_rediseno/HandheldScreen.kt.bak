@@ -1,0 +1,361 @@
+package com.nexplay.launcher.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.*
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.input.key.*
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nexplay.launcher.*
+import com.nexplay.launcher.data.*
+
+private val Ink = Color(0xFF2B2B33)
+private enum class HBtn { Chrome, Play, All, Settings, Home }
+
+/**
+ * MODO PORTÁTIL: tema claro, barra de perfiles arriba-izquierda, hora/batería arriba-derecha,
+ * una fila de tarjetas cuadradas (la seleccionada con anillo pulsante) y una fila inferior de botones redondos.
+ * Mando/teclado: ←→ mover, ↑↓ cambiar de fila, A abrir, Y/Menú opciones, L1/R1 perfil, B volver.
+ * Táctil: tocar abre; pulsación larga = opciones.
+ */
+@Composable
+fun HandheldScreen(vm: MainVM, p: Prefs) {
+    val acc = LocalAccent.current
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = acc.first, onPrimary = Color.White, secondary = acc.second,
+            background = Color(0xFFEDEDF2), surface = Color(0xFFF7F7FA), onSurface = Ink, onBackground = Ink,
+        )
+    ) { HandheldContent(vm, p) }
+}
+
+@Composable
+private fun HandheldContent(vm: MainVM, p: Prefs) {
+    val ctx = LocalContext.current
+    val l = p.lang
+    val accent = LocalAccent.current.first
+    val apps by vm.apps.collectAsState()
+    var view by remember { mutableIntStateOf(0) }       // 0 inicio, 1 biblioteca
+    var row by remember { mutableIntStateOf(0) }        // 0 tarjetas, 1 botones
+    var ti by remember { mutableIntStateOf(0) }
+    var bi by remember { mutableIntStateOf(0) }
+    var libSel by remember { mutableIntStateOf(0) }
+    var filter by remember { mutableStateOf(LibFilter.All) }
+    var info by remember { mutableStateOf<AppInfo?>(null) }
+    var menu by remember { mutableStateOf(false) }
+    var editIdx by remember { mutableStateOf<Int?>(null) }
+
+    val vis = remember(apps, p.hidden, p.sortAsc) { visibleApps(apps, p) }
+    val items: List<AppInfo?> = remember(vis, p) { homeOrder(vis, p).take(12) + null }   // null = "Todas"
+    val lib = remember(vis, p, filter) { libList(vis, p, filter) }
+    LaunchedEffect(items.size) { ti = ti.coerceIn(0, items.lastIndex) }
+    LaunchedEffect(lib.size) { libSel = libSel.coerceIn(0, (lib.size - 1).coerceAtLeast(0)) }
+
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(info, menu, editIdx) { if (info == null && !menu && editIdx == null) runCatching { focus.requestFocus() } }
+    BackHandler(enabled = view == 1) { view = 0; Sfx.back() }
+
+    fun actionsFor(a: AppInfo) = AppActions(
+        open = { Sfx.ok(); vm.open(ctx, a.pkg, l) },
+        fav = { vm.toggle(SetKey.FAVS, a.pkg) },
+        info = { info = a },
+        hide = { vm.toggle(SetKey.HIDDEN, a.pkg) },
+    )
+    fun press(b: HBtn) {
+        Sfx.ok()
+        when (b) {
+            HBtn.Chrome -> openChrome(ctx, l)
+            HBtn.Play -> openPlay(ctx, l)
+            HBtn.All -> { view = 1; libSel = 0 }
+            HBtn.Settings -> vm.goSettings()
+            HBtn.Home -> vm.screen = Screen.Home
+        }
+    }
+    fun cycleProfile(d: Int) {
+        val n = (p.profileIdx + d).mod(p.profiles.size)
+        if (n != p.profileIdx) { vm.setProfiles(p.profiles, n); Sfx.tab() }
+    }
+    fun activate() {
+        if (view == 1) { lib.getOrNull(libSel)?.let { actionsFor(it).open() }; return }
+        if (row == 1) { press(HBtn.entries[bi]); return }
+        val a = items.getOrNull(ti)
+        if (a == null) { Sfx.ok(); view = 1; libSel = 0 } else actionsFor(a).open()
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val tile = (maxHeight * 0.34f).coerceIn(96.dp, 170.dp)
+        val cell = 110.dp
+        val cols = gridCols(maxWidth, cell)
+        fun libMove(d: Int) {
+            if (lib.isEmpty()) return
+            val n = (libSel + d).coerceIn(0, lib.size - 1)
+            if (n != libSel) { libSel = n; Sfx.move() }
+        }
+
+        Box(
+            Modifier.fillMaxSize()
+                .onKeyEvent { e ->
+                    if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
+                    when (e.key) {
+                        Key.DirectionRight -> {
+                            if (view == 1) libMove(1)
+                            else if (row == 0) { if (ti < items.lastIndex) { ti++; Sfx.move() } }
+                            else if (bi < HBtn.entries.lastIndex) { bi++; Sfx.move() }
+                            true
+                        }
+                        Key.DirectionLeft -> {
+                            if (view == 1) libMove(-1)
+                            else if (row == 0) { if (ti > 0) { ti--; Sfx.move() } }
+                            else if (bi > 0) { bi--; Sfx.move() }
+                            true
+                        }
+                        Key.DirectionDown -> { if (view == 1) libMove(cols) else if (row == 0) { row = 1; Sfx.move() }; true }
+                        Key.DirectionUp -> { if (view == 1) libMove(-cols) else if (row == 1) { row = 0; Sfx.move() }; true }
+                        Key.Enter, Key.NumPadEnter, Key.DirectionCenter, Key.ButtonA -> { activate(); true }
+                        Key.ButtonY, Key.ButtonStart, Key.Menu -> {
+                            if ((view == 1 && lib.isNotEmpty()) || (view == 0 && row == 0 && items.getOrNull(ti) != null)) menu = true
+                            true
+                        }
+                        Key.ButtonL1 -> { cycleProfile(-1); true }
+                        Key.ButtonR1 -> { cycleProfile(1); true }
+                        Key.ButtonB, Key.Escape -> { Sfx.back(); if (view == 1) view = 0 else vm.screen = Screen.Home; true }
+                        else -> false
+                    }
+                }
+                .focusRequester(focus).focusable()
+        ) {
+            // Fondo claro (translúcido si hay fondo personalizado)
+            Box(Modifier.fillMaxSize().background(Color(0xFFEDEDF2).copy(alpha = if (p.bg == null) 1f else 0.8f)))
+
+            Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 40.dp, vertical = 12.dp)) {
+                HandheldTopBar(vm, p, accent) { editIdx = it }
+
+                AnimatedContent(view, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(140)) }, label = "hview", modifier = Modifier.weight(1f)) { v ->
+                    if (v == 0) {
+                        val ls = rememberLazyListState()
+                        LaunchedEffect(ti) { ls.animateScrollToItem((ti - 2).coerceAtLeast(0)) }
+                        val curItem = items.getOrNull(ti)
+                        Column(Modifier.fillMaxSize()) {
+                            Spacer(Modifier.weight(0.4f))
+                            Box(Modifier.height(34.dp), contentAlignment = Alignment.CenterStart) {
+                                Text(
+                                    if (row == 0) (curItem?.label ?: tr(l, "Todas las aplicaciones", "All apps")) else "",
+                                    color = Ink, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            LazyRow(state = ls, contentPadding = PaddingValues(vertical = 18.dp, horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                                itemsIndexed(items, key = { i, a -> a?.pkg ?: "all$i" }) { i, a ->
+                                    HTile(a, row == 0 && i == ti, tile, accent, a != null && a.pkg in p.favs,
+                                        onTap = { ti = i; row = 0; if (a == null) { Sfx.ok(); view = 1; libSel = 0 } else actionsFor(a).open() },
+                                        onLong = { ti = i; row = 0; if (a != null) menu = true })
+                                }
+                            }
+                            Box {
+                                AppMenuFor(curItem, menu, { menu = false }, p, l) { x -> actionsFor(x) }
+                            }
+                            Spacer(Modifier.weight(0.6f))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(30.dp, Alignment.CenterHorizontally)) {
+                                HBtn.entries.forEachIndexed { i, b ->
+                                    RoundBtn(b, apps, row == 1 && i == bi, accent, l) { bi = i; row = 1; press(b) }
+                                }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                        }
+                    } else {
+                        val gs = rememberLazyGridState()
+                        Column(Modifier.fillMaxSize()) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                Text(tr(l, "Todas las aplicaciones", "All apps"), color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                                FilterRow(filter, l) { filter = it; libSel = 0; Sfx.tab() }
+                            }
+                            if (lib.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                Text(tr(l, "No hay elementos en este filtro.", "Nothing in this filter."), color = Ink)
+                            } else LibraryGrid(
+                                lib, libSel, p.favs, cell, false, accent, gs, Modifier.weight(1f),
+                                onTap = { i -> if (i == libSel) actionsFor(lib[i]).open() else { libSel = i; Sfx.move() } },
+                                onLong = { i -> libSel = i; menu = true },
+                            )
+                            val cur = lib.getOrNull(libSel)
+                            if (cur != null) Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(cur.label, color = Ink, fontWeight = FontWeight.Bold, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(kindLabel(p, cur.pkg, l) + if (cur.pkg in p.favs) "  ★" else "", color = Ink.copy(alpha = 0.7f), fontSize = 13.sp)
+                                }
+                                Button({ actionsFor(cur).open() }) { Text(tr(l, "Abrir", "Open")) }
+                                Box {
+                                    OutlinedButton({ menu = true }) { Text(tr(l, "Opciones", "Options")) }
+                                    AppMenu(menu, { menu = false }, cur.pkg in p.favs, l, actionsFor(cur))
+                                }
+                                TextButton({ info = cur }) { Text(tr(l, "Info", "Info")) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    info?.let { a -> AppInfoDialog(a, p, { info = null }, actionsFor(a), { openAppInfo(ctx, a.pkg) }) }
+    editIdx?.let { idx ->
+        ProfileDialog(
+            initial = p.profiles.getOrNull(idx), l = l, canDelete = idx >= 0 && p.profiles.size > 1,
+            onDismiss = { editIdx = null },
+            onDelete = {
+                val nl = p.profiles.filterIndexed { i, _ -> i != idx }
+                vm.setProfiles(nl, p.profileIdx.coerceAtMost(nl.lastIndex)); editIdx = null
+            },
+            onSave = { pr ->
+                if (idx < 0) vm.setProfiles(p.profiles + pr, p.profiles.size)
+                else vm.setProfiles(p.profiles.mapIndexed { i, o -> if (i == idx) pr else o }, p.profileIdx)
+                editIdx = null
+            },
+        )
+    }
+}
+
+/** Menú contextual del elemento seleccionado en la fila de inicio. */
+@Composable
+private fun AppMenuFor(a: AppInfo?, open: Boolean, dismiss: () -> Unit, p: Prefs, l: String, act: (AppInfo) -> AppActions) {
+    if (a != null) AppMenu(open, dismiss, a.pkg in p.favs, l, act(a))
+}
+
+@Composable
+private fun HandheldTopBar(vm: MainVM, p: Prefs, accent: Color, onEdit: (Int) -> Unit) {
+    val clock = rememberClock()
+    val bat = rememberBattery()
+    val sel = p.profileIdx.coerceIn(0, p.profiles.lastIndex)
+    Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+        p.profiles.forEachIndexed { i, pr ->
+            val s = i == sel
+            val sz by animateDpAsState(if (s) 44.dp else 36.dp, tween(160), label = "av")
+            Box(
+                Modifier.padding(end = 10.dp).size(sz).clip(CircleShape)
+                    .background(ProfileColors[pr.color.coerceIn(0, ProfileColors.lastIndex)])
+                    .then(if (s) Modifier.border(3.dp, accent, CircleShape) else Modifier)
+                    .pointerInput(i) { detectTapGestures(onTap = { vm.setProfiles(p.profiles, i); Sfx.tab() }, onLongPress = { onEdit(i) }) },
+                contentAlignment = Alignment.Center,
+            ) { Text(pr.name.take(1).uppercase(), color = Color.White, fontWeight = FontWeight.Bold) }
+        }
+        if (p.profiles.size < 4) Box(
+            Modifier.size(36.dp).clip(CircleShape).background(Color(0x22000000)).pointerInput(Unit) { detectTapGestures { onEdit(-1) } },
+            contentAlignment = Alignment.Center,
+        ) { Icon(Icons.Default.Add, null, tint = Ink) }
+        Text(p.profiles[sel].name, color = Ink, modifier = Modifier.padding(start = 6.dp), fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.weight(1f))
+        Text(clock + if (bat >= 0) "   $bat%" else "", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun PulseRing(accent: Color, shape: androidx.compose.ui.graphics.Shape, width: Dp = 4.dp) {
+    val t = rememberInfiniteTransition(label = "pulse")
+    val a by t.animateFloat(0.55f, 1f, infiniteRepeatable(tween(650, easing = LinearEasing), RepeatMode.Reverse), label = "pa")
+    Box(Modifier.fillMaxSize().border(width, accent.copy(alpha = a), shape))
+}
+
+@Composable
+private fun HTile(a: AppInfo?, selected: Boolean, size: Dp, accent: Color, fav: Boolean, onTap: () -> Unit, onLong: () -> Unit) {
+    val scale by animateFloatAsState(if (selected) 1.08f else 1f, tween(140), label = "hs")
+    val elev by animateDpAsState(if (selected) 14.dp else 3.dp, tween(140), label = "he")
+    val shape = RoundedCornerShape(10.dp)
+    val tint = remember(a?.pkg) { dominant(a?.icon) }
+    Box(
+        Modifier.size(size).graphicsLayer { scaleX = scale; scaleY = scale }.shadow(elev, shape)
+            .background(if (a == null) Color.White else tint, shape)
+            .pointerInput(a?.pkg) { detectTapGestures(onTap = { onTap() }, onLongPress = { onLong() }) },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (a == null) GridGlyph(size * 0.5f, Ink)
+        else a.icon?.let { Image(it, a.label, Modifier.fillMaxSize(0.62f)) }
+        if (fav) Text("★", color = Color(0xFFFFD54F), modifier = Modifier.align(Alignment.TopEnd).padding(6.dp))
+        if (selected) PulseRing(accent, shape)
+    }
+}
+
+@Composable
+private fun RoundBtn(b: HBtn, apps: List<AppInfo>, selected: Boolean, accent: Color, l: String, onTap: () -> Unit) {
+    val scale by animateFloatAsState(if (selected) 1.12f else 1f, tween(140), label = "rb")
+    val label = when (b) {
+        HBtn.Chrome -> "Chrome"; HBtn.Play -> "Google Play"
+        HBtn.All -> tr(l, "Todas las apps", "All apps"); HBtn.Settings -> tr(l, "Ajustes", "Settings"); HBtn.Home -> tr(l, "Inicio", "Home")
+    }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier.size(60.dp).graphicsLayer { scaleX = scale; scaleY = scale }.shadow(if (selected) 10.dp else 3.dp, CircleShape)
+                .background(Color.White, CircleShape).pointerInput(b) { detectTapGestures { onTap() } },
+            contentAlignment = Alignment.Center,
+        ) {
+            when (b) {
+                HBtn.Chrome -> apps.firstOrNull { it.pkg == CHROME }?.icon?.let { Image(it, null, Modifier.size(34.dp)) } ?: Text("C", color = Ink)
+                HBtn.Play -> apps.firstOrNull { it.pkg == PLAY }?.icon?.let { Image(it, null, Modifier.size(34.dp)) } ?: Text("P", color = Ink)
+                HBtn.All -> GridGlyph(30.dp, Ink)
+                HBtn.Settings -> GearGlyph(30.dp, Ink)
+                HBtn.Home -> Icon(Icons.Default.Home, null, tint = Ink)
+            }
+            if (selected) PulseRing(accent, CircleShape, 3.dp)
+        }
+        Text(if (selected) label else "", color = Ink, fontSize = 12.sp, modifier = Modifier.height(18.dp).padding(top = 2.dp))
+    }
+}
+
+@Composable
+private fun ProfileDialog(
+    initial: Profile?, l: String, canDelete: Boolean,
+    onDismiss: () -> Unit, onDelete: () -> Unit, onSave: (Profile) -> Unit,
+) {
+    var name by remember { mutableStateOf(initial?.name ?: "") }
+    var color by remember { mutableIntStateOf(initial?.color ?: 0) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (initial == null) tr(l, "Nuevo perfil", "New profile") else tr(l, "Editar perfil", "Edit profile")) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(name, { name = it.take(16) }, label = { Text(tr(l, "Nombre", "Name")) }, singleLine = true)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ProfileColors.forEachIndexed { i, c ->
+                        Box(
+                            Modifier.size(34.dp).clip(CircleShape).background(c)
+                                .then(if (i == color) Modifier.border(3.dp, Ink, CircleShape) else Modifier)
+                                .pointerInput(i) { detectTapGestures { color = i } }
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton({ if (name.isNotBlank()) onSave(Profile(name.trim(), color)) }) { Text(tr(l, "Guardar", "Save")) }
+        },
+        dismissButton = {
+            Row {
+                if (canDelete) TextButton(onDelete) { Text(tr(l, "Eliminar", "Delete")) }
+                TextButton(onDismiss) { Text(tr(l, "Cancelar", "Cancel")) }
+            }
+        },
+    )
+}
