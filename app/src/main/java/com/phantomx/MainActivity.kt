@@ -98,7 +98,7 @@ class MainActivity : Activity() {
 
     /** Immersive fullscreen untuk Game Space. on=true sembunyikan status bar & navigation bar (geser dari tepi memunculkannya sementara),
      *  on=false pulihkan seperti semula. Dipanggil dari PhantomBridge saat Game Space dibuka/ditutup. */
-    fun setImmersive(on: Boolean) {
+    override fun setImmersive(on: Boolean) {
         immersive = on
         val c = WindowCompat.getInsetsController(window, window.decorView)
         if (on) {
