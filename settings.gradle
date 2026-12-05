@@ -1,0 +1,2 @@
+rootProject.name = "UNPLUG-X"
+include ':app'
