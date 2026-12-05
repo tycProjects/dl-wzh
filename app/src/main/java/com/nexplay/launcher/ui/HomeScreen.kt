@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nexplay.launcher.*
 import com.nexplay.launcher.data.Prefs
+import androidx.compose.ui.draw.clip
 
 @Composable
 fun HomeScreen(vm: MainVM, p: Prefs) {
