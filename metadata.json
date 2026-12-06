@@ -1,0 +1,6 @@
+{
+  "name": "Alun (beta)",
+  "description": "A expressive music player with Liquid Glass, Material You, and Classic themes, synced lyrics, smooth micro-interactions, and SQLite CRUD library management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
