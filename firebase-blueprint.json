@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Prime Family user profile, preferences, and backup metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "phoneNumber": { "type": "string", "description": "Formatted phone number" },
+        "displayName": { "type": "string", "description": "Member display name" },
+        "familyRole": { "type": "string", "description": "Role inside family" },
+        "autoReplyEnabled": { "type": "boolean", "description": "Auto reply toggle" },
+        "autoReplyText": { "type": "string", "description": "Auto reply message" },
+        "chatTheme": { "type": "string", "description": "Active chat theme ID" },
+        "lastBackupLabel": { "type": "string", "description": "Last cloud backup label" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "phoneNumber", "displayName", "familyRole", "autoReplyEnabled", "autoReplyText", "chatTheme", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Family or direct chat thread metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contactName": { "type": "string" },
+        "contactRole": { "type": "string" },
+        "avatarKey": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastTimeLabel": { "type": "string" },
+        "unreadCount": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "goldenVerified": { "type": "boolean" },
+        "groupChat": { "type": "boolean" },
+        "secretMode": { "type": "boolean" },
+        "hiddenChat": { "type": "boolean" },
+        "themeId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contactName", "contactRole", "avatarKey", "lastMessage", "lastTimeLabel", "unreadCount", "online", "goldenVerified", "groupChat", "secretMode", "hiddenChat", "themeId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "fromMe": { "type": "boolean" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string" },
+        "translatedText": { "type": "string" },
+        "voiceProfile": { "type": "string" },
+        "mediaCaption": { "type": "string" },
+        "destructSeconds": { "type": "integer" },
+        "destroyed": { "type": "boolean" },
+        "timeLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderName", "fromMe", "text", "messageType", "destroyed", "timeLabel", "createdAt", "updatedAt"]
+    },
+    "KharchaEntry": {
+      "title": "KharchaEntry",
+      "description": "Family household expense entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "paidBy": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "category", "paidBy", "dateLabel", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Family calendar event or birthday reminder.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dateLabel", "category", "createdAt", "updatedAt"]
+    },
+    "ReelItem": {
+      "title": "ReelItem",
+      "description": "Family short reel item with golden heart like state and counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "authorName": { "type": "string" },
+        "musicTitle": { "type": "string" },
+        "accentStyle": { "type": "string" },
+        "liked": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "authorName", "musicTitle", "accentStyle", "liked", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "ReelComment": {
+      "title": "ReelComment",
+      "description": "Comment on a family reel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "text", "createdAt"]
+    },
+    "SosAlert": {
+      "title": "SosAlert",
+      "description": "Emergency SOS alert record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "latitude", "longitude", "status", "createdAt"]
+    },
+    "FamilyStatus": {
+      "title": "FamilyStatus",
+      "description": "Status story with music.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "caption": { "type": "string" },
+        "musicTrack": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "caption", "musicTrack", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and global preferences"
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "User chat threads"
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a chat thread"
+    },
+    "/users/{userId}/kharcha/{entryId}": {
+      "schema": { "$ref": "#/entities/KharchaEntry" },
+      "description": "Household kharcha money tracker items"
+    },
+    "/users/{userId}/calendarEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Family calendar events and birthdays"
+    },
+    "/users/{userId}/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/ReelItem" },
+      "description": "Family reels metadata and likes"
+    },
+    "/users/{userId}/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ReelComment" },
+      "description": "Comments on a reel"
+    },
+    "/users/{userId}/sosAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/SosAlert" },
+      "description": "Emergency SOS alerts"
+    },
+    "/users/{userId}/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/FamilyStatus" },
+      "description": "Family status updates with music"
+    }
+  }
+}

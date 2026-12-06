@@ -1,0 +1,6 @@
+{
+  "name": "Prime Family",
+  "description": "Luxury private family membership app featuring a pure obsidian black and radiant gold royal aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

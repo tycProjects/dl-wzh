@@ -1,0 +1,293 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.phoneNumber is string && data.phoneNumber.size() >= 1 && data.phoneNumber.size() <= 30 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             data.familyRole is string && data.familyRole.size() >= 1 && data.familyRole.size() <= 40 &&
+             data.autoReplyEnabled is bool &&
+             data.autoReplyText is string && data.autoReplyText.size() <= 200 &&
+             data.chatTheme is string && data.chatTheme.size() >= 1 && data.chatTheme.size() <= 30 &&
+             (!('lastBackupLabel' in data) || (data.lastBackupLabel is string && data.lastBackupLabel.size() <= 60));
+    }
+
+    function isValidChatThread(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.contactName is string && data.contactName.size() >= 1 && data.contactName.size() <= 60 &&
+             data.contactRole is string && data.contactRole.size() >= 1 && data.contactRole.size() <= 40 &&
+             data.avatarKey is string && data.avatarKey.size() >= 1 && data.avatarKey.size() <= 40 &&
+             data.lastMessage is string && data.lastMessage.size() <= 500 &&
+             data.lastTimeLabel is string && data.lastTimeLabel.size() >= 1 && data.lastTimeLabel.size() <= 30 &&
+             data.unreadCount is int && data.unreadCount >= 0 && data.unreadCount <= 9999 &&
+             data.online is bool &&
+             data.goldenVerified is bool &&
+             data.groupChat is bool &&
+             data.secretMode is bool &&
+             data.hiddenChat is bool &&
+             data.themeId is string && data.themeId.size() >= 1 && data.themeId.size() <= 30;
+    }
+
+    function isValidChatMessage(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 60 &&
+             data.fromMe is bool &&
+             data.text is string && data.text.size() <= 2000 &&
+             data.messageType is string &&
+             data.messageType in ['TEXT', 'VOICE', 'STICKER', 'SELF_DESTRUCT_PHOTO', 'AI_VIDEO', 'CALL_SUMMARY'] &&
+             data.destroyed is bool &&
+             data.timeLabel is string && data.timeLabel.size() >= 1 && data.timeLabel.size() <= 30 &&
+             (!('translatedText' in data) || (data.translatedText is string && data.translatedText.size() <= 2000)) &&
+             (!('voiceProfile' in data) || (data.voiceProfile is string && data.voiceProfile.size() <= 40)) &&
+             (!('mediaCaption' in data) || (data.mediaCaption is string && data.mediaCaption.size() <= 300)) &&
+             (!('destructSeconds' in data) || (data.destructSeconds is int && data.destructSeconds >= 0 && data.destructSeconds <= 60));
+    }
+
+    function isValidKharchaEntry(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             (data.amount is int || data.amount is float) && data.amount > 0 && data.amount <= 100000000 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+             data.paidBy is string && data.paidBy.size() >= 1 && data.paidBy.size() <= 40 &&
+             data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 30;
+    }
+
+    function isValidCalendarEvent(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+             data.category is string && data.category in ['EVENT', 'BIRTHDAY', 'PRAYER', 'TRAVEL'] &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 240));
+    }
+
+    function isValidReelItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 50 &&
+             data.musicTitle is string && data.musicTitle.size() >= 1 && data.musicTitle.size() <= 80 &&
+             data.accentStyle is string && data.accentStyle.size() >= 1 && data.accentStyle.size() <= 30 &&
+             data.liked is bool &&
+             data.likesCount is int && data.likesCount >= 0 &&
+             data.commentsCount is int && data.commentsCount >= 0;
+    }
+
+    function isValidReelComment(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 50 &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 300;
+    }
+
+    function isValidSosAlert(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             (data.latitude is int || data.latitude is float) &&
+             (data.longitude is int || data.longitude is float) &&
+             data.status is string && data.status.size() >= 1 && data.status.size() <= 30;
+    }
+
+    function isValidFamilyStatus(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 50 &&
+             data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 200 &&
+             data.musicTrack is string && data.musicTrack.size() >= 1 && data.musicTrack.size() <= 80;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == userId &&
+                       incoming().keys().hasAll(['userId', 'phoneNumber', 'displayName', 'familyRole', 'autoReplyEnabled', 'autoReplyText', 'chatTheme', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'phoneNumber', 'displayName', 'familyRole', 'autoReplyEnabled', 'autoReplyText', 'chatTheme', 'lastBackupLabel', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidUserProfile(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['phoneNumber', 'displayName', 'familyRole', 'autoReplyEnabled', 'autoReplyText', 'chatTheme', 'lastBackupLabel', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /chats/{chatId} {
+        allow get: if isOwner(userId) && isValidId(chatId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(chatId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'contactName', 'contactRole', 'avatarKey', 'lastMessage', 'lastTimeLabel', 'unreadCount', 'online', 'goldenVerified', 'groupChat', 'secretMode', 'hiddenChat', 'themeId', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'contactName', 'contactRole', 'avatarKey', 'lastMessage', 'lastTimeLabel', 'unreadCount', 'online', 'goldenVerified', 'groupChat', 'secretMode', 'hiddenChat', 'themeId', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidChatThread(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(chatId) &&
+                         isValidChatThread(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['lastMessage', 'lastTimeLabel', 'unreadCount', 'online', 'secretMode', 'hiddenChat', 'themeId', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(chatId);
+
+        match /messages/{messageId} {
+          allow get: if isOwner(userId) && isValidId(chatId) && isValidId(messageId);
+          allow list: if isOwner(userId) && isValidId(chatId);
+          allow create: if isOwner(userId) &&
+                           isValidId(chatId) &&
+                           isValidId(messageId) &&
+                           incoming().userId == userId &&
+                           incoming().keys().hasAll(['userId', 'senderName', 'fromMe', 'text', 'messageType', 'destroyed', 'timeLabel', 'createdAt', 'updatedAt']) &&
+                           incoming().keys().hasOnly(['userId', 'senderName', 'fromMe', 'text', 'messageType', 'translatedText', 'voiceProfile', 'mediaCaption', 'destructSeconds', 'destroyed', 'timeLabel', 'createdAt', 'updatedAt']) &&
+                           isValidTimestamp(incoming().createdAt) &&
+                           isValidTimestamp(incoming().updatedAt) &&
+                           isValidChatMessage(incoming());
+          allow update: if isOwner(userId) &&
+                           isValidId(chatId) &&
+                           isValidId(messageId) &&
+                           isValidChatMessage(incoming()) &&
+                           incoming().userId == existing().userId &&
+                           incoming().createdAt == existing().createdAt &&
+                           isValidTimestamp(incoming().updatedAt) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['translatedText', 'destroyed', 'destructSeconds', 'text', 'updatedAt']);
+          allow delete: if isOwner(userId) && isValidId(chatId) && isValidId(messageId);
+        }
+      }
+
+      match /kharcha/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(entryId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'title', 'amount', 'category', 'paidBy', 'dateLabel', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'amount', 'category', 'paidBy', 'dateLabel', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidKharchaEntry(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(entryId) &&
+                         isValidKharchaEntry(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'amount', 'category', 'paidBy', 'dateLabel', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+
+      match /calendarEvents/{eventId} {
+        allow get: if isOwner(userId) && isValidId(eventId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(eventId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'title', 'dateLabel', 'category', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'dateLabel', 'category', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidCalendarEvent(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(eventId) &&
+                         isValidCalendarEvent(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'dateLabel', 'category', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(eventId);
+      }
+
+      match /reels/{reelId} {
+        allow get: if isOwner(userId) && isValidId(reelId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(reelId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'title', 'authorName', 'musicTitle', 'accentStyle', 'liked', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'authorName', 'musicTitle', 'accentStyle', 'liked', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidReelItem(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(reelId) &&
+                         isValidReelItem(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['liked', 'likesCount', 'commentsCount', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(reelId);
+
+        match /comments/{commentId} {
+          allow get: if isOwner(userId) && isValidId(reelId) && isValidId(commentId);
+          allow list: if isOwner(userId) && isValidId(reelId);
+          allow create: if isOwner(userId) &&
+                           isValidId(reelId) &&
+                           isValidId(commentId) &&
+                           incoming().userId == userId &&
+                           incoming().keys().hasAll(['userId', 'authorName', 'text', 'createdAt']) &&
+                           incoming().keys().hasOnly(['userId', 'authorName', 'text', 'createdAt']) &&
+                           isValidTimestamp(incoming().createdAt) &&
+                           isValidReelComment(incoming());
+          allow update: if false;
+          allow delete: if isOwner(userId) && isValidId(reelId) && isValidId(commentId);
+        }
+      }
+
+      match /sosAlerts/{alertId} {
+        allow get: if isOwner(userId) && isValidId(alertId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(alertId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'latitude', 'longitude', 'status', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'latitude', 'longitude', 'status', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidSosAlert(incoming());
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(alertId);
+      }
+
+      match /statuses/{statusId} {
+        allow get: if isOwner(userId) && isValidId(statusId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(statusId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'authorName', 'caption', 'musicTrack', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'authorName', 'caption', 'musicTrack', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidFamilyStatus(incoming());
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(statusId);
+      }
+    }
+  }
+}
