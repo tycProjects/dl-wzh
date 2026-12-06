@@ -1,0 +1,6 @@
+{
+  "name": "ForgeAPK",
+  "description": "Studio pembuild APK dari file ZIP mentah serta konverter Web ke APK dan Web ke ZIP langsung di perangkat Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
