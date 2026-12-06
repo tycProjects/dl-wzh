@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#19366f"><title>2K20 LIB MODDER & EDITOR</title>
+<style>
+:root{--bg:#030814;--nav:#19366f;--card:#0b1426;--edge:#1e3a5b;--cyan:#20cbe4;--blue:#286b9f;--green:#39dfa0;--muted:#aab5c7;--white:#f2f6ff;--gold:#ffbd26}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Roboto,Arial,sans-serif;font-size:14px}.appbar{background:var(--nav);padding:22px 16px 18px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0007}.back{font-size:22px;display:inline-block;margin-right:18px}.heading{display:inline-block;vertical-align:middle}.appbar h1{font-size:20px;margin:0 0 4px;font-weight:800}.sub{font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:.4px}.wrap{padding:12px 14px 30px}.libbox{border:1.5px solid #28577d;border-radius:22px;background:#091326;padding:16px;margin:2px 0 14px}.libline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;min-height:24px}.ready{border:1.5px solid var(--green);color:var(--green);border-radius:22px;padding:5px 12px;font-weight:bold;font-size:12px;white-space:nowrap}.btnrow,.actions{display:flex;gap:9px}.btn{border:1px solid #284766;border-radius:16px;background:#10203a;color:#e7f4ff;padding:13px 8px;font-size:12px;font-weight:800;min-height:48px;flex:1}.cyan{background:var(--cyan);border-color:var(--cyan);color:#041321}.blue{background:var(--blue);border-color:var(--blue)}.green{background:var(--green);border-color:var(--green);color:#042019}.meta{color:#35cde4;font-size:12px;line-height:1.5;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;position:sticky;top:77px;background:var(--bg);z-index:4}.tab{white-space:nowrap;min-width:150px;border:1px solid #243b59;border-radius:16px;background:#0b1426;color:#a9b7ca;padding:14px 13px;font-size:12px;font-weight:bold}.tab.active{background:var(--cyan);border-color:var(--cyan);color:#041321}.panel{display:none}.panel.active{display:block}.section-title{font-size:17px;font-weight:800;margin:16px 0 7px}.desc{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px}.feature{background:var(--card);border:1px solid #1d3552;border-radius:22px;padding:16px;margin:12px 0}.fhead{display:flex;justify-content:space-between;gap:8px}.fname{font-size:17px;font-weight:800;line-height:1.3}.tag{border:1px solid #286b9f;color:#438fca;border-radius:22px;padding:5px 9px;font-size:10px;font-weight:bold}.fdesc{font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0}.actions{align-items:center;margin-top:14px}.status{border:1px solid #7b8ca5;color:#aab8cc;border-radius:20px;padding:7px 9px;font-size:10px;white-space:nowrap}.actions .btn{min-height:42px;padding:10px 8px}.report{display:none;background:#071020;border:1px solid #28577d;border-radius:16px;padding:14px;margin-top:14px}.report h3{margin:0 0 10px;color:var(--cyan);font-size:15px}.report pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c8d5e8;font:12px/1.55 monospace;margin:0;max-height:65vh;overflow:auto}.notice{background:#171b25;border-left:3px solid var(--gold);padding:11px;border-radius:6px;color:#c5cbd6;font-size:11px;line-height:1.5;margin:14px 0}.searchbox{display:flex;gap:8px;border:1px solid #28577d;border-radius:18px;padding:9px;margin:16px 0;background:#0b1426}.searchbox input,.searchbox textarea{background:transparent;border:0;outline:0;color:white;padding:8px;font-size:14px;min-width:0;flex:1}.foot{text-align:center;color:#52647e;font-size:10px;padding:18px}.toast{position:fixed;bottom:18px;left:10%;width:80%;padding:12px;background:#202a3a;color:white;border-radius:10px;text-align:center;display:none;z-index:9}
+
+.editor-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:flex-end;justify-content:center;padding:12px}
+.editor-backdrop.open{display:flex}
+.editor-sheet{width:100%;max-width:520px;max-height:85vh;overflow:auto;background:#0b1426;border:1px solid #28577d;border-radius:22px;padding:18px;box-shadow:0 12px 40px #0009}
+.editor-sheet h2{font-size:18px;margin:0 0 6px}.editor-label{display:block;color:#aab5c7;font-size:12px;margin:14px 0 6px}
+.editor-input,.editor-select,.editor-textarea{width:100%;background:#071020;border:1px solid #284766;border-radius:10px;color:#f2f6ff;padding:12px;font-size:14px}
+.editor-actions{display:flex;gap:8px;margin-top:16px}.editor-actions .btn{min-width:0}
+.edit-btn{background:#102c46;border:1px solid #20cbe4;color:#55def0;border-radius:12px;padding:9px 14px;font-weight:800;font-size:12px;min-width:66px}
+.feature-edit-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.feature-edit-row .status{white-space:normal}.match-list{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto;background:#071020;border:1px solid #284766;border-radius:10px;padding:10px;margin:10px 0;color:#c8d5e8;font:11px/1.5 monospace}
+
+.editor-sheet{background:#17191d;border-color:#57472d;border-radius:24px;padding:18px;max-height:88vh}.editor-sheet h2{font-size:19px;margin:0 0 5px;color:#f5f2eb}.patch-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.patch-chip{font-size:10px;font-weight:800;color:#17120a;background:#d7ad55;border-radius:18px;padding:7px 10px;white-space:nowrap}.editor-label{font-size:13px;color:#b8bbc2;margin-top:13px}.editor-input,.editor-select,.editor-textarea{background:#101113;border:1px solid #51442f;color:#f5f2eb;border-radius:12px;padding:13px;font-size:14px}.mono{font-family:monospace;letter-spacing:.4px}.patch-warning{background:#211d15;border-left:3px solid #d7ad55;padding:11px;border-radius:7px;color:#e2d5b8;font-size:12px;line-height:1.5;margin:12px 0}.patch-checkline{display:flex;align-items:flex-start;gap:9px;margin:14px 0;color:#e2e2e2;font-size:12px;line-height:1.4}.patch-checkline input{width:18px;height:18px;accent-color:#d7ad55;flex-shrink:0}.editor-actions .btn:first-child{background:#d7ad55;border-color:#d7ad55;color:#17120a}.editor-actions .btn{border-radius:14px;min-height:50px}
+</style></head><body><header class="appbar"><span class="back">‹</span><div class="heading"><h1>JM2K • NBA 2K20</h1><div class="sub">ARM64 NATIVE LIBRARY WORKSPACE</div></div></header><main class="wrap">
+<section class="libbox"><div class="libline"><span id="libName">No library selected (.so)</span><span class="ready" id="libState">WAITING</span></div><div class="btnrow"><button class="btn cyan" onclick="pickLib()">OPEN LIB (.SO)</button><button class="btn blue" onclick="detect()">AUTO-DETECT</button><button class="btn green" onclick="saveFeatureProfile()">SAVE PROFILE</button></div><div id="libInfo" class="meta" style="display:none"></div><div class="report" id="report"><h3>LIBRARY CONTENTS — READ ONLY</h3><pre id="reportText"></pre></div></section>
+<nav class="tabs"><button class="tab active" data-panel="mods" onclick="tab(this)">⚡ FEATURE CATALOG</button><button class="tab" data-panel="symbols" onclick="tab(this)">🔎 SYMBOLS SEARCH</button><button class="tab" data-panel="detected" onclick="tab(this)">🧩 DETECTED FEATURES</button><button class="tab" data-panel="compare" onclick="tab(this)">⚖️ LIB COMPARE</button></nav>
+<section id="mods" class="panel active"><div class="section-title">2K20 LIBRARY FEATURES &amp; MOD PRESETS</div><p class="desc">Browse feature descriptions and organize your own mod resources. Library details are read from the selected file when available.</p><div id="featureList"></div><div class="notice">The inspector reads actual ELF metadata, section names, symbol names and readable strings. It does not change or patch the original library.</div></section>
+<section id="symbols" class="panel"><div class="section-title">ELF SYMBOLS FROM SELECTED LIBRARY</div><p class="desc">Search actual symbol entries extracted from the selected ELF file. Results come from the loaded library, not a sample list.</p><div class="searchbox"><input id="symQuery" placeholder="Search text in library report"><button class="btn cyan" style="flex:0 0 95px" onclick="searchReport()">SEARCH</button></div><pre id="searchResult" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#c8d5e8"></pre></section>
+<section id="detected" class="panel"><div class="section-title">FEATURES FOUND IN THIS LIB</div><p class="desc">Search the selected LIB. Results show matching symbol names or readable strings found in that file. A match is evidence, not proof that the feature is enabled in-game.</p><div class="searchbox"><input id="featureQuery" placeholder="Search feature or keyword (e.g. fps, shot, roster)" onkeydown="if(event.key==='Enter')searchLibraryAvailability()"><button class="btn cyan" style="flex:0 0 95px" onclick="searchLibraryAvailability()">SEARCH</button></div><div id="availabilityResult" class="notice">Select a LIB first, then search to check whether matching evidence exists.</div><div id="detectedList"><div class="notice">Open a .so library to scan its feature evidence.</div></div></section><section id="compare" class="panel">
+<div class="section-title">CLEAN vs MODDED LIB COMPARISON</div>
+<p class="desc">Choose the clean original LIB and the modded LIB. JM2K compares both files in a streaming, read-only scan without loading the entire pair into RAM.</p>
+<article class="feature"><div class="fname">1. CLEAN ORIGINAL LIB</div><p class="fdesc" id="compareOriginalName">No clean LIB selected.</p><button class="btn cyan" onclick="pickCompareOriginal()">SELECT CLEAN LIB</button></article>
+<article class="feature"><div class="fname">2. MODDED LIB</div><p class="fdesc" id="compareModdedName">No modded LIB selected.</p><button class="btn cyan" onclick="pickCompareModded()">SELECT MODDED LIB</button></article>
+<div class="notice">This comparison reports file sizes, SHA-256 hashes, total differing byte positions and the first differing offset. It does not automatically extract executable patches, identify feature logic, or guarantee compatibility.</div>
+<button class="btn green" style="width:100%" onclick="runComparison()">COMPARE BOTH LIBS</button>
+<div class="report" id="comparisonReport" style="display:none"><h3>READ-ONLY COMPARISON RESULT</h3><pre id="comparisonText"></pre><button class="btn cyan" style="margin-top:12px;width:100%" onclick="saveComparisonReport()">SAVE REPORT</button></div>
+</section><div class="foot">JM2K • NBA 2K20 MOBILE WORKSPACE</div></main><div id="toast" class="toast"></div>
+<div class="editor-backdrop" id="editorBackdrop" onclick="closeEditorOutside(event)">
+ <div class="editor-sheet" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <div class="patch-modal-head"><div><h2 id="editorTitle">ARM64 PATCH EDITOR</h2><p class="desc" id="editorSubtitle">Selected function / feature</p></div><span class="patch-chip">HEX PATCH</span></div>
+  <div class="patch-warning">Patch only a verified address. Original bytes must match exactly. JM2K saves a separate modified copy; the selected source LIB is never overwritten.</div>
+  <label class="editor-label" for="editAddress">Address / Offset (HEX)</label>
+  <input class="editor-input mono" id="editAddress" placeholder="e.g. 0x001A2B30" autocapitalize="off" spellcheck="false">
+  <label class="editor-label" for="editOriginal">Original Bytes (HEX)</label>
+  <textarea class="editor-textarea mono" id="editOriginal" rows="2" placeholder="e.g. 1F 20 03 D5" autocapitalize="off" spellcheck="false"></textarea>
+  <label class="editor-label" for="editReplacement">Replacement Bytes (HEX)</label>
+  <textarea class="editor-textarea mono" id="editReplacement" rows="2" placeholder="Enter same number of bytes" autocapitalize="off" spellcheck="false"></textarea>
+  <label class="editor-label" for="editNote">Patch notes (optional)</label>
+  <textarea class="editor-textarea" id="editNote" rows="2" placeholder="Build / feature / test notes"></textarea>
+  <div class="patch-checkline"><input type="checkbox" id="patchConfirm"><label for="patchConfirm">I verified this address and both byte sequences for my exact LIB build.</label></div>
+  <div class="notice">A detected symbol is not automatically a safe patch location. Do not guess offsets or replacement bytes. The patch is applied only if the source bytes match and replacement length is identical.</div>
+  <div class="editor-actions"><button class="btn cyan" onclick="applyPatchCopy()">APPLY PATCH TO COPY</button><button class="btn" onclick="closeEditor()">CANCEL</button></div>
+ </div>
+</div>
+<script>
+let selectedName='',selectedReport='',compareOriginalName='',compareModdedName='',lastComparison='';const features=[['Practice & Freestyle Mode','MODES & MENUS','Overview of practice, freestyle, scrimmage and training menu components.'],['Training Camp & Practice Drills','MODES & MENUS','Reference notes for training camp screens and practice drill organization.'],['Gameplay Frame Rate Options','PERFORMANCE & FPS','Information about device refresh rates, game frame pacing and compatibility.'],['Shoes & Kicks Catalog','CUSTOMIZATION','Browse shoe and footwear resource categories and file organization.'],['2KU & Tutorial Moves','PRACTICE & TUTORIAL','Reference for tutorial mode assets and move-category resources.'],['Edit Player & Roster Data','ROSTER & PLAYERS','Organize roster and player resource files for inspection and backup.'],['Jersey & Uniform Resources','CUSTOMIZATION','Inspect jersey and uniform resource naming and folder structure.'],['Replay & Camera Resources','PRESENTATION','Catalog camera and replay-related resource files.']];
+function renderFeatures(){
+ document.getElementById('featureList').innerHTML=features.map(f=>`<article class="feature"><div class="fhead"><div class="fname">${escapeHtml(f[0])}</div><span class="tag">${escapeHtml(f[1])}</span></div><p class="fdesc">${escapeHtml(f[2])}</p><div class="feature-edit-row"><span class="status">${escapeHtml(getProfile(f[0]).state||'Not configured')}</span><button class="edit-btn" onclick="openEditor('${escapeJs(f[0])}','${escapeJs(f[2])}')">EDIT</button></div></article>`).join('');
+}
+function pickCompareOriginal(){if(window.Android&&Android.chooseCompareOriginal)Android.chooseCompareOriginal();else toast('Open this screen inside the Android app to select a file.')}
+function pickCompareModded(){if(window.Android&&Android.chooseCompareModded)Android.chooseCompareModded();else toast('Open this screen inside the Android app to select a file.')}
+function setCompareFile(which,name){if(which==='original'){compareOriginalName=name;document.getElementById('compareOriginalName').textContent=name;}else{compareModdedName=name;document.getElementById('compareModdedName').textContent=name;}document.getElementById('comparisonReport').style.display='none';toast((which==='original'?'Clean':'Modded')+' LIB selected.')}
+function runComparison(){if(!compareOriginalName||!compareModdedName){toast('Select both clean and modded LIB files first.');return;}if(window.Android&&Android.compareLibraries){document.getElementById('comparisonText').textContent='Comparing files… Please wait.';document.getElementById('comparisonReport').style.display='block';Android.compareLibraries();}else toast('Native comparison is available inside the Android app.')}
+function showComparison(report){lastComparison=report;document.getElementById('comparisonText').textContent=report;document.getElementById('comparisonReport').style.display='block';toast(report.startsWith('Comparison failed:')?'Comparison failed.':'Comparison complete. No input files were changed.')}
+function saveComparisonReport(){if(!lastComparison){toast('Run a comparison first.');return;}let blob=new Blob([lastComparison],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='JM2K_LIB_COMPARISON.txt';a.click();URL.revokeObjectURL(a.href)}
+function pickLib(){if(window.Android&&Android.chooseLibrary)Android.chooseLibrary();else toast('Open this screen inside the Android app to choose a file.')}
+function showLibrary(name,report){selectedName=name;selectedReport=report;document.getElementById('libName').textContent=name;document.getElementById('libState').textContent=report.startsWith('ELF LIBRARY CONTENT REPORT')?'READ COMPLETE':'CHECK FILE';document.getElementById('libInfo').style.display='block';document.getElementById('libInfo').textContent=report.startsWith('ELF LIBRARY CONTENT REPORT')?'Actual ELF contents loaded from selected file.':'File opened • See inspection report.';document.getElementById('report').style.display='none';document.getElementById('reportText').textContent=report;renderDetected(report);document.getElementById('availabilityResult').textContent='LIB loaded. Search for a feature or keyword to check matching entries.';document.getElementById('featureQuery').value='';document.getElementById('searchResult').textContent='Library loaded. Search by symbol name above.';document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.querySelector('.tab[data-panel="detected"]').classList.add('active');document.getElementById('detected').classList.add('active');window.scrollTo(0,0);toast('Read actual library contents: '+name)}
+function detect(){if(!selectedName){toast('Select a .so file first.');return}renderDetected(selectedReport);document.querySelector('.tab[data-panel=detected]').click();toast(selectedReport.includes('FEATURE DETECTION')?'Feature evidence scan complete.':'No feature scan available for this file.')}
+function saveReport(){if(!selectedReport){toast('Open a library first.');return}let blob=new Blob([selectedName+'\n\n'+selectedReport],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='JAME_LIB_'+selectedName+'.txt';a.click();URL.revokeObjectURL(a.href)}
+function renderDetected(report){
+ let start=report.indexOf('FEATURE DETECTION (STATIC EVIDENCE ONLY)');
+ let end=report.indexOf('READABLE STRINGS',start);
+ let section=start>=0?report.substring(start,end>start?end:report.length):'';
+ let lines=section.split('\n').filter(x=>x.includes(' | '));
+ document.getElementById('detectedList').innerHTML=lines.map(line=>{
+  let a=line.split(' | '),name=a[0],yes=a[1]==='DETECTED',p=getProfile(name);
+  return `<article class="feature"><div class="fhead"><div class="fname">${escapeHtml(name)}</div><span class="tag">${yes?'EVIDENCE FOUND':'NO MATCH'}</span></div><p class="fdesc">${escapeHtml(a.slice(2).join(' | '))}</p><div class="feature-edit-row"><span class="status">${escapeHtml(p.state||'Not configured')} · ${yes?'Evidence present':'No text match'}</span><button class="edit-btn" onclick="openEditor('${escapeJs(name)}','${escapeJs(a.slice(2).join(' | '))}')">EDIT</button></div></article>`;
+ }).join('')||'<div class="notice">No feature scan results. Open a supported ELF .so file first.</div>';
+}
+function searchLibraryAvailability(){
+ const box=document.getElementById('availabilityResult');
+ const q=document.getElementById('featureQuery').value.trim().toLowerCase();
+ if(!selectedReport){box.textContent='NO LIB SELECTED — Open a .so file first.';return;}
+ if(!q){box.textContent='Enter a feature name or keyword to search this selected LIB.';return;}
+ // Search only actual report lines produced from the selected file, not the preset catalog.
+ const lines=selectedReport.split('\n');
+ const matches=[];
+ for(let i=0;i<lines.length;i++){
+   const line=lines[i];
+   if(line.toLowerCase().includes(q) && line.trim() &&
+      !/^(ELF LIBRARY CONTENT REPORT|FEATURE DETECTION|READABLE STRINGS|HEX PREVIEW|INSPECTION NOTES)/i.test(line.trim())){
+     matches.push(line.trim());
+   }
+ }
+ if(matches.length){
+   box.innerHTML='<strong>FOUND IN SELECTED LIB</strong><br>Matching evidence: '+matches.length+'<pre class="match-list">'+escapeHtml(matches.slice(0,80).join('\n'))+'</pre><small>These are actual matching entries from the imported file. This does not confirm the feature is active or unlocked.</small>';
+ }else{
+   box.innerHTML='<strong>NO MATCH FOUND IN READABLE LIB CONTENTS</strong><br><small>This does not prove the feature is absent. The library may be stripped, compressed, encrypted, or use different symbol names.</small>';
+ }
+}
+let editingFeature='';
+function openEditor(name,description){
+ editingFeature=name;
+ document.getElementById('editorTitle').textContent='ARM64 Patch Editor';
+ document.getElementById('editorSubtitle').textContent=name+(description?' • '+description:'');
+ document.getElementById('editAddress').value='';
+ document.getElementById('editOriginal').value='';
+ document.getElementById('editReplacement').value='';
+ document.getElementById('editNote').value='';
+ document.getElementById('patchConfirm').checked=false;
+ document.getElementById('editorBackdrop').classList.add('open');
+}
+function closeEditor(){document.getElementById('editorBackdrop').classList.remove('open');editingFeature=''}
+function closeEditorOutside(e){if(e.target.id==='editorBackdrop')closeEditor()}
+function parsePatchBytes(v){let h=String(v||'').replace(/0x/gi,'').replace(/[^0-9a-f]/gi,'');if(!h||h.length%2)throw new Error('Enter complete HEX byte pairs.');return h.match(/../g).map(x=>parseInt(x,16))}
+function applyPatchCopy(){
+ if(!selectedName){toast('Open the target LIB first.');return}
+ if(!document.getElementById('patchConfirm').checked){toast('Confirm that the patch data is verified.');return}
+ let address=document.getElementById('editAddress').value.trim(),offset;
+ try{offset=/^0x/i.test(address)?parseInt(address.slice(2),16):parseInt(address,16);if(!Number.isSafeInteger(offset)||offset<0)throw new Error('Invalid HEX offset.');
+ let original=parsePatchBytes(document.getElementById('editOriginal').value),replacement=parsePatchBytes(document.getElementById('editReplacement').value);
+ if(original.length!==replacement.length)throw new Error('Original and replacement bytes must have the same length.');
+ if(original.length>256)throw new Error('Maximum patch size is 256 bytes per operation.');
+ if(window.Android&&Android.createPatchedCopy){Android.createPatchedCopy('0x'+offset.toString(16),original.map(x=>x.toString(16).padStart(2,'0')).join(''),replacement.map(x=>x.toString(16).padStart(2,'0')).join(''));closeEditor();}
+ else {throw new Error('Native patch engine is unavailable in this preview.');}
+ }catch(e){toast(e.message||'Patch validation failed.');}
+}
+function saveFeatureProfile(){toast('Use APPLY PATCH TO COPY to create a verified patched LIB copy.');}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeJs(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' ')}
+function tab(el){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById(el.dataset.panel).classList.add('active')}
+function searchReport(){let q=document.getElementById('symQuery').value.trim().toLowerCase();if(!selectedReport){document.getElementById('searchResult').textContent='Open a LIB file first.';return}if(!q){document.getElementById('searchResult').textContent='Enter a symbol or text to search.';return}let lines=selectedReport.split('\n').filter(x=>x.toLowerCase().includes(q));document.getElementById('searchResult').textContent=lines.length?('Matches found: '+lines.length+'\n\n'+lines.slice(0,500).join('\n')):'No matching entry in this library.'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}renderFeatures();
+</script></body></html>

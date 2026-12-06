@@ -1,0 +1,39 @@
+JM2K REFERENCE COMPARISON — UPLOADED NBA 2K20 LIB FILES
+
+Clean baseline: libnba2k20_original.so
+Size: 48,717,824 bytes
+SHA-256: 7f6866149ca721af0f3ca32ff532d56b53c329de903e82860b571943fc1e2438
+ELF Build ID: e8317c4f978861414000a5851641ad5543f7fc6b
+
+Modded comparison file: libnba2k20_clean_opt.so
+Size: 147,390,468 bytes
+SHA-256: 6cf3870f672638c5a258fd660c2d50467e1f9a3b20f475bf3398bac7530d0a23
+ELF Build ID: e8317c4f978861414000a5851641ad5543f7fc6b
+
+Observed from static inspection:
+- Both files are ELF 64-bit AArch64 shared libraries.
+- Both report the same ELF Build ID.
+- Dynamic symbol table entry counts match (82,828 entries as parsed in the inspection session).
+- The following practice-related function bodies were byte-identical at the same virtual offsets in the two files:
+  * PracticeFreestyle_InitModule: 0x1373720
+  * PracticeFreestyle_UpdateModule: 0x1373974
+  * PracticeFreestyle_DeinitModule: 0x1373940
+  * BuildPracticeFreestyleSettings: 0x140fec4
+  * PracticeFreethrow_InitModule: 0x1373bec
+  * PracticeFreethrow_UpdateModule: 0x1373c34
+  * PracticeFreethrow_DeinitModule: 0x1373c14
+  * BuildPracticeFreeThrowSettings: 0x140ffd4
+  * PracticePostMoves_InitModule: 0x1373d1c
+  * PracticePostMoves_UpdateModule: 0x1373f5c
+  * PracticePostMoves_DeinitModule: 0x1373f1c
+  * BuildPracticePostMovesSettings: 0x140ff4c
+  * PracticeScrimmage_InitModule: 0x13749e0
+  * PracticeScrimmage_UpdateModule: 0x1374a20
+  * PracticeScrimmage_DeinitModule: 0x13749f8
+  * BuildPracticeScrimmageSettings: 0x140ff90
+- The larger file has additional LOAD segment data and extra readable strings not present in the clean baseline. Examples include "SEB BODYHOOK v1", "SebCreateTeam", and "MESSI2K".
+
+Interpretation:
+These findings show the modded file contains substantial additional content, but do not establish that the extra content implements the four claimed practice unlocks. The named practice functions listed above already exist in the clean baseline and were unchanged in the comparison. More reverse engineering and controlled in-game testing would be needed to attribute added code to a specific feature.
+
+This is a static-analysis note, not a guarantee of safety, compatibility, or successful injection. The tool's new comparison feature performs a fresh streaming byte/hash comparison and never modifies either input file.
