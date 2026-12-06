@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<full-backup-content>
+    <exclude domain="file" path="keystore" />
+    <exclude domain="file" path="builds" />
+    <exclude domain="sharedpref" path="forge_ai_secure.xml" />
+</full-backup-content>

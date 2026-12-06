@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="keystore" />
+        <exclude domain="file" path="builds" />
+        <exclude domain="sharedpref" path="forge_ai_secure.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="keystore" />
+        <exclude domain="sharedpref" path="forge_ai_secure.xml" />
+    </device-transfer>
+</data-extraction-rules>
