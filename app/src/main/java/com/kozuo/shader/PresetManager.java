@@ -168,12 +168,10 @@ public class PresetManager {
     }
 
     public void deleteCustomPreset(String name) {
-        try {
+         {
             JSONObject all = getCustomPresetsJson();
             all.remove(name);
             prefs.edit().putString(Constants.KEY_CUSTOM_PRESETS, all.toString()).apply();
-        } catch (JSONException e) {
-            e.printStackTrace();
         }
     }
 
