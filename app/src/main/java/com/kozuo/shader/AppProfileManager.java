@@ -35,13 +35,9 @@ public class AppProfileManager {
     }
 
     public void removeProfile(String packageName) {
-        try {
-            JSONObject all = getAll();
-            all.remove(packageName);
-            prefs.edit().putString(Constants.KEY_APP_PROFILES, all.toString()).apply();
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
+        JSONObject all = getAll();
+        all.remove(packageName);
+        prefs.edit().putString(Constants.KEY_APP_PROFILES, all.toString()).apply();
     }
 
     public String getPresetForApp(String packageName) {
