@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kozuo Shader</string>
+    <string name="tile_label">Kozuo Shader</string>
+    <string name="shader_on">Shader is ON</string>
+    <string name="shader_off">Shader is OFF</string>
+    <string name="tap_circle">Tap the circle button on screen for options</string>
+    <string name="permission_required">Overlay permission required</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="cancel">Cancel</string>
+    <string name="apply">Apply</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="reset">Reset All Settings</string>
+    <string name="export_done">Exported to Downloads</string>
+    <string name="import_done">Imported successfully</string>
+    <string name="notif_title">Kozuo Shader is running</string>
+    <string name="notif_body">Tap to open controls • Turn Off to stop</string>
+    <string name="turn_off">Turn Off</string>
+</resources>
