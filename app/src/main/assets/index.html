@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>VMshader</title>
+  <style>
+    :root {
+      --bg-sky: #9ecbfa;
+      --card-white: #ffffff;
+      --text-outline: #79aee8;
+      --text-fill: #ffffff;
+      --off-color: #e03a3e;
+      --on-color: #6fd638;
+      --active-tint: #eaf4ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior: none;          /* sem "puxar e esticar" a tela */
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Comic Sans MS", Arial, sans-serif;
+      background-color: var(--bg-sky);
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 40px;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+      touch-action: pan-y;                /* só rola na vertical, nunca para os lados */
+    }
+
+    body.opt-open {
+      overflow: hidden;                   /* a página de baixo não mexe enquanto a Optimization está aberta */
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+    }
+
+    .screen {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .outlined-text {
+      color: var(--text-fill);
+      -webkit-text-stroke: 1.35px var(--text-outline);
+      text-shadow: 0 2px 0 rgba(105, 155, 214, 0.35);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    /* Cabeçalho com as três barrinhas em cima no canto da tela */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #b9dcff 0%, #86bdf5 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(55, 105, 165, 0.2);
+      flex-shrink: 0;
+    }
+
+    .logo-vm {
+      font-size: 24px;
+      line-height: 1;
+      color: #ffffff;
+      -webkit-text-stroke: 1.5px #6da5e6;
+      font-weight: 900;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #ffffff;
+      -webkit-text-stroke: 0.8px #6da5e6;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .app-title {
+      font-size: 24px;
+    }
+
+    /* Três barrinhas no canto superior direito */
+    .top-corner-bars-btn {
+      width: 48px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: var(--card-white);
+      border: 2px solid #d5e8fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.32);
+      flex-shrink: 0;
+    }
+
+    .top-corner-bars-btn:active {
+      transform: translateY(2px);
+    }
+
+    .top-corner-bars-btn span {
+      width: 24px;
+      height: 4px;
+      border-radius: 4px;
+      background-color: #ffffff;
+      border: 1.5px solid #79aee8;
+      display: block;
+    }
+
+    /* Menu gaveta ao clicar nas 3 barrinhas do canto superior */
+    .corner-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 20px rgba(45, 90, 145, 0.25);
+    }
+
+    .corner-drawer.open {
+      display: flex;
+    }
+
+    .drawer-title {
+      font-size: 15px;
+      color: #3a75bd;
+      font-weight: 800;
+    }
+
+    .drawer-item {
+      background: #eef6ff;
+      border: 1.5px solid #b5d6fa;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #295994;
+      text-align: left;
+      cursor: pointer;
+    }
+
+
+    /* ===== Página só da Optimization ===== */
+    .opt-page {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--bg-sky);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      display: none;
+      justify-content: center;
+      padding: 16px 14px 48px;
+    }
+
+    .opt-page.open {
+      display: flex;
+    }
+
+    .opt-page-inner {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .opt-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .opt-page-title {
+      font-size: 24px;
+    }
+
+    .opt-back-btn {
+      background: var(--card-white);
+      border: 2px solid #d5e8fc;
+      border-radius: 14px;
+      padding: 9px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.32);
+    }
+
+    .opt-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(45, 90, 145, 0.2);
+    }
+
+    /* o bloco da resolução ocupa a tela; o FPS counter fica logo abaixo (arrasta pra baixo) */
+    .opt-card.res-block {
+      min-height: 62vh;
+      justify-content: center;
+    }
+
+    .opt-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #3a75bd;
+    }
+
+    .opt-big-value {
+      font-size: 46px;
+      font-weight: 900;
+      color: #295994;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .opt-big-tag {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5b87bd;
+      margin-top: -4px;
+    }
+
+    .opt-page .opt-slider {
+      width: 100%;
+      height: 36px;
+      touch-action: none;                 /* arrastar o slider não move a página */
+      accent-color: #5a99e0;
+    }
+
+    .opt-apply-big {
+      width: 100%;
+      background: #dff0ff;
+      border: 2px solid #7fb4ee;
+      border-radius: 16px;
+      padding: 14px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #295994;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(114, 162, 222, 0.35);
+    }
+
+    .opt-apply-big:active {
+      transform: translateY(2px);
+    }
+
+    .opt-apply-big.done {
+      background: #e4f8d8;
+      border-color: #8bd05c;
+      color: #2f7a12;
+    }
+
+    .opt-undo-btn {
+      align-self: center;
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5b87bd;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .fps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fps-box {
+      background: #f1f7ff;
+      border: 1.5px solid #b5d6fa;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .fps-num {
+      font-size: 34px;
+      font-weight: 900;
+      color: #295994;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      min-width: 3ch;
+    }
+
+    .fps-unit {
+      font-size: 13px;
+      font-weight: 800;
+      color: #5b87bd;
+    }
+
+    .fps-graph {
+      width: 100%;
+      height: 70px;
+      display: block;
+      background: #f1f7ff;
+      border: 1.5px solid #b5d6fa;
+      border-radius: 12px;
+    }
+
+    /* Painel antigo (removido) */
+    .opt-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #f6faff;
+      border: 1.5px solid #b5d6fa;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .opt-panel.open {
+      display: flex;
+    }
+
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      color: #295994;
+    }
+
+    .opt-row.small {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5b87bd;
+    }
+
+    .opt-slider {
+      width: 100%;
+      accent-color: #5a99e0;
+    }
+
+    .opt-note {
+      font-size: 12px;
+      line-height: 1.35;
+      color: #5b87bd;
+    }
+
+    .drawer-item.opt-apply {
+      text-align: center;
+      background: #dff0ff;
+      border-color: #7fb4ee;
+    }
+
+    .pill-btn {
+      width: 100%;
+      background-color: var(--card-white);
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(114, 162, 222, 0.35);
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-half-width {
+      width: 68%;
+      align-self: center;
+    }
+
+    .preview-wrapper {
+      width: 68%;
+      aspect-ratio: 1 / 1;
+      align-self: center;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #46484c;
+      box-shadow: 0 6px 14px rgba(40, 75, 120, 0.25);
+      margin-top: 2px;
+      position: relative;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.2s ease;
+    }
+
+    .preset-label {
+      text-align: center;
+      font-size: 17px;
+      margin-top: 2px;
+    }
+
+    /* Quality | resolution scale com a barrinha ao lado que abre Full 100%, half 75% e low 50% */
+    .resolution-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 86%;
+      align-self: center;
+      margin-top: 4px;
+    }
+
+    .res-header-btn {
+      width: 100%;
+      background-color: var(--card-white);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 46px 12px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .res-header-btn:active {
+      transform: translateY(1px);
+    }
+
+    .res-header-icon {
+      position: absolute;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px;
+    }
+
+    .res-header-icon span {
+      width: 24px;
+      height: 4px;
+      border-radius: 4px;
+      border: 1.5px solid #79aee8;
+      background: #ffffff;
+      display: block;
+    }
+
+    .res-options-list {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .res-options-list.open {
+      display: flex;
+    }
+
+    .res-btn {
+      width: 100%;
+      background-color: var(--card-white);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .res-btn.active {
+      border-color: #5c9be6;
+      background-color: var(--active-tint);
+    }
+
+    /* Efeitos */
+    .section-title {
+      font-size: 22px;
+      margin-left: 16px;
+    }
+
+    .effects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 86%;
+      align-self: center;
+    }
+
+    .effect-row {
+      background-color: var(--card-white);
+      border-radius: 999px;
+      padding: 8px 14px 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .effect-name {
+      font-size: 16px;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      width: 44px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1.5px solid #b6d4f5;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .toggle-btn.off-btn {
+      color: var(--off-color);
+    }
+
+    .toggle-btn.off-btn.selected {
+      background-color: #ffe5e6;
+      border-color: var(--off-color);
+    }
+
+    .toggle-btn.on-btn {
+      color: var(--on-color);
+    }
+
+    .toggle-btn.on-btn.selected {
+      background-color: #e9fce0;
+      border-color: var(--on-color);
+    }
+
+    /* Launch Roblox */
+    .launch-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .launch-label {
+      font-size: 20px;
+    }
+
+    .launch-btn {
+      width: 68%;
+      padding: 14px 20px;
+      font-size: 20px;
+    }
+
+    .target-note {
+      font-size: 12px;
+      color: #264973;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    /* ========================================================================
+       JANELA FLUTUANTE IGUAL AO ESBOÇO: CARTÃO GRANDE VERTICAL BEM ARREDONDADO
+       ======================================================================== */
+    .floating-window-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      z-index: 150;
+    }
+
+    .floating-window-backdrop.visible {
+      display: flex;
+    }
+
+    .floating-home-card {
+      width: 100%;
+      max-width: 340px;
+      height: 56vh;
+      min-height: 360px;
+      max-height: 520px;
+      background-color: var(--bg-sky);
+      border: 3px solid #ffffff;
+      border-radius: 56px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .fw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fw-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fw-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #b9dcff 0%, #86bdf5 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fw-logo span:first-child {
+      font-size: 18px;
+      line-height: 1;
+      color: #ffffff;
+      -webkit-text-stroke: 1.2px #6da5e6;
+      font-weight: 900;
+    }
+
+    .fw-logo span:last-child {
+      font-size: 9px;
+      color: #ffffff;
+      -webkit-text-stroke: 0.6px #6da5e6;
+      font-weight: 800;
+    }
+
+    .fw-title {
+      font-size: 20px;
+    }
+
+    .fw-close-bars {
+      width: 44px;
+      height: 40px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #d5e8fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .fw-close-bars span {
+      width: 22px;
+      height: 3.5px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1.5px solid #79aee8;
+    }
+
+    .fw-activate-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 2.5px solid var(--off-color);
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--off-color);
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(114, 162, 222, 0.35);
+      transition: transform 0.08s ease;
+    }
+
+    .fw-activate-btn:active {
+      transform: translateY(2px);
+    }
+
+    .fw-activate-btn.active {
+      border-color: var(--on-color);
+      color: #48b81d;
+      background: #f4ffef;
+    }
+
+    .fw-placeholder-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .fw-overlays-area {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .fw-overlays-area.open {
+      display: flex;
+    }
+
+    .fw-section-label {
+      font-size: 18px;
+      margin-left: 8px;
+    }
+
+    .fw-effect-row {
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 7px 12px 7px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .fw-effect-name {
+      font-size: 15px;
+    }
+
+    .fw-toggle-pair {
+      display: flex;
+      gap: 5px;
+    }
+
+    .fw-toggle-pair button {
+      width: 40px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1.5px solid #b6d4f5;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fw-toggle-pair button.off-btn {
+      color: var(--off-color);
+    }
+
+    .fw-toggle-pair button.off-btn.selected {
+      background: #ffe5e6;
+      border-color: var(--off-color);
+    }
+
+    .fw-toggle-pair button.on-btn {
+      color: var(--on-color);
+    }
+
+    .fw-toggle-pair button.on-btn.selected {
+      background: #e9fce0;
+      border-color: var(--on-color);
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f3a5c;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+    }
+  
+    /* Tela / Modal de Criar Preset no mesmo tema do Home */
+    .preset-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 115, 175, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 150;
+      overflow-y: auto;
+    }
+
+    .preset-modal-backdrop.open {
+      display: flex;
+    }
+
+    .preset-modal-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-sky);
+      border: 3px solid #ffffff;
+      border-radius: 26px;
+      padding: 18px 16px 22px;
+      box-shadow: 0 12px 28px rgba(35, 75, 125, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preset-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preset-modal-title {
+      font-size: 20px;
+    }
+
+    .preset-close-btn {
+      background: var(--card-white);
+      border: 2px solid #d5e8fc;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .preset-field-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(70, 120, 180, 0.16);
+    }
+
+    .preset-field-label {
+      font-size: 15px;
+    }
+
+    .preset-name-input {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #9ecbfa;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #26568f;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .preset-name-input:focus {
+      border-color: #6da5e6;
+      box-shadow: 0 0 0 3px rgba(121, 174, 232, 0.25);
+    }
+
+    .preset-effects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preset-effect-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 0 rgba(114, 162, 222, 0.22);
+    }
+
+    .preset-effect-chip input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #6fd638;
+      cursor: pointer;
+    }
+
+    .preset-img-preview-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #46484c;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preset-img-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preset-save-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #eef7ff 100%);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(114, 162, 222, 0.38);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Janela flutuante grande arredondada no mesmo estilo do Home -->
+  <div class="floating-window-backdrop" id="floatingWindowBackdrop" aria-label="Janela flutuante VMshader">
+    <div class="floating-home-card">
+      <div class="fw-header">
+        <div class="fw-header-left">
+          <div class="fw-logo" aria-hidden="true">
+            <span>vm</span>
+            <span>shader</span>
+          </div>
+          <span class="fw-title outlined-text">VMshader</span>
+        </div>
+        <button type="button" class="fw-close-bars" id="fwMinimizeBtn" aria-label="Fechar prévia da janela">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Botão ativar SHADER (normalmente OFF) -->
+      <button type="button" class="fw-activate-btn" id="fwActivateShaderBtn">
+        ativar SHADER: OFF
+      </button>
+
+      <div class="fw-placeholder-box" id="fwPlaceholderBox">
+        <span class="outlined-text" style="font-size:15px;">
+          Toque em "ativar SHADER" para mostrar os overlays dos efeitos
+        </span>
+      </div>
+
+      <!-- Overlays dos efeitos que aparecem quando clicar em ativar SHADER -->
+      <div class="fw-overlays-area" id="fwOverlaysArea">
+        <span class="fw-section-label outlined-text">effects</span>
+        <div id="fwEffectsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PÁGINA SÓ DA OPTIMIZATION (abre pelo menu das 3 barrinhas) -->
+  <div class="opt-page" id="optPage" role="dialog" aria-modal="true" aria-labelledby="optPageTitle">
+    <div class="opt-page-inner">
+      <div class="opt-page-header">
+        <h2 class="opt-page-title outlined-text" id="optPageTitle">Optimization</h2>
+        <button type="button" class="opt-back-btn outlined-text" id="optBackBtn">voltar</button>
+      </div>
+
+      <div class="opt-card res-block">
+        <span class="opt-card-title">Resolução</span>
+        <div class="opt-big-value" id="optValueLabel">100%</div>
+        <div class="opt-big-tag" id="optTagLabel">Full</div>
+        <input type="range" class="opt-slider" id="optResolutionSlider" min="50" max="100" step="1" value="100" aria-label="Resolução de 100% até 50%" />
+        <div class="opt-row small"><span>50%</span><span>100%</span></div>
+        <button type="button" class="opt-apply-big" id="optApplyBtn">aplicar configuração de otimização</button>
+        <span class="opt-note" id="optNote">Arraste para escolher de 100% até 50%. O botão aplica low | 50%.</span>
+        <button type="button" class="opt-undo-btn" id="optUndoBtn" hidden>voltar para 100%</button>
+        <span class="opt-note" style="text-align:center;">▼ arraste a página para baixo para ver o FPS</span>
+      </div>
+
+      <div class="opt-card" id="fpsCard">
+        <span class="opt-card-title">FPS counter</span>
+        <div class="fps-grid">
+          <div class="fps-box"><div class="fps-num" id="fpsValue">--</div><div class="fps-unit">FPS</div></div>
+          <div class="fps-box"><div class="fps-num" id="msValue">--</div><div class="fps-unit">ms</div></div>
+        </div>
+        <canvas class="fps-graph" id="fpsGraph" width="360" height="70"></canvas>
+        <span class="opt-note">Mede a fluidez desta tela do app. No jogo, o FPS depende do Roblox + shader.</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-container">
+    <!-- TELA 1 -->
+    <section class="screen" aria-label="VMshader Home">
+      <div class="header">
+        <div class="header-left">
+          <div class="logo-box" aria-hidden="true">
+            <span class="logo-vm">vm</span>
+            <span class="logo-sub">shader</span>
+          </div>
+          <h1 class="app-title outlined-text">VMshader home</h1>
+        </div>
+
+        <!-- As três barrinhas em cima no canto da tela -->
+        <button
+          type="button"
+          class="top-corner-bars-btn"
+          id="topCornerMenuBtn"
+          aria-label="Menu superior"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Painel aberto ao tocar nas 3 barrinhas do canto superior -->
+      <div class="corner-drawer" id="cornerDrawer">
+        <span class="drawer-title">Menu rápido • VMshader</span>
+        <button type="button" class="drawer-item" id="drawerOverlayPermBtn">
+          1. Permitir sobreposição de apps
+        </button>
+        <button type="button" class="drawer-item" id="drawerPreviewHudBtn">
+          2. Ver janela flutuante ("ativar SHADER")
+        </button>
+        <button type="button" class="drawer-item" id="drawerResetBtn">
+          3. Resetar efeitos para OFF
+        </button>
+        <button type="button" class="drawer-item" id="drawerOptimizationBtn">
+          4. Optimization
+        </button>
+        <button type="button" class="drawer-item" id="drawerMoreSettingsBtn">
+          5. More settings (coming soon)
+        </button>
+        <button type="button" class="drawer-item" id="drawerCustomizationBtn">
+          6. Customization (coming soon)
+        </button>
+      </div>
+
+      <button type="button" class="pill-btn btn-half-width outlined-text" id="importPresetBtn">
+        import preset
+      </button>
+      <input type="file" id="presetFileInput" accept=".json,.txt,.cfg" hidden />
+
+      <button type="button" class="pill-btn btn-half-width outlined-text" id="createPresetBtn">
+        create preset
+      </button>
+
+      <div class="preview-wrapper">
+        <img
+          id="previewImage"
+          class="preview-img"
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><rect width='300' height='300' fill='%2355585e'/><rect x='20' y='30' width='65' height='95' fill='%2343464b'/><rect x='215' y='45' width='65' height='110' fill='%2343464b'/><rect x='115' y='105' width='70' height='65' fill='%23f5c542'/><rect x='110' y='170' width='80' height='70' fill='%23e63946'/><rect x='120' y='240' width='25' height='45' fill='%23f4a261'/><rect x='155' y='240' width='25' height='45' fill='%23e76f51'/><circle cx='150' cy='132' r='22' fill='%23d49b6a'/></svg>"
+          alt="Pré-visualização do preset selecionado"
+        />
+      </div>
+
+      <p class="preset-label outlined-text" id="selectedPresetText">
+        Selected PRESET: example
+      </p>
+
+      <!-- Quality | resolution scale com a barrinha ao lado que abre Full 100%, half 75% e low 50% -->
+      <div class="resolution-group" role="group" aria-label="Quality and resolution scale">
+        <button
+          type="button"
+          class="res-header-btn"
+          id="qualityBarToggleBtn"
+          aria-expanded="false"
+        >
+          <span class="outlined-text" id="qualityBarLabel">quality | resolution scale</span>
+          <div class="res-header-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+
+        <div class="res-options-list" id="resOptionsList">
+          <button type="button" class="res-btn active outlined-text" data-scale="1.0" data-label="Full 100%">
+            Full | 100%
+          </button>
+          <button type="button" class="res-btn outlined-text" data-scale="0.75" data-label="half 75%">
+            half | 75%
+          </button>
+          <button type="button" class="res-btn outlined-text" data-scale="0.5" data-label="low 50%">
+            low | 50%
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2 -->
+    <section class="screen" aria-label="Effects and launch">
+      <h2 class="section-title outlined-text">effects</h2>
+
+      <div class="effects-list" id="effectsList"></div>
+
+      <div class="launch-section">
+        <span class="launch-label outlined-text">launch roblox</span>
+        <button type="button" class="pill-btn launch-btn outlined-text" id="launchBtn">
+          launch
+        </button>
+        <span class="target-note" id="overlayStatusBadge">
+          Alvo: Roblox padrão (com.roblox.client) • Sobreposição de apps
+        </span>
+      </div>
+
+      <p class="footer-credit outlined-text">inspired by prismshade</p>
+    </section>
+  </main>
+
+  
+  <!-- TELA / MODAL DE CRIAR PRESET (MESMO TEMA DO HOME) -->
+  <div class="preset-modal-backdrop" id="createPresetModal" role="dialog" aria-modal="true" aria-labelledby="createPresetTitle">
+    <div class="preset-modal-card">
+      <div class="preset-modal-header">
+        <h2 class="preset-modal-title outlined-text" id="createPresetTitle">criar preset</h2>
+        <button type="button" class="preset-close-btn outlined-text" id="closePresetModalBtn">voltar</button>
+      </div>
+
+      <!-- 1. Nome do preset -->
+      <div class="preset-field-card">
+        <label class="preset-field-label outlined-text" for="presetNameInput">nome do preset</label>
+        <input
+          type="text"
+          id="presetNameInput"
+          class="preset-name-input"
+          placeholder="ex: meu_preset_roblox"
+          maxlength="60"
+        />
+      </div>
+
+      <!-- 2. Efeitos do shader para adicionar -->
+      <div class="preset-field-card">
+        <span class="preset-field-label outlined-text">efeitos do shader para adicionar</span>
+        <div class="preset-effects-grid" id="presetCreatorEffectsList"></div>
+      </div>
+
+      <!-- 3. Importar imagem -->
+      <div class="preset-field-card">
+        <span class="preset-field-label outlined-text">importar imagem</span>
+        <button type="button" class="pill-btn outlined-text" id="pickPresetImageBtn" style="padding: 10px 16px; font-size: 15px;">
+          escolher imagem
+        </button>
+        <input type="file" id="presetImageInput" accept="image/*" hidden />
+        <div class="preset-img-preview-box">
+          <img id="presetCreatorImgPreview" src="" alt="Imagem do preset" />
+        </div>
+      </div>
+
+      <!-- Botão criar -> salva/baixa automaticamente como .txt -->
+      <button type="button" class="preset-save-btn outlined-text" id="confirmCreatePresetTxtBtn">
+        criar preset (.txt)
+      </button>
+    </div>
+  </div>
+
+  <div class="status-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const EFFECTS = [
+      { id: "quint_ssr", label: "qUINT_ssr", defaultOn: false },
+      { id: "quint_mxao", label: "qUINT_mxao", defaultOn: false },
+      { id: "vibrance", label: "vibrance", defaultOn: false },
+      { id: "adaptive_fog", label: "Adaptivefog", defaultOn: false },
+      { id: "fxaa", label: "FXAA", defaultOn: false },
+      { id: "smaa", label: "SMAA", defaultOn: false }
+    ];
+
+    const state = {
+      targetPackage: "com.roblox.client",
+      presetName: "example",
+      resolutionScale: 1.0,
+      optimization: false,
+      shaderHudActive: false,
+      effects: Object.fromEntries(EFFECTS.map((e) => [e.id, e.defaultOn]))
+    };
+
+    const effectsListEl = document.getElementById("effectsList");
+    const presetTextEl = document.getElementById("selectedPresetText");
+    const previewImgEl = document.getElementById("previewImage");
+    const toastEl = document.getElementById("toast");
+    const overlayBadgeEl = document.getElementById("overlayStatusBadge");
+
+    // 1. Três barrinhas em cima no canto da tela
+    const topCornerMenuBtn = document.getElementById("topCornerMenuBtn");
+    const cornerDrawer = document.getElementById("cornerDrawer");
+    topCornerMenuBtn.addEventListener("click", () => {
+      const isOpen = cornerDrawer.classList.toggle("open");
+      topCornerMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // 2. Barrinha do lado da quality | resolution scale que abre Full 100%, half 75% e low 50%
+    const qualityBarToggleBtn = document.getElementById("qualityBarToggleBtn");
+    const resOptionsList = document.getElementById("resOptionsList");
+    const qualityBarLabel = document.getElementById("qualityBarLabel");
+
+    qualityBarToggleBtn.addEventListener("click", () => {
+      const isOpen = resOptionsList.classList.toggle("open");
+      qualityBarToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2500);
+    }
+
+    function updateVisualPreview() {
+      const filters = [];
+      if (state.effects.vibrance) filters.push("saturate(1.35)");
+      if (state.effects.adaptive_fog) filters.push("contrast(0.92) brightness(1.04)");
+      if (state.effects.quint_mxao) filters.push("contrast(1.12)");
+      if (state.effects.quint_ssr) {
+        if (state.resolutionScale >= 0.90) {
+          // Full 100%: 100% reflexo sem nenhum borrão
+          filters.push("contrast(1.06)");
+        } else if (state.resolutionScale >= 0.62) {
+          // half 75%: um pouco borrado
+          filters.push("blur(1.4px)");
+        } else {
+          // low 50%: mais borrado e otimizado
+          filters.push("blur(3.6px)");
+        }
+      }
+      previewImgEl.style.filter = filters.length ? filters.join(" ") : "none";
+    }
+
+    window.onNativeOverlayState = function (granted) {
+      overlayBadgeEl.textContent = granted
+        ? "Alvo: com.roblox.client • Sobreposição de apps: ATIVA"
+        : "Alvo: com.roblox.client • Sobreposição: toque para permitir";
+    };
+
+    function syncOverlayBadge() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.checkOverlayPermission === "function") {
+        window.onNativeOverlayState(Boolean(window.AndroidBridge.checkOverlayPermission()));
+      } else {
+        overlayBadgeEl.textContent = "Alvo: com.roblox.client • Sobreposição pronta";
+      }
+    }
+
+    function requestOverlayPermissionFlow() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.requestOverlay === "function") {
+        window.AndroidBridge.requestOverlay();
+      } else {
+        showToast("No APK Android, abre a permissão 'Sobrepor a outros apps'.");
+      }
+    }
+
+    overlayBadgeEl.addEventListener("click", requestOverlayPermissionFlow);
+    document.getElementById("drawerOverlayPermBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      requestOverlayPermissionFlow();
+    });
+
+    // Janela Flutuante no estilo do Home (cartão grande bem arredondado)
+    const floatingWindowBackdrop = document.getElementById("floatingWindowBackdrop");
+    const fwActivateShaderBtn = document.getElementById("fwActivateShaderBtn");
+    const fwPlaceholderBox = document.getElementById("fwPlaceholderBox");
+    const fwOverlaysArea = document.getElementById("fwOverlaysArea");
+    const fwEffectsList = document.getElementById("fwEffectsList");
+
+    function renderFloatingCardEffects() {
+      fwActivateShaderBtn.textContent = state.shaderHudActive
+        ? "ativar SHADER: ON"
+        : "ativar SHADER: OFF";
+      fwActivateShaderBtn.classList.toggle("active", state.shaderHudActive);
+      fwOverlaysArea.classList.toggle("open", state.shaderHudActive);
+      fwPlaceholderBox.style.display = state.shaderHudActive ? "none" : "flex";
+
+      fwEffectsList.innerHTML = "";
+      EFFECTS.forEach((effect) => {
+        const isOn = Boolean(state.effects[effect.id]);
+        const row = document.createElement("div");
+        row.className = "fw-effect-row";
+
+        const label = document.createElement("span");
+        label.className = "fw-effect-name outlined-text";
+        label.textContent = effect.label;
+
+        const pair = document.createElement("div");
+        pair.className = "fw-toggle-pair";
+
+        const offBtn = document.createElement("button");
+        offBtn.type = "button";
+        offBtn.className = `off-btn ${!isOn ? "selected" : ""}`;
+        offBtn.textContent = "off";
+        offBtn.addEventListener("click", () => {
+          state.effects[effect.id] = false;
+          renderEffects();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+        });
+
+        const onBtn = document.createElement("button");
+        onBtn.type = "button";
+        onBtn.className = `on-btn ${isOn ? "selected" : ""}`;
+        onBtn.textContent = "on";
+        onBtn.addEventListener("click", () => {
+          state.effects[effect.id] = true;
+          renderEffects();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+        });
+
+        pair.append(offBtn, onBtn);
+        row.append(label, pair);
+        fwEffectsList.appendChild(row);
+      });
+    }
+
+    fwActivateShaderBtn.addEventListener("click", () => {
+      state.shaderHudActive = !state.shaderHudActive;
+      renderFloatingCardEffects();
+      showToast(
+        state.shaderHudActive
+          ? "ativar SHADER: ON — Overlays dos efeitos exibidos!"
+          : "ativar SHADER: OFF"
+      );
+    });
+
+    document.getElementById("fwMinimizeBtn").addEventListener("click", () => {
+      floatingWindowBackdrop.classList.remove("visible");
+    });
+
+    document.getElementById("drawerPreviewHudBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      state.shaderHudActive = false;
+      floatingWindowBackdrop.classList.add("visible");
+      renderFloatingCardEffects();
+    });
+
+    document.getElementById("drawerResetBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      EFFECTS.forEach((e) => {
+        state.effects[e.id] = false;
+      });
+      state.shaderHudActive = false;
+      state.optimization = false;
+      refreshOptimizationButton();
+      renderEffects();
+      renderFloatingCardEffects();
+      updateVisualPreview();
+      showToast("Todos os efeitos foram redefinidos para OFF");
+    });
+
+    // ===== Optimization: página própria =====
+    const optPage = document.getElementById("optPage");
+    const optSlider = document.getElementById("optResolutionSlider");
+    const optValueLabel = document.getElementById("optValueLabel");
+    const optTagLabel = document.getElementById("optTagLabel");
+    const optApplyBtn = document.getElementById("optApplyBtn");
+    const optUndoBtn = document.getElementById("optUndoBtn");
+    const optNote = document.getElementById("optNote");
+
+    function resTag(pct) {
+      if (pct >= 90) return "Full";
+      if (pct >= 62) return "half";
+      return "low";
+    }
+
+    // Aplica uma resolução qualquer (50%..100%), mantendo botões, slider, rótulo e prévia sincronizados
+    function setResolution(scale, fromSlider) {
+      scale = Math.min(1, Math.max(0.5, scale));
+      state.resolutionScale = scale;
+      const pct = Math.round(scale * 100);
+      let matched = false;
+      document.querySelectorAll(".res-btn[data-scale]").forEach((b) => {
+        const same = Math.abs(Number(b.dataset.scale) - scale) < 0.005;
+        b.classList.toggle("active", same);
+        if (same) {
+          matched = true;
+          qualityBarLabel.textContent = `quality | ${b.dataset.label}`;
+        }
+      });
+      if (!matched) qualityBarLabel.textContent = `quality | custom ${pct}%`;
+      if (!fromSlider) optSlider.value = String(pct);
+      optValueLabel.textContent = `${pct}%`;
+      optTagLabel.textContent = resTag(pct);
+      updateVisualPreview();
+    }
+
+    function openOptimizationPage() {
+      cornerDrawer.classList.remove("open");
+      topCornerMenuBtn.setAttribute("aria-expanded", "false");
+      optSlider.value = String(Math.round(state.resolutionScale * 100));
+      optValueLabel.textContent = `${optSlider.value}%`;
+      optTagLabel.textContent = resTag(Number(optSlider.value));
+      refreshOptimizationButton();
+      optPage.scrollTop = 0;
+      optPage.classList.add("open");
+      document.body.classList.add("opt-open");
+      startFpsCounter();
+    }
+
+    function closeOptimizationPage() {
+      optPage.classList.remove("open");
+      document.body.classList.remove("opt-open");
+      stopFpsCounter();
+    }
+
+    document.getElementById("drawerOptimizationBtn").addEventListener("click", openOptimizationPage);
+    document.getElementById("optBackBtn").addEventListener("click", closeOptimizationPage);
+
+    optSlider.addEventListener("input", () => {
+      setResolution(Number(optSlider.value) / 100, true);
+    });
+
+    function refreshOptimizationButton() {
+      optApplyBtn.classList.toggle("done", state.optimization);
+      optApplyBtn.textContent = state.optimization
+        ? "configuração de otimização aplicada ✓ (low | 50%)"
+        : "aplicar configuração de otimização";
+      optUndoBtn.hidden = !state.optimization;
+    }
+
+    // Botão: aplica low | resolução 50% + perfil leve de efeitos
+    optApplyBtn.addEventListener("click", () => {
+      const changes = ["resolução low | 50%"];
+      if (state.effects.adaptive_fog) {
+        state.effects.adaptive_fog = false;
+        changes.push("Adaptivefog desligado");
+      }
+      if (state.effects.smaa) {
+        state.effects.smaa = false;
+        state.effects.fxaa = true;
+        changes.push("SMAA trocado por FXAA");
+      }
+      changes.push("reflexo e sombras em modo rápido");
+      state.optimization = true;
+      setResolution(0.5, false);
+      renderEffects();
+      renderFloatingCardEffects();
+      refreshOptimizationButton();
+      optNote.textContent = `Otimização ativa: ${changes.join(", ")}.`;
+      showToast("Otimização aplicada: low | 50%");
+    });
+
+    optUndoBtn.addEventListener("click", () => {
+      state.optimization = false;
+      setResolution(1.0, false);
+      refreshOptimizationButton();
+      optNote.textContent = "Otimização desativada. Resolução voltou para 100%.";
+      showToast("Otimização desativada");
+    });
+
+    // ===== FPS counter (fps + ms) =====
+    const fpsValueEl = document.getElementById("fpsValue");
+    const msValueEl = document.getElementById("msValue");
+    const fpsGraph = document.getElementById("fpsGraph");
+    const fpsCtx = fpsGraph.getContext("2d");
+    const FPS_HISTORY = 60;
+    let fpsRaf = 0;
+    let fpsLast = 0;
+    let fpsAcc = 0;
+    let fpsFrames = 0;
+    let fpsMsAcc = 0;
+    const fpsHistory = [];
+
+    function drawFpsGraph() {
+      const w = fpsGraph.width, h = fpsGraph.height;
+      fpsCtx.clearRect(0, 0, w, h);
+      fpsCtx.strokeStyle = "#5a99e0";
+      fpsCtx.lineWidth = 2;
+      fpsCtx.beginPath();
+      fpsHistory.forEach((v, i) => {
+        const x = (i / (FPS_HISTORY - 1)) * w;
+        const y = h - Math.min(1, v / 120) * (h - 6) - 3;
+        if (i === 0) fpsCtx.moveTo(x, y); else fpsCtx.lineTo(x, y);
+      });
+      fpsCtx.stroke();
+    }
+
+    function fpsTick(now) {
+      if (fpsLast) {
+        const dt = now - fpsLast;
+        fpsAcc += dt;
+        fpsMsAcc += dt;
+        fpsFrames++;
+        if (fpsAcc >= 500) {               // atualiza 2x por segundo (número legível, sem tremer)
+          const fps = (fpsFrames * 1000) / fpsAcc;
+          const ms = fpsMsAcc / fpsFrames;
+          fpsValueEl.textContent = String(Math.round(fps));
+          msValueEl.textContent = ms.toFixed(1);
+          fpsHistory.push(fps);
+          if (fpsHistory.length > FPS_HISTORY) fpsHistory.shift();
+          drawFpsGraph();
+          fpsAcc = 0;
+          fpsFrames = 0;
+          fpsMsAcc = 0;
+        }
+      }
+      fpsLast = now;
+      fpsRaf = requestAnimationFrame(fpsTick);
+    }
+
+    function startFpsCounter() {
+      if (fpsRaf) return;
+      fpsLast = 0; fpsAcc = 0; fpsFrames = 0; fpsMsAcc = 0;
+      fpsRaf = requestAnimationFrame(fpsTick);
+    }
+
+    function stopFpsCounter() {
+      if (fpsRaf) cancelAnimationFrame(fpsRaf);
+      fpsRaf = 0;
+    }
+
+    // Em breve: mostram o aviso na tela
+    document.getElementById("drawerMoreSettingsBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      showToast("More settings ainda não está disponível (coming soon)");
+    });
+    document.getElementById("drawerCustomizationBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      showToast("Customization ainda não está disponível (coming soon)");
+    });
+
+    function renderEffects() {
+      effectsListEl.innerHTML = "";
+      EFFECTS.forEach((effect) => {
+        const isOn = Boolean(state.effects[effect.id]);
+        const row = document.createElement("div");
+        row.className = "effect-row";
+
+        const label = document.createElement("span");
+        label.className = "effect-name outlined-text";
+        label.textContent = effect.label;
+
+        const toggleGroup = document.createElement("div");
+        toggleGroup.className = "toggle-group";
+
+        const offBtn = document.createElement("button");
+        offBtn.type = "button";
+        offBtn.className = `toggle-btn off-btn ${!isOn ? "selected" : ""}`;
+        offBtn.textContent = "off";
+        offBtn.setAttribute("aria-pressed", String(!isOn));
+        offBtn.addEventListener("click", () => {
+          state.effects[effect.id] = false;
+          renderEffects();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+          showToast(`${effect.label}: OFF`);
+        });
+
+        const onBtn = document.createElement("button");
+        onBtn.type = "button";
+        onBtn.className = `toggle-btn on-btn ${isOn ? "selected" : ""}`;
+        onBtn.textContent = "on";
+        onBtn.setAttribute("aria-pressed", String(isOn));
+        onBtn.addEventListener("click", () => {
+          state.effects[effect.id] = true;
+          renderEffects();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+          showToast(`${effect.label}: ON`);
+        });
+
+        toggleGroup.append(offBtn, onBtn);
+        row.append(label, toggleGroup);
+        effectsListEl.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".res-btn[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setResolution(Number(btn.dataset.scale), false);
+        resOptionsList.classList.remove("open");
+        qualityBarToggleBtn.setAttribute("aria-expanded", "false");
+        showToast(`Resolução selecionada: ${btn.dataset.label}`);
+      });
+    });
+
+    const presetFileInput = document.getElementById("presetFileInput");
+    document.getElementById("importPresetBtn").addEventListener("click", () => {
+      presetFileInput.click();
+    });
+
+    presetFileInput.addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed.effects) {
+            Object.assign(state.effects, parsed.effects);
+          }
+          if (typeof parsed.resolutionScale === "number") {
+            state.resolutionScale = parsed.resolutionScale;
+          }
+        } catch (_) {}
+        state.presetName = file.name.replace(/\.[^/.]+$/, "");
+        presetTextEl.textContent = `Selected PRESET: ${state.presetName}`;
+        renderEffects();
+        renderFloatingCardEffects();
+        updateVisualPreview();
+        showToast(`Preset importado: ${state.presetName}`);
+      };
+      reader.readAsText(file);
+    });
+
+    const createPresetModal = document.getElementById("createPresetModal");
+    const presetNameInput = document.getElementById("presetNameInput");
+    const presetCreatorEffectsList = document.getElementById("presetCreatorEffectsList");
+    const presetImageInput = document.getElementById("presetImageInput");
+    const presetCreatorImgPreview = document.getElementById("presetCreatorImgPreview");
+    let draftPresetImageDataUrl = previewImgEl.src;
+    let draftPresetImageName = "preview_padrao";
+    let draftPresetEffects = { ...state.effects };
+
+    function renderCreatorEffects() {
+      presetCreatorEffectsList.innerHTML = "";
+      EFFECTS.forEach((effect) => {
+        const row = document.createElement("label");
+        row.className = "preset-effect-chip";
+
+        const txt = document.createElement("span");
+        txt.className = "effect-name outlined-text";
+        txt.style.fontSize = "15px";
+        txt.textContent = effect.label;
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(draftPresetEffects[effect.id]);
+        cb.addEventListener("change", () => {
+          draftPresetEffects[effect.id] = cb.checked;
+        });
+
+        row.append(txt, cb);
+        presetCreatorEffectsList.appendChild(row);
+      });
+    }
+
+    function openCreatePresetScreen() {
+      draftPresetEffects = { ...state.effects };
+      draftPresetImageDataUrl = previewImgEl.src;
+      presetNameInput.value = state.presetName && state.presetName !== "example"
+        ? state.presetName
+        : "meu_preset_vmshader";
+      presetCreatorImgPreview.src = draftPresetImageDataUrl;
+      renderCreatorEffects();
+      createPresetModal.classList.add("open");
+    }
+
+    document.getElementById("createPresetBtn").addEventListener("click", () => {
+      openCreatePresetScreen();
+    });
+
+    document.getElementById("closePresetModalBtn").addEventListener("click", () => {
+      createPresetModal.classList.remove("open");
+    });
+
+    document.getElementById("pickPresetImageBtn").addEventListener("click", () => {
+      presetImageInput.click();
+    });
+
+    presetImageInput.addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      draftPresetImageName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultUrl = String(reader.result || "");
+        if (resultUrl) {
+          draftPresetImageDataUrl = resultUrl;
+          presetCreatorImgPreview.src = resultUrl;
+          previewImgEl.src = resultUrl;
+          showToast(`Imagem importada: ${file.name}`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function triggerTxtDownload(filename, contentText) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.savePresetTxt === "function") {
+        window.AndroidBridge.savePresetTxt(filename, contentText);
+      }
+      const blob = new Blob([contentText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    document.getElementById("confirmCreatePresetTxtBtn").addEventListener("click", () => {
+      const rawName = (presetNameInput.value || "").trim();
+      const safeName = (rawName || "meu_preset_vmshader")
+        .replace(/[\\/:*?"<>|]+/g, "_")
+        .replace(/\.txt$/i, "");
+
+      state.presetName = safeName;
+      state.effects = { ...draftPresetEffects };
+      presetTextEl.textContent = `Selected PRESET: ${state.presetName}`;
+      renderEffects();
+      renderFloatingCardEffects();
+      updateVisualPreview();
+
+      const activeEffects = EFFECTS
+        .filter((e) => Boolean(state.effects[e.id]))
+        .map((e) => e.label);
+
+      const txtContent = [
+        "=== VMshader PRESET ===",
+        `Nome: ${state.presetName}`,
+        `Pacote alvo: ${state.targetPackage}`,
+        `Qualidade / Escala: ${state.resolutionScale}`,
+        `Efeitos ativos: ${activeEffects.length ? activeEffects.join(", ") : "Nenhum"}`,
+        `Imagem importada: ${draftPresetImageName}`,
+        "",
+        "[Detalhes dos Efeitos]",
+        ...EFFECTS.map((e) => `${e.label}=${Boolean(state.effects[e.id]) ? "ON" : "OFF"}`),
+        "",
+        "[Imagem Base64]",
+        draftPresetImageDataUrl
+      ].join("\n");
+
+      const fileNameTxt = `${safeName}.txt`;
+      triggerTxtDownload(fileNameTxt, txtContent);
+      createPresetModal.classList.remove("open");
+      showToast(`Preset "${fileNameTxt}" criado e enviado para Download!`);
+    });
+
+    // Launch Roblox + Janela flutuante no estilo cartão grande arredondado do Home
+    document.getElementById("launchBtn").addEventListener("click", () => {
+      const payload = JSON.stringify({
+        targetPackage: state.targetPackage,
+        presetName: state.presetName,
+        resolutionScale: state.resolutionScale,
+        optimization: state.optimization,
+        effects: state.effects
+      });
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.launchRoblox === "function") {
+        window.AndroidBridge.launchRoblox(payload);
+      } else {
+        state.shaderHudActive = false;
+        floatingWindowBackdrop.classList.add("visible");
+        renderFloatingCardEffects();
+        showToast("Abrindo Roblox (com.roblox.client) + janela flutuante...");
+        window.location.href = "intent://#Intent;package=com.roblox.client;scheme=roblox;end";
+      }
+    });
+
+    renderEffects();
+    renderFloatingCardEffects();
+    updateVisualPreview();
+    syncOverlayBadge();
+  </script>
+</body>
+</html>
