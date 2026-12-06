@@ -1,0 +1,6 @@
+Основные цвета:
+Dark forest #183120
+Widget background #203526
+Mint green #9DDC9D
+Light lime #B7D99A
+Warm cream #E4F0C2
