@@ -1,0 +1,41 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="6dp"
+    android:background="@drawable/widget_bg">
+    <TextView android:id="@+id/mode_title" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="ТЫ × БОТ" android:textStyle="bold"
+        android:textSize="10sp" android:textColor="#E4F0C2" android:gravity="center"/>
+    <TextView android:id="@+id/score" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="X 0 · Н 0 · O 0"
+        android:textSize="8sp" android:textColor="#A8C59B" android:gravity="center"
+        android:paddingTop="3dp" android:paddingBottom="5dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout style="@style/BoardRow">
+            <TextView android:id="@+id/c0" style="@style/Cell"/>
+            <TextView android:id="@+id/c1" style="@style/Cell"/>
+            <TextView android:id="@+id/c2" style="@style/Cell"/>
+        </LinearLayout>
+        <LinearLayout style="@style/BoardRow">
+            <TextView android:id="@+id/c3" style="@style/Cell"/>
+            <TextView android:id="@+id/c4" style="@style/Cell"/>
+            <TextView android:id="@+id/c5" style="@style/Cell"/>
+        </LinearLayout>
+        <LinearLayout style="@style/BoardRow">
+            <TextView android:id="@+id/c6" style="@style/Cell"/>
+            <TextView android:id="@+id/c7" style="@style/Cell"/>
+            <TextView android:id="@+id/c8" style="@style/Cell"/>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="ТЫ ХОДИШЬ · X"
+        android:textSize="8sp" android:textStyle="bold" android:textColor="#E4F0C2"
+        android:gravity="center" android:paddingTop="5dp" android:paddingBottom="5dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center">
+        <TextView android:id="@+id/mode_button" style="@style/SmallButton"
+            android:text="РЕЖИМ: БОТ"/>
+        <TextView android:id="@+id/reset_button" style="@style/SmallButton"
+            android:text="ЗАНОВО"/>
+    </LinearLayout>
+</LinearLayout>
