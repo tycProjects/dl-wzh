@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Tic-Tac-Toe Green</string>
+    <string name="widget_description">Крестики-нолики: против бота или вдвоём</string>
+</resources>
