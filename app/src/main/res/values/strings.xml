@@ -55,4 +55,5 @@
     <string name="app_lock_title">Prime Family Locked</string>
     <string name="app_lock_subtitle">Verify with Face or Fingerprint to enter your private family space.</string>
     <string name="app_lock_unlock_button">Unlock with Biometrics</string>
+    <string name="default_web_client_id">YOUR_DEFAULT_WEB_CLIENT_ID</string>
 </resources>
