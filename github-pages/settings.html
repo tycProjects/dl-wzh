@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="card">
+      <h3>Thông số Dự án & Firebase</h3>
+      <p><b>Package Android:</b> com.ultrammo.app</p>
+      <p><b>Firebase Project ID:</b> proxy-b73b2</p>
+      <p><b>Auth Domain:</b> proxy-b73b2.firebaseapp.com</p>
+      <p><b>Database URL:</b> https://proxy-b73b2-default-rtdb.firebaseio.com</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button onclick="toggleTheme()" class="btn btn-primary btn-sm">🌓 Đổi Dark / Light Mode</button>
+        <button onclick="factoryReset()" class="btn btn-danger btn-sm">Khôi phục cài đặt gốc (Reset)</button>
+      </div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("settings", "⚙️ Cài đặt Hệ thống & Cấu hình Firebase");
+    
+    function factoryReset() {
+      confirmDelete("toàn bộ dữ liệu và đưa ứng dụng về mặc định", () => { Store.resetAll(); location.reload(); });
+    }
+    
+  </script>
+</body>
+</html>

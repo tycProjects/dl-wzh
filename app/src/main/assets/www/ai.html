@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Studio - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Công cụ Tạo Nội dung & Prompt (LOCAL - Offline)</h3>
+        <select id="ai-mode">
+          <option value="prompt">Tạo Prompt chuẩn cấu trúc (Role-Task-Context)</option>
+          <option value="ads">Viết kịch bản Quảng cáo AIDA</option>
+          <option value="seo">Tạo dàn ý bài viết chuẩn SEO</option>
+          <option value="summary">Tóm tắt văn bản rút trích ý chính</option>
+        </select>
+        <textarea id="ai-in" rows="5" placeholder="Nhập chủ đề, tên sản phẩm hoặc đoạn văn bản cần tóm tắt..."></textarea>
+        <button onclick="runLocalAI()" class="btn btn-primary" style="width:100%;">⚡ Tạo nội dung ngay</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3>Kết quả đầu ra</h3>
+          <button onclick="saveToNotes()" class="btn btn-outline btn-sm">Lưu vào Ghi chú</button>
+        </div>
+        <textarea id="ai-out" rows="8" readonly placeholder="Kết quả sẽ hiển thị tại đây..."></textarea>
+        <span class="badge badge-api">AI Chat Realtime: Cần cấu hình API Key trong Hệ thống</span>
+      </div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("ai", "🤖 AI Studio & Trợ lý Nội dung");
+    
+    function runLocalAI() {
+      const mode = document.getElementById("ai-mode").value;
+      const txt = document.getElementById("ai-in").value.trim();
+      if (!txt) return showToast("Vui lòng nhập nội dung đầu vào", "error");
+      let out = "";
+      if (mode === "prompt") {
+        out = `[VAI TRÒ]: Chuyên gia Marketing & MMO thực chiến.\n[NHIỆM VỤ]: Xây dựng kế hoạch chi tiết cho chủ đề: "${txt}".\n[YÊU CẦU]: Trình bày theo từng bước hành động cụ thể, có số liệu KPI đo lường và ví dụ thực tế.`;
+      } else if (mode === "ads") {
+        out = `🔥 [ATTENTION] Đừng bỏ lỡ giải pháp đột phá cho ${txt}!\n💡 [INTEREST] Giúp bạn tiết kiệm 70% thời gian và tối ưu hiệu suất ngay hôm nay.\n✅ [DESIRE] Hàng nghìn khách hàng đã áp dụng thành công.\n👉 [ACTION] Nhắn tin hoặc bấm đăng ký ngay để nhận ưu đãi!`;
+      } else if (mode === "seo") {
+        out = `H1: Hướng dẫn toàn tập về ${txt} mới nhất 2026\n  H2: 1. ${txt} là gì? Tại sao quan trọng?\n  H2: 2. Quy trình 5 bước triển khai ${txt} hiệu quả\n  H2: 3. Những sai lầm cần tránh khi làm ${txt}\n  H2: 4. Câu hỏi thường gặp (FAQ)`;
+      } else {
+        const sents = txt.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+        out = "TÓM TẮT Ý CHÍNH:\n- " + sents.slice(0, 3).join("\n- ");
+      }
+      document.getElementById("ai-out").value = out;
+      showToast("Đã xử lý xong!", "success");
+    }
+    function saveToNotes() {
+      const content = document.getElementById("ai-out").value;
+      if (!content) return showToast("Chưa có nội dung để lưu", "error");
+      const notes = Store.get("notes", []);
+      notes.unshift({ id: Date.now(), title: "Nội dung AI Studio", tag: "AI", content, updated: new Date().toISOString().slice(0,10) });
+      Store.set("notes", notes);
+      showToast("Đã lưu vào module Ghi chú!", "success");
+    }
+    
+  </script>
+</body>
+</html>

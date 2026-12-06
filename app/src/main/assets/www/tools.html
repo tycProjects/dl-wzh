@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công cụ tiện ích - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="grid-2">
+      <div class="card">
+        <h3>JSON Formatter / Base64 / URL / Đếm từ</h3>
+        <textarea id="t-in" rows="5" placeholder="Dán chuỗi JSON, văn bản hoặc URL vào đây..."></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <button onclick="toolJSON()" class="btn btn-primary btn-sm">Format JSON</button>
+          <button onclick="toolB64(true)" class="btn btn-outline btn-sm">Base64 Encode</button>
+          <button onclick="toolB64(false)" class="btn btn-outline btn-sm">Base64 Decode</button>
+          <button onclick="toolURL(true)" class="btn btn-outline btn-sm">URL Encode</button>
+          <button onclick="toolCount()" class="btn btn-outline btn-sm">Đếm từ/ký tự</button>
+        </div>
+        <textarea id="t-out" rows="5" readonly placeholder="Kết quả xử lý..."></textarea>
+      </div>
+      <div class="card">
+        <h3>Tạo Mật khẩu / UUID v4 / Quy đổi Tiền tệ</h3>
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <button onclick="genPass()" class="btn btn-success btn-sm">Tạo Mật khẩu mạnh</button>
+          <button onclick="genUUID()" class="btn btn-primary btn-sm">Tạo UUID v4</button>
+          <button onclick="nowTS()" class="btn btn-outline btn-sm">Unix Timestamp</button>
+        </div>
+        <input id="t-gen" readonly placeholder="Mã ngẫu nhiên..." />
+        <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;">
+        <h4>Máy tính quy đổi USD/USDT → VNĐ</h4>
+        <div style="display:flex;gap:8px;">
+          <input id="c-usd" type="number" value="100" placeholder="Số USD" />
+          <input id="c-rate" type="number" value="25400" placeholder="Tỷ giá VNĐ" />
+        </div>
+        <button onclick="calcFX()" class="btn btn-outline btn-sm">Tính quy đổi</button>
+        <p id="c-res" style="margin-top:8px;font-weight:700;color:var(--success);"></p>
+      </div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("tools", "🛠️ Bộ 11 Công cụ Tiện ích Offline");
+    
+    function toolJSON() {
+      try { document.getElementById("t-out").value = JSON.stringify(JSON.parse(document.getElementById("t-in").value), null, 2); showToast("JSON hợp lệ!", "success"); }
+      catch (e) { showToast("Lỗi cú pháp JSON: " + e.message, "error"); }
+    }
+    function toolB64(enc) {
+      const v = document.getElementById("t-in").value;
+      try { document.getElementById("t-out").value = enc ? btoa(unescape(encodeURIComponent(v))) : decodeURIComponent(escape(atob(v))); }
+      catch (e) { showToast("Chuỗi Base64 không hợp lệ", "error"); }
+    }
+    function toolURL(enc) {
+      const v = document.getElementById("t-in").value;
+      document.getElementById("t-out").value = enc ? encodeURIComponent(v) : decodeURIComponent(v);
+    }
+    function toolCount() {
+      const v = document.getElementById("t-in").value.trim();
+      const words = v ? v.split(/\s+/).length : 0;
+      document.getElementById("t-out").value = `Số từ: ${words}\nSố ký tự: ${v.length}\nSố dòng: ${v ? v.split("\n").length : 0}`;
+    }
+    function genPass() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*";
+      let p = ""; for (let i=0;i<16;i++) p += chars[Math.floor(Math.random()*chars.length)];
+      document.getElementById("t-gen").value = p;
+    }
+    function genUUID() {
+      document.getElementById("t-gen").value = crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==="x"?r:(r&0x3|0x8)).toString(16); });
+    }
+    function nowTS() { document.getElementById("t-gen").value = Math.floor(Date.now()/1000) + " (" + new Date().toLocaleString("vi-VN") + ")"; }
+    function calcFX() {
+      const res = Number(document.getElementById("c-usd").value) * Number(document.getElementById("c-rate").value);
+      document.getElementById("c-res").textContent = "Thành tiền: " + fmtVND(res);
+    }
+    
+  </script>
+</body>
+</html>

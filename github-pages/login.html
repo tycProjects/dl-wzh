@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div class="card" style="max-width:420px;width:100%;">
+    <h2 style="margin-bottom:6px;">Đăng nhập ULTRA MMO 2.0</h2>
+    <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:14px;">Hỗ trợ Google Native Android & Tài khoản Email</p>
+    <button onclick="loginGoogle()" class="btn btn-primary" style="width:100%;margin-bottom:12px;">🔵 Đăng nhập với Google (Android Credential Manager)</button>
+    <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;">
+    <form onsubmit="loginEmail(event)">
+      <input id="l-email" type="email" placeholder="Email của bạn" required />
+      <input id="l-pass" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" minlength="6" required />
+      <button type="submit" class="btn btn-success" style="width:100%;">Đăng nhập Email</button>
+    </form>
+    <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:0.85rem;">
+      <a href="register.html" style="color:var(--primary);">Đăng ký tài khoản mới</a>
+      <a href="dashboard.html" style="color:var(--text-muted);">Dùng chế độ Offline →</a>
+    </div>
+  </div>
+  <script src="js/core.js"></script>
+  <script>
+    initTheme();
+    function loginGoogle() {
+      if (window.AndroidNative && window.AndroidNative.signInWithGoogle) {
+        window.AndroidNative.signInWithGoogle();
+      } else {
+        showToast("Nút Google Native hoạt động trên Android APK (MainActivity.kt). Trên Web hãy dùng Email hoặc cấu hình Firebase Web SDK.", "info");
+      }
+    }
+    function loginEmail(e) {
+      e.preventDefault();
+      const email = document.getElementById("l-email").value.trim();
+      AuthManager.setUser({ uid: "local_" + Date.now(), name: email.split("@")[0], email, provider: "email" });
+      showToast("Đăng nhập thành công!", "success");
+      setTimeout(() => location.href = "dashboard.html", 600);
+    }
+  </script>
+</body>
+</html>

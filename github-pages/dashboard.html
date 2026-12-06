@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="grid-4" style="margin-bottom:16px;" id="dash-stats"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Biểu đồ tỷ trọng Thu / Chi / MMO</h3>
+        <div class="chart-bars" id="dash-chart"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Thao tác nhanh & Sao lưu</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <a href="mmo.html" class="btn btn-primary btn-sm">+ Nhiệm vụ MMO</a>
+          <a href="orders.html" class="btn btn-success btn-sm">+ Tạo đơn hàng</a>
+          <a href="finance.html" class="btn btn-outline btn-sm">+ Thu / Chi</a>
+          <button onclick="downloadFile('ultrammo-backup.json', Store.exportAll(), 'application/json')" class="btn btn-outline btn-sm">⬇ Sao lưu JSON</button>
+          <button onclick="AuthManager.syncToCloud()" class="btn btn-outline btn-sm">☁ Đồng bộ Firebase</button>
+        </div>
+        <h4 style="font-size:0.9rem;margin-bottom:6px;color:var(--text-muted);">Hoạt động gần đây</h4>
+        <div id="dash-logs" style="font-size:0.82rem;max-height:130px;overflow-y:auto;"></div>
+      </div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("dashboard", "📊 Dashboard Tổng Quan");
+    
+    const fin = Store.get("finance", []);
+    const thu = fin.filter(x => x.type === "Thu").reduce((s, x) => s + Number(x.amount), 0);
+    const chi = fin.filter(x => x.type === "Chi").reduce((s, x) => s + Number(x.amount), 0);
+    const mmo = Store.get("mmo_tasks", []).filter(x => x.status === "Hoàn thành").reduce((s, x) => s + Number(x.reward), 0);
+    const orders = Store.get("orders", []);
+    document.getElementById("dash-stats").innerHTML = `
+      <div class="stat-card"><div class="stat-label">Tổng Doanh Thu</div><div class="stat-val" style="color:var(--success)">${fmtVND(thu)}</div></div>
+      <div class="stat-card"><div class="stat-label">Lợi Nhuận Ròng</div><div class="stat-val" style="color:var(--primary)">${fmtVND(thu - chi)}</div></div>
+      <div class="stat-card"><div class="stat-label">Thu nhập MMO</div><div class="stat-val">${fmtVND(mmo)}</div></div>
+      <div class="stat-card"><div class="stat-label">Tổng Đơn Hàng</div><div class="stat-val">${orders.length} đơn</div></div>
+    `;
+    const maxVal = Math.max(thu, chi, mmo, 1);
+    const bars = [
+      { lbl: "Tổng Thu", val: thu, col: "var(--success)" },
+      { lbl: "Tổng Chi", val: chi, col: "var(--danger)" },
+      { lbl: "MMO", val: mmo, col: "var(--primary)" },
+      { lbl: "Lợi nhuận", val: Math.max(thu - chi, 0), col: "var(--warning)" }
+    ];
+    document.getElementById("dash-chart").innerHTML = bars.map(b => `
+      <div class="chart-col">
+        <small style="font-size:0.7rem;">${Math.round(b.val/1000)}k</small>
+        <div class="chart-bar" style="height:${Math.max((b.val/maxVal)*100, 6)}%;background:${b.col};"></div>
+        <span class="chart-lbl">${b.lbl}</span>
+      </div>
+    `).join("");
+    document.getElementById("dash-logs").innerHTML = Store.get("logs", []).slice(0, 8).map(l => `<div style="padding:4px 0;border-bottom:1px solid var(--border);"><b>${l.time}:</b> ${l.msg}</div>`).join("");
+    
+  </script>
+</body>
+</html>

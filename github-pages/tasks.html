@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✅ Quản lý Công việc - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Thêm mới dữ liệu</h3>
+        <form onsubmit="addItem(event)">
+          <input id="in-title" type="text" placeholder="Nội dung công việc" required /><input id="in-priority" type="text" placeholder="Ưu tiên (Cao / Trung bình / Thấp)" required /><input id="in-due" type="text" placeholder="Hạn hoàn thành" required />
+          <button type="submit" class="btn btn-primary" style="width:100%;">+ Lưu dữ liệu</button>
+        </form>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <input id="q-search" placeholder="Tìm kiếm & lọc..." oninput="renderTable()" style="flex:1;margin:0;" />
+          <button onclick="exportCSV()" class="btn btn-outline btn-sm">⬇ Xuất CSV</button>
+          
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>TITLE</th><th>PRIORITY</th><th>DUE</th><th>STATUS</th><th>THAO TÁC</th></tr></thead><tbody id="tbl-body"></tbody></table>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("tasks", "✅ Quản lý Công việc");
+    
+    const STORE_KEY = "tasks";
+    const COLS = ['title', 'priority', 'due', 'status'];
+    const FKEYS = ['title', 'priority', 'due'];
+    const DEFAULTS = {'status': 'Chưa xong'};
+    function renderTable() {
+      const q = document.getElementById("q-search").value.toLowerCase();
+      const list = Store.get(STORE_KEY, []).filter(item => JSON.stringify(item).toLowerCase().includes(q));
+      document.getElementById("tbl-body").innerHTML = list.map((item, idx) => {
+        const tds = COLS.map(c => `<td>${typeof item[c] === "number" && ["reward","commission","price","total","amount","budget"].includes(c) ? fmtVND(item[c]) : (item[c] ?? "")}</td>`).join("");
+        return `<tr>${tds}<td>
+          <button onclick="toggleItem(${item.id})" class="btn btn-outline btn-sm">Đổi TT</button>
+          <button onclick="delItem(${item.id})" class="btn btn-danger btn-sm">Xóa</button>
+        </td></tr>`;
+      }).join("");
+    }
+    function addItem(e) {
+      e.preventDefault();
+      const list = Store.get(STORE_KEY, []);
+      const obj = { id: Date.now(), date: new Date().toISOString().slice(0,10), ...DEFAULTS };
+      FKEYS.forEach(k => {
+        const el = document.getElementById("in-" + k);
+        obj[k] = el.type === "number" ? Number(el.value) : el.value.trim();
+        el.value = "";
+      });
+      list.unshift(obj);
+      Store.set(STORE_KEY, list);
+      showToast("Đã thêm dữ liệu thành công!", "success");
+      renderTable();
+    }
+    function toggleItem(id) {
+      const list = Store.get(STORE_KEY, []);
+      const item = list.find(x => x.id === id);
+      if (item) {
+        if ("status" in item) item.status = item.status === "Hoàn thành" ? "Đang làm" : "Hoàn thành";
+        if ("clicks" in item) item.clicks = Number(item.clicks || 0) + 1;
+        Store.set(STORE_KEY, list);
+        showToast("Đã cập nhật trạng thái", "info");
+        renderTable();
+      }
+    }
+    function delItem(id) {
+      confirmDelete("mục #" + id, () => {
+        Store.set(STORE_KEY, Store.get(STORE_KEY, []).filter(x => x.id !== id));
+        renderTable();
+      });
+    }
+    function incClick(i) {
+      const list = Store.get(STORE_KEY, []);
+      if (list[i]) { list[i].clicks = (list[i].clicks || 0) + 1; Store.set(STORE_KEY, list); renderTable(); showToast("Đã ghi nhận +1 click", "success"); }
+    }
+    function exportCSV() {
+      const list = Store.get(STORE_KEY, []);
+      if (!list.length) return showToast("Chưa có dữ liệu để xuất", "error");
+      const keys = Object.keys(list[0]);
+      const csv = [keys.join(","), ...list.map(r => keys.map(k => JSON.stringify(r[k] ?? "")).join(","))].join("\n");
+      downloadFile(STORE_KEY + ".csv", csv, "text/csv;charset=utf-8");
+      showToast("Đã xuất file CSV", "success");
+    }
+    renderTable();
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thông báo - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="card">
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <button onclick="testWebNotif()" class="btn btn-primary btn-sm">Gửi thử thông báo hệ thống</button>
+        <button onclick="clearLogs()" class="btn btn-danger btn-sm">Xóa nhật ký cũ</button>
+      </div>
+      <div id="notif-list"></div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("notifications", "🔔 Trung tâm Thông báo & Nhật ký");
+    
+    function renderN() {
+      const logs = Store.get("logs", []);
+      document.getElementById("notif-list").innerHTML = logs.length ? logs.map(l => `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><b>${l.time}</b> — ${l.msg}</div>`).join("") : "<p>Chưa có thông báo nào.</p>";
+    }
+    function testWebNotif() {
+      showToast("Thông báo thử nghiệm từ ULTRA MMO 2.0!", "success");
+      if ("Notification" in window) Notification.requestPermission().then(p => { if (p === "granted") new Notification("ULTRA MMO 2.0", { body: "Hệ thống thông báo hoạt động tốt!" }); });
+    }
+    function clearLogs() { confirmDelete("toàn bộ nhật ký", () => { Store.set("logs", []); renderN(); }); }
+    renderN();
+    
+  </script>
+</body>
+</html>

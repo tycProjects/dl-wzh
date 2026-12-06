@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div class="card" style="max-width:420px;width:100%;">
+    <h2 style="margin-bottom:6px;">Tạo tài khoản mới</h2>
+    <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:14px;">Project Firebase: proxy-b73b2</p>
+    <form onsubmit="doReg(event)">
+      <input id="r-name" placeholder="Họ và tên hiển thị" required />
+      <input id="r-email" type="email" placeholder="Địa chỉ Email" required />
+      <input id="r-pass" type="password" placeholder="Mật khẩu (>= 6 ký tự)" minlength="6" required />
+      <button type="submit" class="btn btn-primary" style="width:100%;">Đăng ký ngay</button>
+    </form>
+    <p style="margin-top:12px;font-size:0.85rem;"><a href="login.html" style="color:var(--primary);">← Quay lại đăng nhập</a></p>
+  </div>
+  <script src="js/core.js"></script>
+  <script>
+    initTheme();
+    function doReg(e) {
+      e.preventDefault();
+      const name = document.getElementById("r-name").value.trim();
+      const email = document.getElementById("r-email").value.trim();
+      AuthManager.setUser({ uid: "usr_" + Date.now(), name, email, provider: "register" });
+      showToast("Tạo tài khoản thành công!", "success");
+      setTimeout(() => location.href = "dashboard.html", 600);
+    }
+  </script>
+</body>
+</html>

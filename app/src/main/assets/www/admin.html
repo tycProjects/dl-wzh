@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị Admin - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="card">
+      <h3>Bật / Tắt hiển thị 20 Module</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Tùy chỉnh các module hiển thị trên thanh điều hướng.</p>
+      <div id="mod-toggles" class="grid-4"></div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("admin", "🛡️ Quản trị Hệ thống & Phân quyền");
+    
+    const disabled = Store.get("disabled_modules", []);
+    document.getElementById("mod-toggles").innerHTML = MODULES_META.map(m => `
+      <label style="display:flex;align-items:center;gap:6px;padding:8px;border:1px solid var(--border);border-radius:8px;cursor:pointer;">
+        <input type="checkbox" ${!disabled.includes(m.id) ? "checked" : ""} onchange="toggleMod('${m.id}', this.checked)" style="width:auto;margin:0;" />
+        <span>${m.icon} ${m.name}</span>
+      </label>
+    `).join("");
+    function toggleMod(id, enabled) {
+      let dis = Store.get("disabled_modules", []);
+      dis = enabled ? dis.filter(x => x !== id) : [...new Set([...dis, id])];
+      Store.set("disabled_modules", dis);
+      showToast("Đã cập nhật cấu hình module (Tải lại trang để áp dụng menu)", "success");
+    }
+    
+  </script>
+</body>
+</html>

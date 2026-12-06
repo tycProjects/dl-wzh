@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ & Tài khoản - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="grid-2">
+      <div class="card">
+        <h3>Thông tin phiên đăng nhập</h3>
+        <div id="acc-info" style="margin:10px 0;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="login.html" class="btn btn-primary btn-sm">Đổi tài khoản / Đăng nhập</a>
+          <button onclick="AuthManager.logout()" class="btn btn-outline btn-sm">Đăng xuất</button>
+          <button onclick="deleteAccount()" class="btn btn-danger btn-sm">Xóa tài khoản & Dữ liệu</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sao lưu & Khôi phục dữ liệu (JSON)</h3>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Xuất toàn bộ dữ liệu 20 module ra file JSON hoặc khôi phục từ bản sao lưu.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button onclick="downloadFile('ultrammo-backup.json', Store.exportAll(), 'application/json')" class="btn btn-success btn-sm">⬇ Tải file Backup JSON</button>
+          <button onclick="AuthManager.syncToCloud()" class="btn btn-primary btn-sm">☁ Đồng bộ Firebase RTDB</button>
+        </div>
+        <input type="file" accept=".json" onchange="restoreFile(event)" />
+      </div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("account", "👤 Hồ sơ, Sao lưu & Đồng bộ");
+    
+    const u = AuthManager.getUser();
+    document.getElementById("acc-info").innerHTML = u
+      ? `<p><b>Tên:</b> ${u.name}</p><p><b>Email:</b> ${u.email}</p><p><b>Phương thức:</b> ${u.provider}</p>`
+      : `<p>Đang sử dụng chế độ <b>Khách (Local Offline)</b>. Dữ liệu được lưu an toàn trên thiết bị.</p>`;
+    function restoreFile(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { try { Store.importAll(r.result); showToast("Khôi phục dữ liệu thành công!", "success"); } catch (err) { showToast("File JSON không hợp lệ", "error"); } };
+      r.readAsText(file);
+    }
+    function deleteAccount() {
+      confirmDelete("VĨNH VIỄN tài khoản và toàn bộ dữ liệu", () => { Store.resetAll(); location.href = "index.html"; });
+    }
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 Modules & 210 Tính năng - ULTRA MMO 2.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    
+    <div class="card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <input id="f-q" placeholder="Tìm tính năng (JSON, QR, SEO, Backup, Affiliate...)" oninput="renderF()" style="flex:1;min-width:200px;margin:0;" />
+        <select id="f-m" onchange="renderF()" style="width:auto;margin:0;">
+          <option value="">Tất cả nhóm (210)</option>
+          <option value="LOCAL">LOCAL (Chạy Offline)</option>
+          <option value="FIREBASE">FIREBASE (Cloud/Auth)</option>
+          <option value="API">API/BACKEND (Cần cấu hình)</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Mã</th><th>Module</th><th>Tên tính năng</th><th>Nhóm</th><th>Trạng thái</th></tr></thead><tbody id="f-list"></tbody></table>
+      </div>
+    </div>
+    
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/features.js"></script>
+  <script>
+    renderShell("modules", "🧩 Danh mục 20 Module (210 Tính năng)");
+    
+    function renderF() {
+      const q = document.getElementById("f-q").value.toLowerCase();
+      const m = document.getElementById("f-m").value;
+      const rows = ALL_FEATURES.filter(x => (!m || x.mode === m) && (x.name.toLowerCase().includes(q) || x.modName.toLowerCase().includes(q)));
+      document.getElementById("f-list").innerHTML = rows.map(r => `
+        <tr><td><b>${r.id}</b></td><td><a href="${r.mod}.html" style="color:var(--primary);text-decoration:none;">${r.modName}</a></td><td>${r.name}</td><td><span class="badge badge-${r.mode.toLowerCase()}">${r.mode}</span></td><td>${r.status}</td></tr>
+      `).join("");
+    }
+    renderF();
+    
+  </script>
+</body>
+</html>
