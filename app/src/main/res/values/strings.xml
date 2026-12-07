@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">ForgeAPK</string>
+    <string name="nav_zip_to_apk">ZIP ke APK</string>
+    <string name="nav_web_builder">Web</string>
+    <string name="nav_ai_studio">AI Studio</string>
+    <string name="nav_vault">Riwayat</string>
+    <string name="studio_subtitle">Build ZIP Mentah, Web ke APK &amp; Web ke ZIP</string>
+
+    <string name="ai_hero_title">AI Pembuat &amp; Editor APK</string>
+    <string name="ai_hero_desc">Buat APK langsung dari referensi teks atau unggah ZIP / source code untuk diperbaiki AI.</string>
+    <string name="btn_open_apk">Buka / Pasang</string>
+    <string name="btn_ai_generate_apk">Generate &amp; Build APK</string>
+    <string name="btn_ai_modify_files">Terapkan Edit AI</string>
+    <string name="btn_upload_source_file">Unggah File Kode</string>
+    <string name="btn_rebuild_workspace_apk">Build ke APK</string>
+    <string name="btn_export_workspace_zip">Ekspor ZIP</string>
+
+    <string name="zip_hero_title">ZIP Mentah ke APK</string>
+    <string name="zip_hero_desc">Ubah ZIP HTML5, raw APK bundle, atau proyek Android menjadi APK bertanda tangan v1+v2.</string>
+    <string name="btn_pick_zip">Pilih File ZIP</string>
+    <string name="btn_build_apk">Build &amp; Sign APK</string>
+    <string name="btn_export_gradle_zip">Ekspor Gradle ZIP</string>
+    <string name="btn_create_sample_web_zip">Template Web ZIP</string>
+
+    <string name="web_hero_title">Web ke APK &amp; ZIP</string>
+    <string name="web_hero_desc">Konversi URL situs menjadi APK mandiri, proyek Android Studio, atau arsip web offline.</string>
+    <string name="mode_web_to_apk">Web → APK</string>
+    <string name="mode_web_to_gradle_zip">Web → Gradle</string>
+    <string name="mode_web_to_offline_zip">Web → Offline</string>
+    <string name="btn_preview_web">Pratinjau Web</string>
+    <string name="btn_pick_icon">Pilih Ikon</string>
+    <string name="btn_reset_icon">Ikon Default</string>
+
+    <string name="vault_title">Riwayat Output &amp; Keystore</string>
+    <string name="vault_empty_title">Belum Ada File Output</string>
+    <string name="vault_empty_desc">APK atau ZIP yang selesai dibangun akan tersimpan di sini beserta hash SHA-256 dan isi arsipnya.</string>
+    <string name="btn_save_as">Simpan Ke</string>
+    <string name="btn_share">Bagikan</string>
+    <string name="btn_inspect">Isi File</string>
+    <string name="btn_delete">Hapus</string>
+
+    <string name="label_app_name">Nama Aplikasi</string>
+    <string name="label_package_name">Package ID</string>
+    <string name="label_version_name">Versi</string>
+    <string name="label_version_code">Kode Versi</string>
+    <string name="label_target_url">URL Situs Web</string>
+    <string name="label_build_console">Konsol Build</string>
+    <string name="label_keystore_card">Keystore Penandatangan RSA-2048</string>
+    <string name="btn_rotate_key">Buat Ulang Kunci</string>
+
+    <string name="cd_hero_banner">Ilustrasi ForgeAPK Studio</string>
+    <string name="cd_app_icon_preview">Pratinjau ikon aplikasi</string>
+    <string name="cd_close">Tutup</string>
+    <string name="cd_theme_studio">Tema &amp; Optimasi Sistem</string>
+    <string name="title_theme_studio">Tema &amp; Optimasi Sistem</string>
+    <string name="btn_optimize_memory">Optimalkan Memori</string>
+    <string name="btn_preview_apk">Preview APK</string>
+    <string name="label_prebuild_preview">Pratinjau APK Sebelum Build</string>
+    <string name="title_ai_code_audit">Deteksi Error AI</string>
+    <string name="btn_scan_code_ai">Cek Error AI</string>
+    <string name="btn_autofix_code_ai">Perbaiki Otomatis dengan AI</string>
+</resources>
