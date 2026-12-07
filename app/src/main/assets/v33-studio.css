@@ -1,0 +1,105 @@
+/* REVOX STUDIOS V33 — global look, tool skins, secret room */
+/* ===== global look ===== */
+body{background-image:radial-gradient(900px 500px at 85% -10%,rgba(118,232,255,.10),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(155,112,255,.12),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(255,140,90,.08),transparent 60%)}
+.nx17-welcome{position:relative;border:1px solid transparent!important;background:linear-gradient(160deg,rgba(18,24,48,.92),rgba(10,14,30,.92)) padding-box,linear-gradient(135deg,rgba(118,232,255,.6),rgba(155,112,255,.45),rgba(255,160,90,.5)) border-box!important;box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 40px rgba(118,232,255,.08)}
+.nx17-metric,.nx17-launch-grid>button,.nx17-build-grid article,.nx17-project-row{border:1px solid rgba(127,163,255,.18)!important;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border-radius:20px!important;transition:transform .2s,box-shadow .2s,border-color .2s}
+.nx17-metric b{background:linear-gradient(135deg,#fff,#9fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(hover:hover){.nx17-launch-grid>button:hover,.nx17-metric:hover{transform:translateY(-3px);border-color:rgba(118,232,255,.5)!important;box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 24px rgba(118,232,255,.12)}}
+.nx17-launch-grid>button:active{transform:scale(.97)}
+.nx17-primary{background:linear-gradient(135deg,#ffb86b,#ff7f6b)!important;color:#1d0d06!important;border:0!important;border-radius:16px!important;font-weight:800;box-shadow:0 8px 24px rgba(255,140,90,.32)}
+.nx17-secondary{border-radius:16px!important;border:1px solid rgba(118,232,255,.4)!important;background:rgba(118,232,255,.08)!important}
+.nx17-page-head h1{background:linear-gradient(135deg,#fff 30%,#9fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bottomnav.nx31-nav{border-color:rgba(118,232,255,.28);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 28px rgba(118,232,255,.1),inset 0 1px rgba(255,255,255,.1)}
+.bottomnav.nx31-nav button.active::after{content:"";position:absolute;bottom:3px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:3px;background:linear-gradient(90deg,#76e8ff,#9b8cff);box-shadow:0 0 10px #76e8ff}
+.nx17-logo{box-shadow:0 0 22px rgba(255,160,90,.4)}
+html.nx33-master .nx17-brand b{background:linear-gradient(90deg,#ffe29a,#ffb347,#fff0b8,#ffb347);background-size:200% 100%;animation:nx33gold 3s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+@keyframes nx33gold{to{background-position:200% 0}}
+/* ===== home hub ===== */
+.nx33-home{display:grid;gap:12px;margin:14px 0}
+.nx33-secret-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;cursor:pointer;border:1px solid rgba(255,200,87,.4);background:radial-gradient(120% 160% at 100% 0,rgba(255,200,87,.18),transparent 55%),rgba(255,255,255,.04);color:#fff4d6}
+.nx33-secret-card>div{flex:1;min-width:0}.nx33-secret-card small{display:block;font-size:11px;color:#d9bf7c}.nx33-secret-card b{display:block;font-size:16px;margin:2px 0 8px}
+.nx33-enter{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;color:#2a1900;background:linear-gradient(180deg,#ffe29a,#d99a2b);box-shadow:inset 0 1px #fff8,0 6px 16px rgba(255,190,60,.3)}
+.nx33-sec-head{display:flex;align-items:center;justify-content:space-between}.nx33-sec-head b{font-size:15px}
+.nx33-sec-head button{border:0;background:none;color:#76e8ff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.nx33-empty{margin:0;padding:14px;border:1px dashed rgba(127,163,255,.25);border-radius:16px;color:#8c98b8;font-size:13px}
+/* ===== emblem / bars / toast ===== */
+.nx33-emblem{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#2a1900;background:conic-gradient(from 0deg,#ffe29a,#d99a2b,#fff0b8,#d99a2b,#ffe29a);box-shadow:0 0 30px rgba(255,200,87,.45);animation:nx33spin 9s linear infinite}
+.nx33-emblem.sm{flex-basis:46px;height:46px;font-size:20px}
+@keyframes nx33spin{to{filter:hue-rotate(25deg);transform:rotate(360deg)}}
+.nx33-bar{height:9px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.nx33-bar.thin{height:6px}
+.nx33-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd36e,#ff9d5c);box-shadow:0 0 12px rgba(255,200,87,.6);transition:width .6s}
+.nx33-toast{position:fixed;z-index:200;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:12px 18px;border-radius:16px;font-weight:800;font-size:14px;color:#2a1900;background:linear-gradient(180deg,#ffe29a,#e0a338);box-shadow:0 12px 34px rgba(0,0,0,.5);animation:nx33in .35s}
+.nx33-toast.out{opacity:0;transition:opacity .5s}
+@keyframes nx33in{from{opacity:0;transform:translate(-50%,-14px)}}
+/* ===== secret room ===== */
+.nx33-vault{display:grid;gap:14px}
+.nx33-v-hero{display:flex;align-items:center;gap:16px;padding:16px;border-radius:22px;border:1px solid rgba(255,200,87,.35);background:radial-gradient(120% 140% at 0 0,rgba(255,200,87,.2),transparent 60%),rgba(255,255,255,.03)}
+.nx33-v-hero small{display:block;color:#d9bf7c;font-size:11px}.nx33-v-hero b{display:block;font-size:24px;color:#ffe9b0}.nx33-v-hero span{font-size:12.5px;color:#b9a574}
+.nx33-key{display:flex;gap:10px;align-items:stretch}.nx33-key .field{flex:1;min-width:0;margin:0;text-align:center;letter-spacing:2px;font-family:ui-monospace,monospace;border-radius:14px}
+.nx33-key.shake{animation:nx33shake .4s}
+@keyframes nx33shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.nx33-list{display:grid;gap:10px}
+.nx33-sec{display:flex;align-items:flex-start;gap:12px;padding:13px;border-radius:18px;border:1px solid rgba(127,163,255,.18);background:rgba(255,255,255,.035)}
+.nx33-sec>div{flex:1;min-width:0}.nx33-sec b{display:block;font-size:15px}.nx33-sec small{display:block;margin-top:3px;font-size:12.5px;line-height:1.7;color:#8c98b8}
+.nx33-sec strong{font-size:11px;color:#8c98b8;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.07)}
+.nx33-lock{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.06)}
+.nx33-sec.open{border-color:rgba(255,200,87,.5);background:linear-gradient(160deg,rgba(255,200,87,.14),transparent 70%)}
+.nx33-sec.open .nx33-lock{color:#2a1900;background:linear-gradient(180deg,#ffe29a,#d99a2b)}.nx33-sec.open strong{color:#2a1900;background:#ffd36e}.nx33-sec.open small{font-family:ui-monospace,monospace;color:#e6cd8a}
+.nx33-sec.fresh{animation:nx33pop .8s}
+@keyframes nx33pop{0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(255,200,87,.7)}60%{transform:scale(1.03);box-shadow:0 0 0 18px rgba(255,200,87,0)}}
+.nx33-hint{margin-top:8px!important}.nx33-hint-txt{margin:8px 0 0;font-size:12.5px;color:#ffd36e}
+/* ===== tool header banner ===== */
+#modal[data-tool] .modal{border-top:3px solid var(--tc,#76e8ff);box-shadow:0 -1px 40px color-mix(in srgb,var(--tc,#76e8ff) 18%,transparent)}
+.nx33-banner{display:flex;align-items:center;gap:13px;padding:13px;margin-bottom:14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--tc,#76e8ff) 35%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--tc,#76e8ff) 16%,transparent),transparent 70%)}
+.nx33-b-ico{flex:0 0 46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;color:var(--tc,#76e8ff);background:color-mix(in srgb,var(--tc,#76e8ff) 18%,transparent);border:1px solid color-mix(in srgb,var(--tc,#76e8ff) 40%,transparent)}
+.nx33-banner div{flex:1;min-width:0}.nx33-banner b{display:block;font-size:15px}.nx33-banner small{display:block;font-size:12px;line-height:1.5;color:#9aa6c6;margin-top:2px}
+.nx33-banner em{font-style:normal;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;color:var(--tc,#76e8ff);background:color-mix(in srgb,var(--tc,#76e8ff) 14%,transparent)}
+/* ===== skin colours ===== */
+#modal[data-skin=terminal]{--tc:#5dff9a}#modal[data-skin=neon]{--tc:#5ee1ff}#modal[data-skin=arcade]{--tc:#ff6fae}#modal[data-skin=soft]{--tc:#ffb86b}
+#modal[data-skin=round]{--tc:#b49bff}#modal[data-skin=shield]{--tc:#4dffb8}#modal[data-skin=scan]{--tc:#ffd36e}#modal[data-skin=file]{--tc:#9bb8ff}
+#modal[data-skin=orb]{--tc:#7ee8ff}#modal[data-skin=vault]{--tc:#ffc857}#modal[data-skin=palette]{--tc:#ff8fe0}#modal[data-skin=learn]{--tc:#6fd0ff}
+/* ===== skin buttons (each tool family has its own shape) ===== */
+html body #modal[data-skin] #modalBody button:is(.action,.primary,.danger,.small,.textbtn,.ff-btn,.primary-v23){--b:var(--tc);position:relative!important;min-height:46px!important;padding:10px 18px!important;font:inherit!important;font-weight:800!important;cursor:pointer!important;color:#eaf2ff!important;overflow:hidden!important;transition:transform .15s,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent!important}
+html body #modal[data-skin] #modalBody button.danger{--b:#ff6b7a}
+html body #modal[data-skin] #modalBody button:is(.action,.primary,.danger,.small,.textbtn):active{transform:scale(.96)!important}
+/* terminal */
+html body #modal[data-skin=terminal] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:1px solid var(--b)!important;border-radius:4px!important;background:rgba(0,0,0,.5)!important;color:var(--b)!important;font-family:ui-monospace,Menlo,monospace!important;letter-spacing:.5px!important}
+html body #modal[data-skin=terminal] #modalBody button:is(.action,.primary,.danger,.small,.textbtn)::before{content:"› ";opacity:.8!important}
+html body #modal[data-skin=terminal] #modalBody button:is(.action,.primary,.danger,.small,.textbtn)::after{content:"▌";margin-inline-start:6px!important;animation:nx33blink 1s steps(2) infinite!important}
+@keyframes nx33blink{50%{opacity:0}}
+/* neon pill */
+html body #modal[data-skin=neon] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:1px solid var(--b)!important;border-radius:999px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--b) 22%,transparent),rgba(155,112,255,.18))!important;box-shadow:0 0 18px color-mix(in srgb,var(--b) 35%,transparent),inset 0 0 12px color-mix(in srgb,var(--b) 14%,transparent)!important;text-shadow:0 0 10px var(--b)!important}
+/* arcade chunky */
+html body #modal[data-skin=arcade] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:0!important;border-radius:15px!important;background:var(--b)!important;color:#2a0716!important;border-bottom:5px solid color-mix(in srgb,var(--b) 50%,#000)!important;box-shadow:0 5px 0 rgba(0,0,0,.35)!important;letter-spacing:.5px!important}
+html body #modal[data-skin=arcade] #modalBody button:is(.action,.primary,.danger,.small,.textbtn):active{transform:translateY(4px)!important;border-bottom-width:1px!important;box-shadow:none!important}
+html body #modal[data-skin=arcade] #modalBody button:is(.action,.primary,.small)::before{content:"▶ "}
+/* soft */
+html body #modal[data-skin=soft] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:1px solid color-mix(in srgb,var(--b) 45%,transparent)!important;border-radius:18px!important;background:color-mix(in srgb,var(--b) 14%,transparent)!important;border-inline-start:5px solid var(--b)!important}
+/* round */
+html body #modal[data-skin=round] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:0!important;border-radius:999px!important;background:radial-gradient(120% 160% at 30% 0,color-mix(in srgb,var(--b) 70%,#fff),var(--b))!important;color:#150b30!important;box-shadow:0 8px 22px color-mix(in srgb,var(--b) 40%,transparent)!important}
+html body #modal[data-skin=round] #modalBody button:is(.action,.primary,.small)::before{content:"● ";font-size:.7em!important;vertical-align:middle!important}
+/* shield */
+html body #modal[data-skin=shield] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:0!important;border-radius:0!important;padding:12px 26px!important;color:#03140d!important;background:linear-gradient(180deg,var(--b),color-mix(in srgb,var(--b) 60%,#000))!important;clip-path:polygon(9% 0,91% 0,100% 28%,100% 72%,91% 100%,9% 100%,0 72%,0 28%)!important}
+html body #modal[data-skin=shield] #modalBody button.danger{color:#2a050a!important}
+html body #modal[data-skin=shield] #modalBody button:is(.action,.primary,.small)::before{content:"⬡ "}
+/* scan */
+html body #modal[data-skin=scan] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:1.5px dashed var(--b)!important;border-radius:12px!important;background:color-mix(in srgb,var(--b) 8%,transparent)!important;color:var(--b)!important}
+html body #modal[data-skin=scan] #modalBody button:is(.action,.primary,.danger,.small,.textbtn)::after{content:"";position:absolute!important;inset:0 auto 0 -40%!important;width:30%!important;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--b) 35%,transparent),transparent)!important;animation:nx33scan 2.6s linear infinite!important}
+@keyframes nx33scan{to{left:140%}}
+/* file tab */
+html body #modal[data-skin=file] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:1px solid color-mix(in srgb,var(--b) 40%,transparent)!important;border-top:4px solid var(--b)!important;border-radius:14px 14px 5px 5px!important;background:color-mix(in srgb,var(--b) 10%,rgba(255,255,255,.03))!important}
+html body #modal[data-skin=file] #modalBody button:is(.action,.primary,.small)::before{content:"▤ ";color:var(--b)!important}
+/* orb glass */
+html body #modal[data-skin=orb] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:1px solid color-mix(in srgb,var(--b) 50%,transparent)!important;border-radius:24px!important;background:radial-gradient(130% 160% at 50% 0,color-mix(in srgb,var(--b) 30%,transparent),rgba(10,16,34,.6))!important;box-shadow:inset 0 1px rgba(255,255,255,.25),0 0 22px color-mix(in srgb,var(--b) 25%,transparent)!important;}
+html body #modal[data-skin=orb] #modalBody button:is(.action,.primary,.small)::before{content:"◉ "}
+/* vault gold */
+html body #modal[data-skin=vault] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:1px solid #fff3c4!important;border-radius:14px!important;color:#2a1900!important;background:linear-gradient(180deg,#ffe29a,#c8861b)!important;box-shadow:inset 0 1px #fff9,0 8px 20px rgba(255,190,60,.3)!important;text-shadow:0 1px #fff6!important}
+html body #modal[data-skin=vault] #modalBody button:is(.action,.primary,.danger,.small,.textbtn) span::before{content:"🔑 "}
+/* palette rainbow border */
+html body #modal[data-skin=palette] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:2px solid transparent!important;border-radius:14px!important;background:linear-gradient(#0e1428,#0e1428) padding-box,linear-gradient(90deg,#ff8fe0,#7ee8ff,#ffd36e,#ff8fe0) border-box!important;background-size:auto,300% 100%!important;animation:nx33rb 5s linear infinite!important}
+@keyframes nx33rb{to{background-position:0 0,300% 0}}
+/* learn */
+html body #modal[data-skin=learn] #modalBody button:is(.action,.primary,.danger,.small,.textbtn){border:0!important;border-radius:12px!important;border-inline-start:6px solid var(--b)!important;background:color-mix(in srgb,var(--b) 16%,rgba(255,255,255,.04))!important}
+html body #modal[data-skin=learn] #modalBody button:is(.action,.primary,.small)::before{content:"◆ ";color:var(--b)!important}
+.light html body #modal[data-skin] #modalBody button:is(.action,.primary,.small,.textbtn){color:#14203a!important}
+@media(prefers-reduced-motion:reduce){html body #modal[data-skin] #modalBody button::after,.nx33-emblem,html body #modal[data-skin=palette] #modalBody button,html.nx33-master .nx17-brand b{animation:none!important}}
