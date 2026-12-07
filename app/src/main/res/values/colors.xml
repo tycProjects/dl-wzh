@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_bg">#FFF2F3F7</color>
+    <color name="ink">#FF111827</color>
+    <color name="ink_soft">#FF6B7280</color>
+    <color name="accent">#FF4D7CFE</color>
+    <color name="heart_pink">#FFFF4D8D</color>
+    <color name="heart_red">#FFE53935</color>
+    <color name="glass_fill">#D9FFFFFF</color>
+    <color name="glass_stroke">#80FFFFFF</color>
+    <color name="card_fill">#FFFFFFFF</color>
+</resources>
