@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Tic-Tac-Toe Green</string>
+    <string name="widget_description">Крестики-нолики: против бота или вдвоём</string>
+    <string name="egg_widget_description">Яйцо скучает, если его долго не гладить</string>
+    <string name="flip_widget_description">Flip Water Challenge — подбрось бутылку</string>
+</resources>
