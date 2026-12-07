@@ -1,0 +1,27 @@
+/* NEXUS CYBER LAB V20.0 — offline defensive learning only */
+(function(){
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const get = (k,d=[]) => { try { return JSON.parse(localStorage.getItem('nx2_'+k)) ?? d; } catch { return d; } };
+  const set = (k,v) => { try { localStorage.setItem('nx2_'+k,JSON.stringify(v)); return true; } catch { return false; } };
+  function lab(){
+    if(typeof window.modal!=='function') return;
+    window.modal('NEXUS CYBER LAB — Offline Academy',`
+      <div class="nxcy-banner"><b>OFFLINE LEARNING MODE</b><p>All exercises run locally on this device. No target is contacted, no remote API is called, and no payload is executed.</p></div>
+      <div class="nxcy-tabs"><button class="action selected" data-cy-tab="xss">XSS Learning</button><button class="action" data-cy-tab="sql">SQL Learning</button><button class="action" data-cy-tab="api">API Basics</button><button class="action" data-cy-tab="headers">Security Headers</button></div>
+      <section data-cy-panel="xss"><div class="toolbox"><h3>XSS — Safe output encoding demo</h3><p>Enter ordinary sample text. The safe renderer treats it as text, not executable HTML.</p><input class="field" id="nxcy-xss-input" maxlength="500" placeholder="Type sample text"><button class="action" id="nxcy-xss-run">Render safely</button><div class="reportbox" id="nxcy-xss-output">Your text will appear here as plain text.</div><p class="hint">The demonstration uses textContent. No script or HTML payload is executed.</p></div></section>
+      <section data-cy-panel="sql" hidden><div class="toolbox"><h3>SQL Injection — Parameterization lesson</h3><p>Enter a sample value to compare unsafe concatenation with a parameterized query.</p><input class="field" id="nxcy-sql-input" maxlength="200" placeholder="sample value"><button class="action" id="nxcy-sql-run">Explain query</button><div class="reportbox" id="nxcy-sql-output">No database is connected. This is an educational illustration.</div></div></section>
+      <section data-cy-panel="api" hidden><div class="toolbox"><h3>API Security Fundamentals</h3><div class="nxcy-row"><b>Authentication</b><span class="nxcy-pill">Verify identity</span></div><div class="nxcy-row"><b>Authorization</b><span class="nxcy-pill">Check access</span></div><div class="nxcy-row"><b>Input validation</b><span class="nxcy-pill">Validate input</span></div><div class="nxcy-row"><b>Rate limiting</b><span class="nxcy-pill">Limit abuse</span></div><div class="nxcy-row"><b>Data minimization</b><span class="nxcy-pill">Keep only needed data</span></div><p class="hint">Conceptual lesson only. No server or database is connected.</p></div></section>
+      <section data-cy-panel="headers" hidden><div class="toolbox"><h3>HTTP Security Headers — Study Cards</h3><p><b>Content-Security-Policy:</b> restricts where scripts and other resources may load from.</p><p><b>Strict-Transport-Security:</b> tells browsers to prefer HTTPS for a site.</p><p><b>X-Content-Type-Options:</b> helps prevent MIME-type sniffing.</p><p><b>Referrer-Policy:</b> controls referrer information sent with navigation.</p><p><b>Permissions-Policy:</b> limits browser features available to a page.</p><p><b>Frame protections:</b> use CSP frame-ancestors to control embedding.</p></div></section>
+      <div class="toolbox"><h3>Local Lab Notes</h3><p id="nxcy-report-count">${get('cyberLabNotes',[]).length} saved notes</p><input class="field" id="nxcy-note" maxlength="300" placeholder="Save a short learning note"><button class="action" id="nxcy-note-save">Save note</button><button class="action" id="nxcy-export">Copy notes as JSON</button><div class="hint" id="nxcy-export-status" aria-live="polite"></div></div>
+    `,'NEXUS CYBER LAB · OFFLINE');
+    document.querySelectorAll('[data-cy-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cy-tab]').forEach(x=>x.classList.toggle('selected',x===b));document.querySelectorAll('[data-cy-panel]').forEach(p=>p.hidden=p.dataset.cyPanel!==b.dataset.cyTab)});
+    $('#nxcy-xss-run').onclick=()=>{$('#nxcy-xss-output').textContent=$('#nxcy-xss-input').value;};
+    $('#nxcy-sql-run').onclick=()=>{const v=$('#nxcy-sql-input').value;$('#nxcy-sql-output').textContent='Unsafe pattern (do not use): SELECT * FROM users WHERE name = "'+v.replace(/[\r\n]/g,' ')+'"\n\nSafe pattern: SELECT * FROM users WHERE name = ?\nParameter value is supplied separately: '+JSON.stringify(v)+'\n\nNo SQL is executed.';};
+    $('#nxcy-note-save').onclick=()=>{const value=$('#nxcy-note').value.trim();if(!value){$('#nxcy-export-status').textContent='Write a note first.';return;}const notes=get('cyberLabNotes',[]);notes.unshift({date:new Date().toISOString(),text:value});set('cyberLabNotes',notes.slice(0,50));$('#nxcy-note').value='';$('#nxcy-report-count').textContent=Math.min(notes.length+1,50)+' saved notes';$('#nxcy-export-status').textContent='Saved on this device.';};
+    $('#nxcy-export').onclick=async()=>{const data=JSON.stringify(get('cyberLabNotes',[]),null,2);let ok=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data);ok=true;}}catch{}$('#nxcy-export-status').textContent=ok?'JSON notes copied.':'Clipboard unavailable on this device.';};
+  }
+  window.modules=window.modules||{};window.modules.cyber=lab;
+  document.querySelectorAll('.module[data-module="cyber"]').forEach(el=>el.onclick=lab);
+})();
