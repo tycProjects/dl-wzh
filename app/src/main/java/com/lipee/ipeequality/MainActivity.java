@@ -23,6 +23,7 @@ import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import android.graphics.drawable.GradientDrawable;
 
 public class MainActivity extends Activity {
     private final int PICK_IMAGE=10, PICK_VIDEO=11, CREATE_IMAGE=12, CREATE_VIDEO_NOTE=13;
