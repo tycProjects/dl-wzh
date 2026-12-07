@@ -1,0 +1,79 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="8dp"
+    android:background="@drawable/widget_bg">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FLIP BOTTLE CHALLENGE"
+        android:textColor="#A8D9B0"
+        android:textSize="7sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:letterSpacing="0.05" />
+
+    <ImageView
+        android:id="@+id/flip_bottle"
+        android:layout_width="42dp"
+        android:layout_height="47dp"
+        android:layout_marginTop="2dp"
+        android:src="@drawable/flip_bottle"
+        android:scaleType="fitCenter"
+        android:contentDescription="Бутылка с водой" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="3dp"
+        android:background="#526C58"
+        android:text="" />
+
+    <TextView
+        android:id="@+id/flip_phrase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="БУТЫЛКА, НЕ ПОДВЕДИ"
+        android:textColor="#F0F5E9"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/flip_score"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:text="СЕРИЯ 0 • РЕКОРД 0"
+        android:textColor="#C5D8C6"
+        android:textSize="7sp"
+        android:textStyle="bold"
+        android:gravity="center" />
+
+    <TextView
+        android:id="@+id/flip_attempts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ПОПЫТКИ: 0"
+        android:textColor="#91B89A"
+        android:textSize="6sp"
+        android:gravity="center" />
+
+    <TextView
+        android:id="@+id/flip_button"
+        android:layout_width="match_parent"
+        android:layout_height="24dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/action_bg"
+        android:gravity="center"
+        android:text="ПЕРЕВЕРНУТЬ!"
+        android:textColor="#203526"
+        android:textSize="8sp"
+        android:textStyle="bold" />
+</LinearLayout>
