@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LatiKey</string>
+    <string name="subtype_es">Español (Latinoamérica)</string>
+    <string name="tagline">Un teclado latino. Una experiencia diferente.</string>
+
+    <string name="section_setup">Activación</string>
+    <string name="step_enable_title">Activar LatiKey</string>
+    <string name="step_enable_sub">Habilítalo en los ajustes de teclados</string>
+    <string name="step_select_title">Usar LatiKey</string>
+    <string name="step_select_sub">Elígelo como tu teclado actual</string>
+    <string name="status_enabled">Activado</string>
+    <string name="status_selected">En uso</string>
+
+    <string name="section_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+
+    <string name="section_style">Estilo</string>
+    <string name="style_solid">Sólido</string>
+    <string name="style_glass">Cristal líquido</string>
+    <string name="style_note">Cristal líquido usa transparencia y, en Android 12 o superior, desenfoque real del fondo.</string>
+
+    <string name="section_height">Altura de las teclas</string>
+    <string name="height_compact">Compacta</string>
+    <string name="height_normal">Normal</string>
+    <string name="height_tall">Alta</string>
+
+    <string name="section_options">Opciones</string>
+    <string name="option_haptics">Vibrar al pulsar</string>
+    <string name="option_haptics_sub">Una vibración suave en cada tecla</string>
+    <string name="option_suggestions">Sugerencias</string>
+    <string name="option_suggestions_sub">Barra de palabras sobre el teclado</string>
+
+    <string name="section_try">Pruébalo</string>
+    <string name="try_hint">Toca aquí y escribe para probar el teclado</string>
+
+    <string name="tip_switch">Mantén pulsada la barra espaciadora para cambiar de teclado.</string>
+    <string name="privacy_note">LatiKey no tiene permiso de internet: lo que escribes nunca sale de tu teléfono.</string>
+</resources>
