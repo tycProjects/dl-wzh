@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAYRO TV | Live TV, Movies &amp; Sports</title>
+<meta name="theme-color" content="#070B14">
+<meta name="description" content="TAYRO TV - Tunisian and world TV channels, movies, series, actors and trailers.">
+<link rel="icon" href="img/tayrotv-logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/tayrotv-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div>
+
+<header class="top" id="top">
+  <a class="logo" href="#home" aria-label="TAYRO TV">
+    <span class="mark"><svg viewBox="0 0 24 24" width="20" height="20"><polygon points="6 3 20 12 6 21" fill="#07101F"/></svg></span>
+    <b>tayro</b><em>TV</em>
+  </a>
+  <nav class="nav glass" id="nav">
+    <a href="#home" data-view="home">Home</a>
+    <a href="#live" data-view="live">Live TV</a>
+    <a href="#movies" data-view="movies">Movies</a>
+    <a href="#series" data-view="series">Series</a>
+    <a href="#sports" data-view="sports">Sports</a>
+    <a href="#settings" data-view="settings">Settings</a>
+  </nav>
+  <div class="tools">
+    <label class="search glass"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search channels, movies, actors…  ( / )" autocomplete="off"></label>
+    <button class="icon-btn glass" id="sfxBtn" title="Sound effects" aria-label="Sound effects"></button>
+    <button class="icon-btn glass" id="avBtn" title="Profile" aria-label="Profile"></button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<!-- Player -->
+<div class="player" id="player" hidden>
+  <video id="video" playsinline controls></video>
+  <div class="p-top">
+    <div class="p-info"><span class="p-logo" id="pLogo"></span><div><strong id="pName"></strong><small id="pMeta"></small></div></div>
+    <div class="p-actions">
+      <button class="icon-btn glass" id="pPrev" title="Previous (↑)">‹</button>
+      <button class="icon-btn glass" id="pNext" title="Next (↓)">›</button>
+      <button class="icon-btn glass" id="pFav" title="Favorite">☆</button>
+      <button class="icon-btn glass" id="pFs" title="Fullscreen (F)">⛶</button>
+      <button class="icon-btn glass" id="pClose" title="Close (Esc)">✕</button>
+    </div>
+  </div>
+  <div class="p-status" id="pStatus" hidden></div>
+  <div class="zap" id="zap" hidden>
+    <div class="zap-num" id="zNum"></div>
+    <span class="zap-logo" id="zLogo"></span>
+    <div class="zap-main"><div class="zap-name" id="zName"></div><div class="zap-meta" id="zMeta"></div><div class="zap-next" id="zNext"></div></div>
+    <div class="zap-side"><span class="badge">LIVE</span><b id="zQ"></b><b id="zClock"></b></div>
+    <i class="zap-timer" id="zTimer"></i>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-card glass" id="modalCard"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/sound.js"></script>
+<script src="js/store.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/prefs.js"></script>
+<script src="js/channels.js"></script>
+<script src="js/config.js"></script>
+<script src="js/tmdb.js"></script>
+<script>Prefs.apply();</script>
+<script src="js/app.js"></script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !/androidplatform|Electron/i.test(location.host + navigator.userAgent) && location.hostname !== "localhost") navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+</body>
+</html>

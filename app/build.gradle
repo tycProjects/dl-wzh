@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.tayro.tv'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.tayro.tv'
+        minSdk 23
+        targetSdk 34
+        versionCode 8
+        versionName '3.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
