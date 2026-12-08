@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aether Island</string>
+    <string name="assistant_label">AI Island</string>
+    <string name="island_service_channel">Aether Island Service</string>
+    <string name="accessibility_description">Aether Island membutuhkan Accessibility agar kapsul dapat digambar di area kamera/status bar. Notifikasi WhatsApp dibaca lewat Notification Listener. Fitur analisis layar AI (opsional) hanya membaca teks layar pada saat Anda memintanya di panel AI.</string>
+    <string name="a11y_label">Aether Island</string>
+</resources>
