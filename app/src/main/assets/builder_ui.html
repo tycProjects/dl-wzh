@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SkyZenHub APK Builder</title>
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #ffffff;
+    --tint: #f4f4f2;
+    --red: #d62828;
+    --border: 3px solid #0a0a0a;
+    --shadow: 4px 4px 0 #0a0a0a;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 14px;
+    font-family: 'Noto Sans', 'Roboto', system-ui, sans-serif;
+    color: var(--ink);
+    background-color: var(--tint);
+    background-image: radial-gradient(#0a0a0a 0.75px, transparent 0.75px);
+    background-size: 10px 10px;
+  }
+  .container {
+    max-width: 540px;
+    margin: 0 auto 24px auto;
+  }
+  .header-panel {
+    background: var(--paper);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-panel::after {
+    content: "";
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 72px;
+    height: 72px;
+    background: repeating-linear-gradient(-45deg, #0a0a0a, #0a0a0a 3px, transparent 3px, transparent 8px);
+    opacity: 0.14;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hanko {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 2.5px solid var(--red);
+    color: var(--red);
+    font-weight: 900;
+    font-size: 16px;
+    transform: rotate(-6deg);
+    flex-shrink: 0;
+    background: #fff;
+  }
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+  }
+  .panel {
+    background: var(--paper);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .panel-title {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    appearance: none;
+    border: var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 13px;
+    padding: 11px 12px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    text-transform: uppercase;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    width: 100%;
+    font-size: 15px;
+    padding: 14px;
+    box-shadow: 4px 4px 0 var(--red);
+  }
+  .btn-red {
+    background: var(--red);
+    color: var(--paper);
+  }
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .file-status {
+    border: 2px dashed var(--ink);
+    background: #fafafa;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 900;
+    border: 2px solid var(--ink);
+    background: #fff;
+    margin-left: 6px;
+  }
+  .badge-ok { background: #d8f3dc; }
+  .badge-warn { background: #ffe5d9; color: var(--red); border-color: var(--red); }
+
+  .field { margin-bottom: 11px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  input[type="text"] {
+    width: 100%;
+    border: 2.5px solid var(--ink);
+    padding: 10px 11px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+  input[type="text"]:focus {
+    background: #fffdf5;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .icon-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .icon-preview {
+    width: 56px;
+    height: 56px;
+    border: var(--border);
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .icon-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .log-box {
+    background: #111;
+    color: #f4f4f2;
+    border: var(--border);
+    padding: 10px 12px;
+    font-family: monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    min-height: 110px;
+    max-height: 220px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .result-actions {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .result-actions.show {
+    display: grid;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header-panel">
+    <div class="brand-row">
+      <div>
+        <h1>SkyZenHub APK Builder</h1>
+        <p class="subtitle">HTML / ZIP ke Android APK Langsung di HP</p>
+      </div>
+      <div class="hanko">印</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">01 / Pilih Sumber Web</div>
+    <div class="mode-grid">
+      <button class="btn" onclick="pickHtml()">Pilih HTML</button>
+      <button class="btn" onclick="pickZip()">Pilih ZIP</button>
+    </div>
+    <div class="file-status" id="projectStatus">
+      Belum ada file dipilih. Pilih <code>index.html</code> atau arsip <code>.zip</code> project web.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">02 / Identitas &amp; Ikon APK</div>
+    <div class="field">
+      <label>Nama Aplikasi</label>
+      <input type="text" id="appName" value="SkyZen App" oninput="autoSuggestPkg()">
+    </div>
+    <div class="field">
+      <label>Package Name (Unik)</label>
+      <input type="text" id="packageName" value="com.skyzenhub.skyzenapp">
+    </div>
+    <div class="field">
+      <label>Versi Aplikasi</label>
+      <input type="text" id="versionName" value="1.0.0">
+    </div>
+    <div class="field">
+      <label>Ikon Aplikasi (Opsional)</label>
+      <div class="icon-row">
+        <div class="icon-preview" id="iconPreview">DEFAULT</div>
+        <button class="btn btn-sm" onclick="pickIcon()">Pilih PNG / JPG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">03 / Kompilasi &amp; Tanda Tangan</div>
+    <button class="btn btn-primary" id="buildBtn" onclick="startBuild()">⚡ BUILD APK SEKARANG</button>
+    <div style="height: 12px;"></div>
+    <div class="log-box" id="logBox">[READY] Siap membangun APK dari HTML atau ZIP...</div>
+    <div class="result-actions" id="resultActions">
+      <button class="btn btn-red" onclick="installApk()">Pasang APK</button>
+      <button class="btn" onclick="shareApk()">Bagikan</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let pkgManuallyEdited = false;
+  document.getElementById('packageName').addEventListener('input', () => {
+    pkgManuallyEdited = true;
+  });
+
+  function autoSuggestPkg() {
+    if (pkgManuallyEdited) return;
+    const raw = document.getElementById('appName').value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const slug = raw || 'myapp';
+    document.getElementById('packageName').value = 'com.skyzenhub.' + slug;
+  }
+
+  function pickHtml() {
+    if (window.AndroidBridge) AndroidBridge.pickProjectFile(false);
+  }
+
+  function pickZip() {
+    if (window.AndroidBridge) AndroidBridge.pickProjectFile(true);
+  }
+
+  function pickIcon() {
+    if (window.AndroidBridge) AndroidBridge.pickIconFile();
+  }
+
+  function startBuild() {
+    const appName = document.getElementById('appName').value.trim();
+    const pkgName = document.getElementById('packageName').value.trim();
+    const verName = document.getElementById('versionName').value.trim();
+
+    document.getElementById('resultActions').classList.remove('show');
+    document.getElementById('logBox').textContent = '[START] Memulai proses build APK...\n';
+    document.getElementById('buildBtn').disabled = true;
+    document.getElementById('buildBtn').textContent = 'MEMPROSES...';
+
+    if (window.AndroidBridge) {
+      AndroidBridge.startBuild(appName, pkgName, verName);
+    }
+  }
+
+  function installApk() {
+    if (window.AndroidBridge) AndroidBridge.installLastApk();
+  }
+
+  function shareApk() {
+    if (window.AndroidBridge) AndroidBridge.shareLastApk();
+  }
+
+  window.onProjectSelected = function(info) {
+    const el = document.getElementById('projectStatus');
+    const typeLabel = info.isZip ? 'ZIP (' + info.fileCount + ' file)' : 'HTML Tunggal';
+    const badge = info.hasIndex
+      ? '<span class="badge badge-ok">index.html OK</span>'
+      : '<span class="badge badge-warn">index.html tidak ditemukan</span>';
+    el.innerHTML = 'Dipilih: <strong>' + escapeHtml(info.fileName) + '</strong> · ' + typeLabel + badge;
+  };
+
+  window.onIconSelected = function(dataUrl) {
+    document.getElementById('iconPreview').innerHTML = '<img src="' + dataUrl + '" alt="icon">';
+  };
+
+  window.onBuildLog = function(line) {
+    const box = document.getElementById('logBox');
+    box.textContent += '\n' + line;
+    box.scrollTop = box.scrollHeight;
+  };
+
+  window.onBuildSuccess = function(res) {
+    const box = document.getElementById('logBox');
+    box.textContent += '\n[OK] Tersimpan di: ' + res.publicPath;
+    box.scrollTop = box.scrollHeight;
+    document.getElementById('buildBtn').disabled = false;
+    document.getElementById('buildBtn').textContent = '⚡ BUILD APK SEKARANG';
+    document.getElementById('resultActions').classList.add('show');
+  };
+
+  window.onBuildError = function(msg) {
+    const box = document.getElementById('logBox');
+    box.textContent += '\n[ERROR] ' + msg;
+    box.scrollTop = box.scrollHeight;
+    document.getElementById('buildBtn').disabled = false;
+    document.getElementById('buildBtn').textContent = '⚡ BUILD APK SEKARANG';
+  };
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+</script>
+</body>
+</html>
