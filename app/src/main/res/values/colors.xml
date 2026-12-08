@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kiwii_green">#FF7CB342</color>
+    <color name="kiwii_green_dark">#FF33691E</color>
+    <color name="window_light">#FFF8FAF2</color>
+    <color name="window_dark">#FF11140E</color>
+</resources>

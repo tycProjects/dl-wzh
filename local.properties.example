@@ -1,0 +1,6 @@
+## Copy this file to local.properties (Android Studio creates local.properties for sdk.dir automatically,
+## just add the line below to it).
+##
+## Web application OAuth client ID from Google Cloud Console -> APIs & Services -> Credentials.
+## This is the *Web* client ID (not the Android one). See README.md, section "Google sign-in".
+kiwii.googleWebClientId=YOUR_WEB_CLIENT_ID.apps.googleusercontent.com
