@@ -3,11 +3,11 @@ package com.kiwii.browser.ui
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -38,7 +38,7 @@ fun Long.toColor(): Color = Color(this.toInt())
 fun Color.toLong(): Long = this.toArgb().toLong() and 0xFFFFFFFFL
 
 /** Shape for a component, honouring the round/cut corner style. */
-fun cornerShape(c: Customization, radius: Int): Shape =
+fun cornerShape(c: Customization, radius: Int): CornerBasedShape =
     if (c.cornerStyle == "cut") CutCornerShape(radius.dp) else RoundedCornerShape(radius.dp)
 
 // ---------------------------------------------------------------------------- palette generation
@@ -222,9 +222,8 @@ fun KiWiiTheme(c: Customization, content: @Composable () -> Unit) {
         }
     }
 
-    MaterialExpressiveTheme(
+    MaterialTheme(
         colorScheme = scheme,
-        motionScheme = if (c.motion == "standard") MotionScheme.standard() else MotionScheme.expressive(),
         shapes = shapesFor(c),
         typography = typographyFor(c),
         content = content,
