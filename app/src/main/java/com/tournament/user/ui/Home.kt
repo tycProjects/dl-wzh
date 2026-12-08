@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.tournament.user.data.*
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.saveable.rememberSaveable
 
 private data class Tab(val name: String, val icon: ImageVector)
 private val tabs = listOf(Tab("Home", Icons.Filled.Home), Tab("My Matches", Icons.Filled.SportsEsports), Tab("Leaderboard", Icons.Filled.EmojiEvents), Tab("Wallet", Icons.Filled.AccountBalanceWallet), Tab("Profile", Icons.Filled.Person))

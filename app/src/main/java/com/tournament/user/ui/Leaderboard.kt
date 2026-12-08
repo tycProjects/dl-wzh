@@ -22,6 +22,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.tournament.user.data.*
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @Composable
 fun LeaderboardScreen(onBack: (() -> Unit)?) {
