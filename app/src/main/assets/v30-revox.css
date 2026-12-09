@@ -1,0 +1,46 @@
+/* REVOX STUDIOS V30 — REVOX STUDIO */
+html,body{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1}
+.rvx-credit{display:inline-block;margin-top:2px;font-size:11px;letter-spacing:.08em;opacity:.8;background:linear-gradient(135deg,var(--nx25-amber,#ff9d5c),var(--nx25-gold,#ffd479));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.rvx-intro{position:fixed;inset:0;z-index:4000;display:grid;place-content:center;justify-items:center;gap:8px;
+  background:radial-gradient(70% 55% at 50% 40%,#1a1330,#070a12 72%);overflow:hidden;
+  transition:opacity .6s ease,transform .6s ease;direction:rtl}
+.rvx-intro.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.rvx-grid{position:absolute;inset:-20%;opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:38px 38px;transform:perspective(500px) rotateX(62deg) translateY(10%);
+  -webkit-mask-image:radial-gradient(60% 50% at 50% 55%,#000,transparent 75%);mask-image:radial-gradient(60% 50% at 50% 55%,#000,transparent 75%);
+  animation:rvxgrid 6s linear infinite}
+@keyframes rvxgrid{to{background-position:0 38px}}
+.rvx-glow{position:absolute;left:50%;top:40%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--nx-a1-rgb,255,157,92),.35),transparent 68%);animation:rvxpulse 2.4s ease-in-out infinite}
+@keyframes rvxpulse{50%{transform:scale(1.18);opacity:.7}}
+.rvx-stage{position:relative;width:min(70vw,300px);height:min(70vw,300px);display:grid;place-items:center}
+.rvx-cv{width:100%;height:100%;position:relative;z-index:2}
+.rvx-ring{position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(255,212,121,.35);animation:rvxspin 7s linear infinite}
+.rvx-ring.r2{inset:-4%;border-color:rgba(167,139,250,.3);border-style:dashed;animation-duration:11s;animation-direction:reverse}
+@keyframes rvxspin{to{transform:rotate(360deg)}}
+.rvx-dots{position:absolute;inset:0;animation:rvxspin 16s linear infinite}
+.rvx-dots i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--nx25-gold,#ffd479);
+  transform:rotate(var(--a)) translateY(-136px);opacity:.75;animation:rvxtw 1.8s ease-in-out infinite;animation-delay:calc(var(--d)*.4s)}
+@keyframes rvxtw{50%{opacity:.15}}
+.rvx-title{font-weight:900;font-size:30px;letter-spacing:.34em;padding-inline-start:.34em;direction:ltr;
+  background:linear-gradient(110deg,var(--nx25-amber,#ff9d5c),var(--nx25-gold,#ffd479),#fff,var(--nx25-gold,#ffd479));background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:rvxup .9s .3s both ease-out,rvxshine 2.2s .9s linear infinite}
+@keyframes rvxshine{to{background-position:-220% 0}}
+@keyframes rvxup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rvx-sub{font-size:13px;color:var(--nx25-muted,#9aa3bd);animation:rvxup .9s .6s both ease-out}
+.rvx-bar{width:min(54vw,220px);height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px;animation:rvxup .6s .8s both}
+.rvx-bar span{display:block;height:100%;width:100%;transform-origin:right;transform:scaleX(0);border-radius:3px;
+  background:linear-gradient(90deg,var(--nx25-amber,#ff9d5c),var(--nx25-gold,#ffd479));animation:rvxload 2.1s .9s cubic-bezier(.4,.1,.2,1) forwards}
+@keyframes rvxload{to{transform:scaleX(1)}}
+.rvx-credit-line{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:1px;animation:rvxup .9s 1.3s both ease-out}
+.rvx-credit-line small{font-size:11px;color:var(--nx25-muted,#9aa3bd);letter-spacing:.1em}
+.rvx-credit-line b{font-size:15px;letter-spacing:.12em;
+  background:linear-gradient(135deg,var(--nx25-amber,#ff9d5c),var(--nx25-gold,#ffd479));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rvx-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--nx25-muted,#9aa3bd);opacity:.55}
+
+/* Performance: pause infinite animations while hidden; lighter blur on busy screens */
+.rvx-paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.rvx-intro *{animation:none!important}.rvx-bar span{transform:none}}
+.topbar,.bottomnav,.panel,.modal{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}

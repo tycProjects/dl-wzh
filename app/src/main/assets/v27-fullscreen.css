@@ -1,0 +1,45 @@
+/* REVOX STUDIOS V27 — every tool opens as its own full-screen interface */
+.modal-backdrop{position:fixed!important;inset:0!important;z-index:1500!important;display:none!important;background:var(--nx25-bg,#090c14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;align-items:stretch!important}
+.modal-backdrop.show{display:block!important}
+.modal-backdrop .modal{--nx-accent:var(--nx25-amber,#ff9d5c);position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 0 max(34px,env(safe-area-inset-bottom))!important;
+  background:radial-gradient(70% 36% at 80% 0%,color-mix(in srgb,var(--nx-accent) 22%,transparent),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(var(--nx-a3-rgb,94,234,212),.08),transparent 70%),linear-gradient(180deg,var(--t-sheetA,#10152a),var(--t-sheetB,#090c14) 55%)!important;animation:nx27in .26s cubic-bezier(.2,.8,.2,1)}
+html[dir="rtl"] .modal-backdrop .modal{animation-name:nx27inrtl}
+@keyframes nx27in{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes nx27inrtl{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.modal-backdrop .modal-head{position:sticky!important;top:0;z-index:5;display:flex!important;align-items:center;gap:12px;margin:0!important;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px!important;direction:rtl;
+  background:linear-gradient(180deg,rgba(14,18,34,.97),rgba(14,18,34,.9))!important;border-bottom:1px solid rgba(var(--nx-fill-rgb,255,255,255),.08);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.modal-backdrop .modal-head:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--nx-accent),transparent);opacity:.8}
+.modal-head>div:first-of-type{flex:1;min-width:0}
+.modal-head h2{margin:1px 0 0!important;font-size:clamp(17px,4.8vw,22px)!important;white-space:normal;line-height:1.35!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.modal-head .eyebrow{color:var(--nx-accent)!important;font-size:11px}
+.nx27-back,.nx27-badge{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:20px}
+.nx27-back{border:1px solid rgba(var(--nx-fill-rgb,255,255,255),.14);background:rgba(var(--nx-fill-rgb,255,255,255),.06);color:var(--nx25-text,#f6f4ff);font:inherit;font-size:22px;font-weight:800}
+.nx27-back:active{transform:scale(.94)}
+.nx27-badge{background:linear-gradient(135deg,var(--nx-accent),color-mix(in srgb,var(--nx-accent) 55%,#fff));color:var(--nx-on,#1a0e04);font-weight:900;box-shadow:0 6px 18px color-mix(in srgb,var(--nx-accent) 45%,transparent)}
+.modal-head .iconbtn{flex:none;margin:0!important}
+#modalBody{padding:16px 14px 20px;max-width:760px;margin:0 auto}
+@media(min-width:760px){#modalBody{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){.modal-backdrop .modal{animation:none}}
+body.nx27-open{overflow:hidden}
+/* V28 files & permissions screen */
+.nxf{display:grid;gap:14px}
+.nxf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.nxf-row{display:flex;gap:10px;flex-wrap:wrap}.nxf-row button{flex:1;min-width:120px;padding:12px;border-radius:14px;border:1px solid rgba(var(--nx-fill-rgb,255,255,255),.16);background:rgba(var(--nx-fill-rgb,255,255,255),.07);color:inherit;font:inherit;font-weight:800}
+.nxf-row button.primary{background:linear-gradient(135deg,var(--nx25-amber,#ff9d5c),var(--nx25-gold,#ffd479));color:var(--nx-on,#2a1405);border:0}
+.nxf-tabs{display:flex;gap:8px}.nxf-tabs button{flex:1;padding:11px;border-radius:14px;border:1px solid rgba(var(--nx-fill-rgb,255,255,255),.12);background:rgba(var(--nx-fill-rgb,255,255,255),.05);color:inherit;font:inherit;font-weight:700}
+.nxf-tabs button.on{background:rgba(var(--nx-a1-rgb,255,157,92),.18);border-color:var(--nx25-amber,#ff9d5c);color:var(--nx25-gold,#ffd479)}.nxf-tabs.sub button{padding:8px;font-size:13px}
+.nxf-path{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--nx25-muted,#9aa3bd)}.nxf-path span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nxf-path button{padding:8px 11px;border-radius:12px;border:1px solid rgba(var(--nx-fill-rgb,255,255,255),.14);background:rgba(var(--nx-fill-rgb,255,255,255),.06);color:inherit;font:inherit;font-size:12px}.nxf-path button:disabled{opacity:.35}
+.nxf-list{display:grid;gap:7px}
+.nxf-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:14px;border:1px solid rgba(var(--nx-fill-rgb,255,255,255),.09);background:rgba(var(--nx-fill-rgb,255,255,255),.05);color:inherit;font:inherit;text-align:right}
+.nxf-item:active{transform:scale(.985)}.nxf-ic{font-size:20px;flex:none}.nxf-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}.nxf-item small{color:var(--nx25-muted,#9aa3bd);flex:none}
+.nxf-empty{text-align:center;padding:18px 0}
+.nxf-pick{display:block;margin-top:12px}.nxf-pick input{position:absolute;opacity:0;width:1px;height:1px}.nxf-pick span{display:block;text-align:center;padding:14px;border-radius:15px;background:linear-gradient(135deg,var(--nx25-amber,#ff9d5c),var(--nx25-gold,#ffd479));color:var(--nx-on,#2a1405);font-weight:800}
+
+/* ===== V28 3D controls ===== */
+.nx28-tools{display:grid;gap:10px;margin:10px 0 4px}
+.nx28-swatches{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.nx28-swatches button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(var(--nx-fill-rgb,255,255,255),.25);box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s,border-color .15s}
+.nx28-swatches button[aria-pressed=true]{border-color:#fff;transform:scale(1.18);box-shadow:0 0 0 3px rgba(var(--nx-fill-rgb,255,255,255),.18),0 6px 18px rgba(0,0,0,.5)}
+.nx28-q{justify-self:center;padding:9px 16px;border-radius:14px;border:1px solid rgba(var(--nx-fill-rgb,255,255,255),.16);background:rgba(var(--nx-fill-rgb,255,255,255),.06);color:inherit;font:inherit;font-size:13px;font-weight:700}
+.nx28-hint{margin:0;text-align:center;color:var(--nx25-muted,#9aa3bd);font-size:12px;line-height:1.7}
