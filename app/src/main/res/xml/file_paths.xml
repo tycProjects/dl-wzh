@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="builds" path="builds/" />
+    <files-path name="store_downloads" path="store_downloads/" />
+    <files-path name="files_root" path="." />
+    <cache-path name="exports" path="exports/" />
+    <cache-path name="store_cache_downloads" path="store_downloads/" />
+    <cache-path name="ai_camera" path="ai_camera/" />
+    <cache-path name="ai_attachments" path="ai_attachments/" />
+    <cache-path name="cache_root" path="." />
+</paths>
