@@ -66,7 +66,7 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.webkit)
     implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play-services)
+    implementation("androidx.credentials:credentials-play-services-auth:1.2.2")
     implementation(libs.google.identity.googleid)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
