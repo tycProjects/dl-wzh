@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#11101A">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="KAREN"
+            android:textColor="#FFFFFF"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            android:layout_marginTop="34dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VOICE AI ASSISTANT"
+            android:textColor="#BDB4D9"
+            android:textSize="12sp"
+            android:letterSpacing="0.18"
+            android:layout_marginBottom="30dp"/>
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="110dp"
+            android:gravity="center"
+            android:padding="18dp"
+            android:text="Halo, aku Karen. Tekan tombol bicara untuk memberi perintah."
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:background="#282438"/>
+        <Button
+            android:id="@+id/btnBicara"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="🎙 BICARA DENGAN KAREN"
+            android:textSize="16sp"
+            android:layout_marginTop="22dp"/>
+        <Button
+            android:id="@+id/btnAksesibilitas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AKTIFKAN AKSESIBILITAS"
+            android:layout_marginTop="12dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Contoh perintah:\n• Buka YouTube\n• Scroll ke bawah\n• Scroll ke atas\n• Baca layar\n• Telepon Budi di WhatsApp"
+            android:textColor="#D5D0E2"
+            android:textSize="15sp"
+            android:lineSpacingExtra="7dp"
+            android:padding="18dp"
+            android:layout_marginTop="18dp"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Karen" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#6750A4</item>
+        <item name="colorSecondary">#625B71</item>
+        <item name="android:statusBarColor">#171329</item>
+        <item name="android:navigationBarColor">#171329</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
