@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AISolver" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#6CC349</item>
+        <item name="colorPrimaryVariant">#4E9A32</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:windowBackground">#181410</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="MinecraftTextStyle">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:shadowColor">#000000</item>
+        <item name="android:shadowDx">2</item>
+        <item name="android:shadowDy">2</item>
+        <item name="android:shadowRadius">1</item>
+    </style>
+</resources>
