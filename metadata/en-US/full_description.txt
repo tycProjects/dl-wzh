@@ -1,0 +1,30 @@
+Memories Explorer
+
+Multifunctional file manager for working with your files or playing media!
+Works with tablets, desktops, and phones. The UI dynamically adapts to your screen size.
+
+Note: This project was originally forked from <a href="https://github.com/troikoss/Continuum-Explorer">troikoss / Continuum Explorer</a>, but now works as standalone.
+
+<b>Multimedia:</b>
+* Video player
+* Picture viewer
+* Audio player
+* PDF Viewer
+
+<b>File Management:</b>
+* Internal text editor
+* Tabs & Multi-Window: Support for advanced multitasking.
+* Drag-and-Drop: Seamlessly move data between apps and windows.
+* Full Peripheral Support: Native mouse support (including right-click context menus) and standard Windows-style keyboard shortcuts.
+* Responsive Design: Dynamic UI adaptation.
+* Archive Support: Integrated .zip viewer
+* Network storage management
+* Game Save Manager
+* Shizuku privilege
+* Termux privilege
+* Formatting tool
+
+<b>Themes:</b>
+* Custom theme packs
+* Customizable tab bar background
+* Customizable UI

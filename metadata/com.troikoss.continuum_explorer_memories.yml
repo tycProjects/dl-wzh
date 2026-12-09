@@ -1,0 +1,31 @@
+Categories:
+  - File manager
+  - System
+  - Multimedia
+License: GPL-3.0-or-later
+AuthorName: johakovi
+AuthorEmail: johakovi@gmail.com
+WebSite: https://github.com/johakovi
+SourceCode: https://github.com/johakovi/Continuum-Explorer-Memories
+IssueTracker: https://github.com/johakovi/Continuum-Explorer-Memories/issues
+Translation: https://github.com/johakovi/Continuum-Explorer-Memories/blob/master/app/src/main/res/values/strings.xml
+Changelog: https://github.com/johakovi/Continuum-Explorer-Memories/releases
+Donate: https://ko-fi.com/johakovi/tip
+
+AutoName: Memories Explorer
+
+RepoType: git
+Repo: https://github.com/johakovi/Continuum-Explorer-Memories.git
+
+Builds:
+  - versionName: M10
+    versionCode: 52
+    commit: M10
+    subdir: app
+    gradle: 
+    - yes
+
+AutoUpdateMode: Version %v
+UpdateCheckMode: Tags
+CurrentVersion: M10
+CurrentVersionCode: 52
