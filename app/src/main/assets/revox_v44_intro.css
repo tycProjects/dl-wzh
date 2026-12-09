@@ -1,0 +1,35 @@
+/* REVOX STUDIOS V44 — cinematic launch intro */
+.rx44{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#04060f;color:#f4f6ff;direction:rtl;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;transition:opacity .7s ease,transform .7s ease,filter .7s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.rx44.out{opacity:0;transform:scale(1.07);filter:blur(7px);pointer-events:none}
+.rx44 canvas{position:absolute;inset:0;width:100%;height:100%}
+.rx44-vig{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 46%,transparent 0,rgba(4,6,15,.55) 70%,#04060f 100%);pointer-events:none}
+.rx44-aura{position:absolute;left:50%;top:44%;width:120vmin;height:120vmin;margin:-60vmin 0 0 -60vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(155,140,255,.30),rgba(118,232,255,.12) 45%,transparent 70%);opacity:0;transform:scale(.4);animation:rx44aura 2.2s .3s ease-out forwards;pointer-events:none}
+@keyframes rx44aura{to{opacity:1;transform:scale(1)}}
+.rx44-center{position:relative;z-index:2;display:grid;justify-items:center;gap:0;padding:0 24px;text-align:center}
+.rx44-mark{position:relative;width:min(58vw,250px);aspect-ratio:5/3}
+.rx44-mark svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 14px rgba(118,232,255,.55)) drop-shadow(0 0 34px rgba(155,140,255,.45))}
+.rx44-mark path{fill:none;stroke:url(#rx44g);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rx44draw 1.1s cubic-bezier(.6,.1,.2,1) forwards}
+.rx44-mark path:nth-child(1){animation-delay:.55s}.rx44-mark path:nth-child(2){animation-delay:.85s}.rx44-mark path:nth-child(3){animation-delay:1.1s}.rx44-mark path:nth-child(4){animation-delay:1.3s}
+@keyframes rx44draw{to{stroke-dashoffset:0}}
+.rx44-ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;opacity:0;animation:rx44ring 1.2s 1.2s ease-out forwards}
+.rx44-ring.a{width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border:1.5px solid rgba(118,232,255,.55);border-top-color:transparent;border-bottom-color:transparent;animation:rx44ring 1.2s 1.2s ease-out forwards,rx44spin 6s linear infinite}
+.rx44-ring.b{width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;border:1px dashed rgba(255,157,107,.45);animation:rx44ring 1.2s 1.4s ease-out forwards,rx44spin 11s linear infinite reverse}
+@keyframes rx44ring{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes rx44spin{to{transform:rotate(360deg)}}
+.rx44-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,#fff,rgba(118,232,255,.6) 25%,transparent 60%);opacity:0;pointer-events:none}
+.rx44-flash.go{animation:rx44flash .9s ease-out}
+@keyframes rx44flash{0%{opacity:.0}12%{opacity:.85}100%{opacity:0}}
+.rx44-title{display:flex;direction:ltr;gap:.02em;margin-top:26px;font-size:clamp(34px,10.5vw,58px);font-weight:900;letter-spacing:.14em;line-height:1}
+.rx44-title span{display:inline-block;opacity:0;transform:translateY(14px) scale(.9);filter:blur(10px);background:linear-gradient(180deg,#fff,#b8c8ff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rx44letter .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rx44letter{to{opacity:1;transform:none;filter:blur(0)}}
+.rx44-studios{position:relative;direction:ltr;margin-top:12px;font-size:clamp(13px,3.8vw,18px);font-weight:800;letter-spacing:.62em;padding-inline-start:.62em;color:transparent;background:linear-gradient(90deg,#76e8ff,#9b8cff,#ff9d6b,#76e8ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;opacity:0;transform:translateY(8px);animation:rx44up .7s 2.15s ease forwards,rx44shift 3s 2.15s linear infinite}
+@keyframes rx44up{to{opacity:1;transform:none}}@keyframes rx44shift{to{background-position:250% 0}}
+.rx44-tag{margin-top:22px;font-size:15px;font-weight:600;color:#aeb9d9;opacity:0;animation:rx44up .8s 2.6s ease forwards}
+.rx44-load{position:absolute;z-index:2;inset-inline:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:10px;opacity:0;animation:rx44up .6s 2.4s ease forwards}
+.rx44-bar{width:min(62vw,260px);height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.rx44-bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#76e8ff,#9b8cff,#ff9d6b);box-shadow:0 0 12px rgba(118,232,255,.7)}
+.rx44-msg{font-size:12.5px;color:#8c98b8;min-height:18px}
+.rx44-skip{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));inset-inline-start:16px;min-height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);color:#c9d3ee;font:inherit;font-size:13px;font-weight:700;opacity:0;animation:rx44up .5s 1s ease forwards;cursor:pointer}
+.rx44.short .rx44-mark path{animation-duration:.6s}
+.rx44.static .rx44-mark path{animation:none;stroke-dashoffset:0}.rx44.static .rx44-title span,.rx44.static .rx44-studios,.rx44.static .rx44-tag,.rx44.static .rx44-load,.rx44.static .rx44-skip,.rx44.static .rx44-aura{animation:none;opacity:1;transform:none;filter:none}
+.rx44.static .rx44-ring,.rx44.static canvas{display:none}

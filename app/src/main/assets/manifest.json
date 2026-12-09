@@ -1,0 +1,26 @@
+{
+  "name": "REVOX STUDIOS",
+  "short_name": "REVOX STUDIOS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "مساحة عمل عربية محلية مع مركز قيادة تفاعلي ثلاثي الأبعاد وأدوات تشخيص للقراءة فقط.",
+  "icons": [
+    {
+      "src": "icons/nexus-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/nexus-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

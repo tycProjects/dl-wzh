@@ -1,0 +1,19 @@
+.nx38-row{display:flex;gap:10px;flex-wrap:wrap}.nx38-row>button{flex:1 1 140px}
+.nx38-ob{display:grid;gap:14px;text-align:center}.nx38-ob h3{margin:0;font-size:20px}.nx38-ob p{margin:0;color:#9aa6c6;line-height:1.8;font-size:14px}
+.nx38-ob-ico{width:84px;height:84px;margin:6px auto 0;border-radius:26px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#07101f;background:linear-gradient(135deg,#76e8ff,#9b8cff 55%,#ff9d6b);box-shadow:0 0 40px rgba(155,140,255,.5)}
+.nx38-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.nx38-chips button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(127,163,255,.3);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.nx38-chips button[aria-pressed="true"]{color:#06101f;border-color:transparent;background:linear-gradient(135deg,#76e8ff,#9b8cff)}
+.nx38-tips{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:right}.nx38-tips li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);font-size:14px;line-height:1.7}
+.nx38-prof{display:flex;align-items:center;gap:16px;padding:16px;border-radius:22px;border:1px solid rgba(155,140,255,.35);background:radial-gradient(120% 140% at 0 0,rgba(155,140,255,.2),transparent 60%),rgba(255,255,255,.03)}
+.nx38-prof h3{margin:0 0 2px}.nx38-prof>div:last-child{flex:1;min-width:0}.nx38-prof span{font-size:13px;color:#b9c3e0}.nx38-prof small{display:block;margin-top:6px;font-size:11px;color:#8c98b8}
+.nx38-lvl{flex:0 0 74px;height:74px;border-radius:50%;display:grid;place-content:center;text-align:center;background:conic-gradient(#76e8ff,#9b8cff,#ff9d6b,#76e8ff);color:#07101f}
+.nx38-lvl b{font-size:28px;line-height:1}.nx38-lvl small{margin:0;color:#07101f;font-size:10px;font-weight:800}
+.nx38-bar{height:8px;margin-top:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}.nx38-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#76e8ff,#9b8cff)}
+.nx38-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.nx38-stats>div{padding:14px 8px;text-align:center;border-radius:18px;border:1px solid rgba(127,163,255,.18);background:rgba(255,255,255,.04)}
+.nx38-stats b{display:block;font-size:20px}.nx38-stats small{font-size:11px;color:#8c98b8}
+.nx38-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nx38-badges>div{padding:12px 6px;text-align:center;border-radius:16px;background:rgba(255,255,255,.04);opacity:.55}
+.nx38-badges>div.on{opacity:1;background:linear-gradient(160deg,rgba(255,200,87,.2),transparent);border:1px solid rgba(255,200,87,.4)}
+.nx38-badges i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}.nx38-badges small{font-size:11px}

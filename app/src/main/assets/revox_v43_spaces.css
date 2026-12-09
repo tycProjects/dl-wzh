@@ -1,0 +1,76 @@
+/* REVOX STUDIOS V43 — Spaces + full-app polish */
+:root{--rx-acc:#ffb86b;--rx-acc2:#ff7f6b;--rx-r:22px;--rx-shadow:0 10px 30px rgba(0,0,0,.28);--rx-line:rgba(157,174,255,.16)}
+/* ===== typography & basics ===== */
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:color-mix(in srgb,var(--rx-acc) 40%,transparent)}
+:focus-visible{outline:2px solid var(--rx-acc);outline-offset:2px;border-radius:8px}
+h1,h2,h3{letter-spacing:-.2px}
+/* accent glow that follows the current space (static, cheap) */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 320px at 90% -4%,color-mix(in srgb,var(--rx-acc) 14%,transparent),transparent 70%),radial-gradient(480px 360px at -6% 40%,color-mix(in srgb,var(--rx-acc2) 10%,transparent),transparent 70%)}
+/* ===== home: compact mode keeps only what matters ===== */
+.nx17-view[data-view="overview"].rx-compact>*:not(.rx-keep){display:none!important}
+.nx17-view[data-view="overview"]>.rx-keep{margin-bottom:14px}
+/* ===== spaces ===== */
+.rx-spaces{display:grid;gap:12px}
+.rx-sp-bar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rx-sp-bar::-webkit-scrollbar{display:none}
+.rx-sp-chip{position:relative;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 15px;border-radius:999px;border:1px solid var(--rx-line);background:rgba(255,255,255,.05);color:#9aa6c6;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s}
+.rx-sp-chip i{font-style:normal;font-size:17px}
+.rx-sp-chip:active{transform:scale(.95)}
+.rx-sp-chip[aria-selected="true"]{color:#07101f;border-color:transparent;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 22px color-mix(in srgb,var(--a) 38%,transparent)}
+.rx-sp-chip em{position:absolute;top:5px;inset-inline-end:9px;font-style:normal;font-size:9px;color:var(--a);text-shadow:0 0 8px var(--a)}
+.rx-sp-panel{--a:#ffb86b;--b:#ff7f6b;padding:16px;border-radius:var(--rx-r);border:1px solid color-mix(in srgb,var(--a) 32%,transparent);background:radial-gradient(130% 150% at 100% 0,color-mix(in srgb,var(--a) 16%,transparent),transparent 60%),rgba(255,255,255,.035);box-shadow:var(--rx-shadow)}
+.rx-sp-banner{display:flex;align-items:center;gap:13px}
+.rx-sp-big{flex:0 0 52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--a) 20%,transparent);border:1px solid color-mix(in srgb,var(--a) 38%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--a) 25%,transparent)}
+.rx-sp-banner div{flex:1;min-width:0}.rx-sp-banner b{display:block;font-size:18px}.rx-sp-banner small{display:block;margin-top:2px;font-size:12.5px;color:#9aa6c6}
+.rx-sp-edit{width:40px;height:40px;border:0;border-radius:13px;background:rgba(255,255,255,.07);color:inherit;font-size:18px;cursor:pointer}
+.rx-sp-suggest{width:100%;margin-top:12px;min-height:44px;padding:0 14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--a) 55%,transparent);background:color-mix(in srgb,var(--a) 9%,transparent);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:start}
+.rx-sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:560px){.rx-sp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rx-tile{--c:#76e8ff;display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:18px;border:1px solid var(--rx-line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(255,255,255,.03));color:inherit;font:inherit;text-align:start;cursor:pointer;animation:rxpop .35s both;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .2s}
+.rx-tile i{flex:0 0 38px;height:38px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:19px;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.rx-tile b{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.rx-tile:active{transform:scale(.96)}
+@media(hover:hover){.rx-tile:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(-2px)}}
+@keyframes rxpop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.rx-more{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--rx-line);background:transparent;color:#9aa6c6;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+/* edit modal */
+.rx-ck-list{display:grid;gap:8px;max-height:52vh;overflow:auto;margin:12px 0}
+.rx-ck{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);cursor:pointer}
+.rx-ck input{width:20px;height:20px;accent-color:var(--rx-acc)}.rx-ck i{font-style:normal;font-size:18px}.rx-ck span{flex:1;font-size:14px}
+.rx-ck-row{display:flex;gap:10px}.rx-ck-row>button{flex:1}
+/* ===== follow the current space ===== */
+html[data-space] .bottomnav.nx31-nav button.active::after{background:linear-gradient(90deg,var(--rx-acc),var(--rx-acc2))!important;box-shadow:0 0 10px var(--rx-acc)!important}
+html[data-space] #rxFab{background:linear-gradient(135deg,var(--rx-acc),var(--rx-acc2))!important;box-shadow:0 10px 28px color-mix(in srgb,var(--rx-acc) 50%,transparent)!important}
+html[data-space] .nx32-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--rx-acc),var(--rx-acc2))!important}
+/* ===== global polish ===== */
+.panel,.toolbox{border-radius:var(--rx-r)!important;border:1px solid var(--rx-line)!important;box-shadow:var(--rx-shadow),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.field,input[type=text],input[type=search],input[type=number],input[type=password],input[type=date],textarea,select{min-height:48px;border-radius:14px!important;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.field:focus,input:focus,textarea:focus,select:focus{border-color:var(--rx-acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--rx-acc) 18%,transparent)!important;outline:0}
+.action,.primary,.ghost,.textbtn{min-height:46px;border-radius:14px;font-weight:800;transition:transform .15s,box-shadow .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.action:active,.primary:active,.ghost:active{transform:scale(.97)}
+.hint{line-height:1.8}
+/* modal: sheet that slides up */
+#modal .modal{border-radius:28px 28px 0 0!important;animation:rxsheet .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes rxsheet{from{transform:translateY(36px);opacity:0}}
+#modal .modal::before{content:"";display:block;width:44px;height:4px;margin:8px auto 0;border-radius:4px;background:rgba(255,255,255,.2)}
+#closeModal{border-radius:14px!important}
+/* top bar & dock */
+.nx17-topbar{backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--rx-line)}
+.bottomnav.nx31-nav{border-radius:26px!important}
+.bottomnav.nx31-nav button{transition:transform .15s}.bottomnav.nx31-nav button:active{transform:scale(.9)}
+/* cards across the app */
+.nx17-metric,.nx32-card,.nx33-secret-card,.rx-today{border-radius:var(--rx-r)!important}
+.nx32-grid>.nx32-card{animation:rxpop .35s both}
+.nx32-grid>.nx32-card:nth-child(n+9){animation:none}
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--rx-acc) 45%,transparent) transparent}
+/* lite / reduced motion */
+html.nx-lite .rx-tile,html.nx-lite .nx32-grid>.nx32-card,html.nx-lite #modal .modal{animation:none!important}
+html.nx-lite body::after{display:none}
+@media(prefers-reduced-motion:reduce){.rx-tile,.nx32-grid>.nx32-card,#modal .modal{animation:none!important}}
+/* light theme safety */
+html[data-nx-theme="light"] .rx-sp-chip{color:#44506e;background:rgba(255,255,255,.7)}
+html[data-nx-theme="light"] .rx-sp-banner small,html[data-nx-theme="light"] .rx-more{color:#5d6a88}
+#rxFab{width:50px!important;height:50px!important;font-size:21px!important;opacity:.94}
