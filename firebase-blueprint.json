@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and theme preference stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL."
+        },
+        "preferredStyle": {
+          "type": "string",
+          "enum": ["LIQUID_GLASS", "MATERIAL_YOU", "CLASSIC"],
+          "description": "Preferred visual appearance style."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "preferredStyle", "createdAt", "updatedAt"]
+    },
+    "CloudTrack": {
+      "title": "CloudTrack",
+      "description": "User-synced music track metadata stored per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Song title."
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist name."
+        },
+        "album": {
+          "type": "string",
+          "description": "Album title."
+        },
+        "genre": {
+          "type": "string",
+          "description": "Music genre."
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Track duration in milliseconds."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the track is marked favorite."
+        },
+        "audioUri": {
+          "type": "string",
+          "description": "Optional streaming audio URL."
+        },
+        "coverUri": {
+          "type": "string",
+          "description": "Optional cover artwork URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "artist", "album", "genre", "durationMs", "favorite", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document including PII and appearance preference."
+    },
+    "/users/{userId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/CloudTrack" },
+      "description": "Owner-only synced music tracks belonging to a signed-in user."
+    }
+  }
+}
