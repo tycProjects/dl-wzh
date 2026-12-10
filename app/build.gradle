@@ -1,0 +1,80 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nexora.vpn'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.nexora.vpn"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+
+    // AndroidX & Material 3
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.core:core-ktx:1.15.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+    implementation 'androidx.preference:preference:1.2.1'
+
+    // Security - EncryptedSharedPreferences / MasterKey (Android Keystore)
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // Official WireGuard Android Tunnel Library
+    implementation 'com.wireguard.android:tunnel:1.0.20230706'
+
+    // Legitimate Maintained OpenVPN Engine (ics-openvpn / Blinkt OpenVPN)
+    // Note: Provided via JitPack / AAR or Maven mirror; see README for native build instructions if customizing
+    implementation 'com.github.schwabe:ics-openvpn:0.7.52'
+
+    // JSON serialization
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    // Unit Testing
+    testImplementation 'junit:junit:4.13.2'
+}
