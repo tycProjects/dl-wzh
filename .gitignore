@@ -1,0 +1,16 @@
+# Kunci tanda tangan: JANGAN di-commit. Tanpanya, ID perangkat dan kode akses tidak bisa dipertahankan.
+*.jks
+*.keystore
+*.p12
+keystore.properties
+local.properties
+
+# Hasil build dan cache
+build/
+.gradle/
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
