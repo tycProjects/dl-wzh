@@ -148,6 +148,6 @@ class BackupAndOutputManager(private val context: Context) {
             }
             if (matched) return i
         }
-        return -1L
+        return -1
     }
 }
