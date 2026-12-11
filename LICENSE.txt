@@ -1,0 +1,12 @@
+HAK CIPTA DILINDUNGI — Aether Island (com.faris.island)
+
+Copyright (c) [TAHUN] [NAMA PEMILIK / BADAN HUKUM]. Seluruh hak dilindungi.
+
+Perangkat lunak ini dan kode sumbernya bukan perangkat lunak open source. Tanpa izin tertulis
+dari pemilik, Anda tidak boleh menyalin, mengubah, mendistribusikan ulang, menjual, menyewakan,
+atau membuat produk turunan dari sebagian maupun seluruh perangkat lunak ini.
+
+Lisensi pihak ketiga yang dipakai tercantum di NOTICE.txt. Lisensi tersebut berlaku untuk komponen
+masing-masing dan tidak mengubah ketentuan di atas untuk kode milik pemilik.
+
+[DRAF: teks ini harus ditinjau pengacara sebelum dipublikasikan atau dijual. Ganti placeholder dalam kurung siku.]
