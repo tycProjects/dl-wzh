@@ -384,33 +384,23 @@ private fun CompareScreen(comparison: ThreeLibraryComparisonResult?) {
                     Text(comparison.overallCompatibilityNote, style = MaterialTheme.typography.bodySmall)
                     if (comparison.metadataDifferences.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("Metadata:
-• " + comparison.metadataDifferences.joinToString("
-• "), style = MaterialTheme.typography.bodySmall)
+                        Text("Metadata:\n• " + comparison.metadataDifferences.joinToString("\n• "), style = MaterialTheme.typography.bodySmall)
                     }
                     if (comparison.structuralDifferences.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("Structure:
-• " + comparison.structuralDifferences.joinToString("
-• "), style = MaterialTheme.typography.bodySmall)
+                        Text("Structure:\n• " + comparison.structuralDifferences.joinToString("\n• "), style = MaterialTheme.typography.bodySmall)
                     }
                     if (comparison.changedSections.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("Sections:
-• " + comparison.changedSections.take(10).joinToString("
-• "), style = MaterialTheme.typography.bodySmall)
+                        Text("Sections:\n• " + comparison.changedSections.take(10).joinToString("\n• "), style = MaterialTheme.typography.bodySmall)
                     }
                     if (comparison.symbolDifferences.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("Symbols:
-• " + comparison.symbolDifferences.joinToString("
-• "), style = MaterialTheme.typography.bodySmall)
+                        Text("Symbols:\n• " + comparison.symbolDifferences.joinToString("\n• "), style = MaterialTheme.typography.bodySmall)
                     }
                     if (comparison.dependencyDifferences.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("Dependencies:
-• " + comparison.dependencyDifferences.joinToString("
-• "), style = MaterialTheme.typography.bodySmall)
+                        Text("Dependencies:\n• " + comparison.dependencyDifferences.joinToString("\n• "), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
@@ -502,29 +492,22 @@ private fun DetailsScreen(
                         Text("FEATURE: ${feature.name}", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = GoldAccent)
                         Text("CATEGORY: ${feature.domain.label}", style = MaterialTheme.typography.labelSmall, color = TextMuted)
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("DESCRIPTION:
-${feature.description}", style = MaterialTheme.typography.bodySmall)
+                        Text("DESCRIPTION:\n${feature.description}", style = MaterialTheme.typography.bodySmall)
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("HOW IT WORKS:
-${feature.howItWorks}", style = MaterialTheme.typography.bodySmall)
+                        Text("HOW IT WORKS:\n${feature.howItWorks}", style = MaterialTheme.typography.bodySmall)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            "EVIDENCE:
-" + if (feature.evidence.isEmpty()) \"None detected in imported library.\" else feature.evidence.joinToString("
-• ", prefix = "• "),
+                            "EVIDENCE:\n" + if (feature.evidence.isEmpty()) "None detected in imported library." else feature.evidence.joinToString("\n• ", prefix = "• "),
                             style = MaterialTheme.typography.bodySmall
                         )
                         if (feature.relatedFunctions.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(6.dp))
-                            Text("RELATED FUNCTIONS:
-${feature.relatedFunctions.joinToString(", ")}", style = MaterialTheme.typography.bodySmall)
+                            Text("RELATED FUNCTIONS:\n${feature.relatedFunctions.joinToString(", ")}", style = MaterialTheme.typography.bodySmall)
                         }
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("DEPENDENCIES:
-${feature.dependencies.joinToString(", ")}", style = MaterialTheme.typography.bodySmall)
+                        Text("DEPENDENCIES:\n${feature.dependencies.joinToString(", ")}", style = MaterialTheme.typography.bodySmall)
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("STATUS:
-Availability: ${feature.availability.label} | ${feature.compatibility} | ${feature.verificationStatus}", style = MaterialTheme.typography.bodySmall)
+                        Text("STATUS:\nAvailability: ${feature.availability.label} | ${feature.compatibility} | ${feature.verificationStatus}", style = MaterialTheme.typography.bodySmall)
                         feature.hiddenEvidenceNote?.let {
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(it, style = MaterialTheme.typography.labelSmall, color = GoldAccent)
@@ -547,9 +530,7 @@ Availability: ${feature.availability.label} | ${feature.compatibility} | ${featu
                         Text("Debug Info: ${activeReport.debugInfoSummary} • Stripped: ${activeReport.isStripped}", style = MaterialTheme.typography.bodySmall)
                         if (activeReport.unrecoverableNotes.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(6.dp))
-                            Text("Unrecoverable Information:
-• " + activeReport.unrecoverableNotes.joinToString("
-• "), style = MaterialTheme.typography.bodySmall)
+                            Text("Unrecoverable Information:\n• " + activeReport.unrecoverableNotes.joinToString("\n• "), style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
