@@ -351,7 +351,7 @@ class ElfParser(private val context: Context) {
             relocations = emptyList(),
             stringTableEntries = strings,
             unrecoverableNotes = unrecoverable,
-            statusSummary = "Valid ELF (${elfClass.label}, ${architecture.label})"
+            statusSummary = "Valid ELF (${elfClass.label}, ${arch.label})"
         )
     }
 
