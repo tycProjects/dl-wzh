@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff06140e">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="background"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#a006140e" />
+
+    <com.myautodraw.SnowView
+        android:id="@+id/snow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/mainContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingTop="50dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="18dp">
+
+            <com.myautodraw.XmasLogoView
+                android:id="@+id/logo"
+                android:layout_width="82dp"
+                android:layout_height="82dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.08"
+                android:shadowColor="#ffe8283a"
+                android:shadowRadius="16"
+                android:text="@string/app_title"
+                android:textColor="#fff8fbff"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tool_by"
+                android:textColor="#ffffd166"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/txtEngine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_chip"
+                android:paddingLeft="12dp"
+                android:paddingTop="3dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="3dp"
+                android:text="@string/app_ver"
+                android:textColor="#ddf8fbff"
+                android:textSize="10sp" />
+
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <FrameLayout
+                    android:id="@+id/boxPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp">
+
+                    <ImageView
+                        android:id="@+id/imgPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="preview"
+                        android:padding="4dp"
+                        android:scaleType="fitCenter" />
+
+                    <TextView
+                        android:id="@+id/txtDetailInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:lineSpacingExtra="3dp"
+                        android:text="🎁\nChưa có ảnh\nBấm “Chọn ảnh cần vẽ” bên dưới"
+                        android:textColor="#aaf8fbff"
+                        android:textSize="13sp" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/segViewOrig"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_marginRight="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_seg_off"
+                        android:clickable="true"
+                        android:gravity="center"
+                        android:text="🖼 ẢNH"
+                        android:textColor="#fff8fbff"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/segViewDraw"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_seg_off"
+                        android:clickable="true"
+                        android:gravity="center"
+                        android:text="🎨 BẢN VẼ"
+                        android:textColor="#fff8fbff"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_chip"
+                android:paddingLeft="14dp"
+                android:paddingTop="6dp"
+                android:paddingRight="14dp"
+                android:paddingBottom="6dp"
+                android:text="Vui lòng chọn ảnh để bắt đầu"
+                android:textColor="#fff8fbff"
+                android:textSize="12sp" />
+
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="❄ Độ chi tiết nét vẽ"
+                        android:textColor="#fff8fbff"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtSeekValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="50"
+                        android:textColor="#ffffd166"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <SeekBar
+                    android:id="@+id/seekThresh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:max="390"
+                    android:maxHeight="6dp"
+                    android:minHeight="6dp"
+                    android:paddingLeft="13dp"
+                    android:paddingRight="13dp"
+                    android:progress="40"
+                    android:progressDrawable="@drawable/seek_xmas"
+                    android:thumb="@drawable/seek_thumb" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🎨 Số màu tối đa (ít màu = vẽ nhanh)"
+                        android:textColor="#fff8fbff"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtColorsValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="32"
+                        android:textColor="#ffffd166"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <SeekBar
+                    android:id="@+id/seekColors"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:max="61"
+                    android:maxHeight="6dp"
+                    android:minHeight="6dp"
+                    android:paddingLeft="13dp"
+                    android:paddingRight="13dp"
+                    android:progress="28"
+                    android:progressDrawable="@drawable/seek_xmas"
+                    android:thumb="@drawable/seek_thumb" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="★ Cọ thường: nét 30-50  |  Cọ Pixel: nét 3-5\n★ Vào menu chỉnh size cho khớp bảng vẽ game\n★ Chi tiết càng nhiều thì càng vẽ lâu"
+                    android:textColor="#b3f8fbff"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✂ XOÁ NỀN ẢNH"
+                    android:textColor="#fff8fbff"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/segBgOff"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginRight="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_seg_off"
+                        android:clickable="true"
+                        android:gravity="center"
+                        android:text="TẮT"
+                        android:textColor="#fff8fbff"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/segBgAuto"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_marginRight="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_seg_off"
+                        android:clickable="true"
+                        android:gravity="center"
+                        android:text="✨ TỰ ĐỘNG"
+                        android:textColor="#fff8fbff"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/segBgPick"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_seg_off"
+                        android:clickable="true"
+                        android:gravity="center"
+                        android:text="👆 CHỌN MÀU"
+                        android:textColor="#fff8fbff"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtBgHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Tắt: vẽ toàn bộ ảnh."
+                    android:textColor="#b3f8fbff"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:id="@+id/bgOptions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Độ nhạy xoá nền"
+                            android:textColor="#fff8fbff"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:id="@+id/imgKeySwatch"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginRight="8dp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/txtTolValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="30"
+                            android:textColor="#ffffd166"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seekTol"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:max="99"
+                        android:maxHeight="6dp"
+                        android:minHeight="6dp"
+                        android:paddingLeft="13dp"
+                        android:paddingRight="13dp"
+                        android:progress="29"
+                        android:progressDrawable="@drawable/seek_xmas"
+                        android:thumb="@drawable/seek_thumb" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Ăn viền (bỏ viền nền còn sót)"
+                            android:textColor="#fff8fbff"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtShrinkValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1"
+                            android:textColor="#ffffd166"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seekShrink"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:max="4"
+                        android:maxHeight="6dp"
+                        android:minHeight="6dp"
+                        android:paddingLeft="13dp"
+                        android:paddingRight="13dp"
+                        android:progress="1"
+                        android:progressDrawable="@drawable/seek_xmas"
+                        android:thumb="@drawable/seek_thumb" />
+                </LinearLayout>
+            </LinearLayout>
+
+            
+            <TextView
+                android:id="@+id/btnLoad"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/btn_primary"
+                android:clickable="true"
+                android:gravity="center"
+                android:text="🎁  1. Chọn ảnh cần vẽ"
+                android:textColor="#ffffffff"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnPerm"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_glass"
+                android:clickable="true"
+                android:gravity="center"
+                android:text="🔔  2. Cấp quyền cửa sổ nổi"
+                android:textColor="#ffffffff"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnService"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/btn_green"
+                android:clickable="true"
+                android:gravity="center"
+                android:text="🎄  3. HIỆN MENU VẼ"
+                android:textColor="#ffffffff"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.myautodraw.LightsView
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_gravity="top" />
+</FrameLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="imgPreview" />
+    <item type="id" name="txtInfo" />
+    <item type="id" name="txtDetailInfo" />
+    <item type="id" name="seekThresh" />
+    <item type="id" name="txtSeekValue" />
+    <item type="id" name="btnLoad" />
+    <item type="id" name="btnPerm" />
+    <item type="id" name="btnService" />
+    <item type="id" name="edtKey" />
+    <item type="id" name="btnGetKey" />
+    <item type="id" name="btnLogin" />
+    <item type="id" name="txtLoginStatus" />
+    <item type="id" name="splashLogoBox" />
+    <item type="id" name="splashTitle" />
+    <item type="id" name="splashSub" />
+    <item type="id" name="splashBottom" />
+    <item type="id" name="splashBar" />
+    <item type="id" name="splashStatus" />
+    <item type="id" name="splashPercent" />
+    <item type="id" name="loginContent" />
+    <item type="id" name="mainContent" />
+    <item type="id" name="segBgOff" />
+    <item type="id" name="segBgAuto" />
+    <item type="id" name="segBgPick" />
+    <item type="id" name="seekTol" />
+    <item type="id" name="txtTolValue" />
+    <item type="id" name="seekShrink" />
+    <item type="id" name="txtShrinkValue" />
+    <item type="id" name="seekColors" />
+    <item type="id" name="txtColorsValue" />
+    <item type="id" name="segViewOrig" />
+    <item type="id" name="segViewDraw" />
+    <item type="id" name="imgKeySwatch" />
+    <item type="id" name="txtBgHint" />
+    <item type="id" name="bgOptions" />
+    <item type="id" name="snow" />
+    <item type="id" name="logo" />
+    <item type="id" name="txtCountdown" />
+    <item type="id" name="txtEngine" />
+    <item type="id" name="boxPreview" />
+</resources>

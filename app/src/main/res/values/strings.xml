@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyAutoDraw</string>
+    <string name="app_title">MYAUTODRAW</string>
+    <string name="tool_by">Tool By Telegram: @alzm091</string>
+    <string name="app_ver">v35 · NOEL EDITION · C++ ENGINE</string>
+</resources>

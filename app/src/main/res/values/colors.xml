@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <color name="xm_bg0">#ff06140e</color>
+    <color name="xm_bg1">#ff0b2a1c</color>
+    <color name="xm_red">#ffe8283a</color>
+    <color name="xm_red_l">#ffff5a63</color>
+    <color name="xm_red_d">#ffa3111f</color>
+    <color name="xm_green">#ff1fa35b</color>
+    <color name="xm_green_l">#ff4ade95</color>
+    <color name="xm_green_d">#ff0b6b3a</color>
+    <color name="xm_gold">#ffffd166</color>
+    <color name="xm_gold_d">#ffe0a526</color>
+    <color name="xm_snow">#fff8fbff</color>
+    <color name="xm_ice">#ffbee9ff</color>
+
+    <color name="colorPrimary">#ffe8283a</color>
+    <color name="colorPrimaryDark">#ff06140e</color>
+    <color name="colorAccent">#ffffd166</color>
+    <color name="scrim">#9906140e</color>
+    <color name="text_main">#fff8fbff</color>
+    <color name="text_sub">#b3f8fbff</color>
+</resources>
