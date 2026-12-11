@@ -15,6 +15,7 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import io.nekohasekai.libbox.*
 import java.net.Inet6Address
+import java.net.InetAddress
 import java.net.NetworkInterface as JavaNetworkInterface
 
 /** Android TUN owner + sing-box libbox host. */
@@ -117,6 +118,8 @@ class QtVpnService : VpnService(), PlatformInterface, CommandServerHandler {
     override fun usePlatformAutoDetectInterfaceControl(): Boolean = true
     override fun autoDetectInterfaceControl(fd: Int) { if (!protect(fd)) throw IllegalStateException("Could not protect upstream socket") }
 
+    override fun useProcFS(): Boolean = false
+
     override fun openTun(options: TunOptions): Int {
         if (VpnService.prepare(this) != null) throw IllegalStateException("VPN permission has not been granted")
         val builder = Builder().setSession("QT-AS VPN").setMtu(options.mtu)
@@ -135,9 +138,9 @@ class QtVpnService : VpnService(), PlatformInterface, CommandServerHandler {
             else if (options.inet6Address.hasNext()) builder.addRoute("::", 0)
             if (Build.VERSION.SDK_INT >= 33) {
                 val ex4 = options.inet4RouteExcludeAddress
-                while (ex4.hasNext()) { val p = ex4.next(); builder.excludeRoute(android.net.IpPrefix(p.address(), p.prefix())) }
+                while (ex4.hasNext()) { val p = ex4.next(); builder.excludeRoute(android.net.IpPrefix(InetAddress.getByName(p.address()), p.prefix())) }
                 val ex6 = options.inet6RouteExcludeAddress
-                while (ex6.hasNext()) { val p = ex6.next(); builder.excludeRoute(android.net.IpPrefix(p.address(), p.prefix())) }
+                while (ex6.hasNext()) { val p = ex6.next(); builder.excludeRoute(android.net.IpPrefix(InetAddress.getByName(p.address()), p.prefix())) }
             }
         }
         val include = options.includePackage
@@ -196,7 +199,7 @@ class QtVpnService : VpnService(), PlatformInterface, CommandServerHandler {
             item.index = javaInterface.index
             item.mtu = javaInterface.mtu
             item.dnsServer = StringArray(lp.dnsServers.mapNotNull { it.hostAddress }.iterator())
-            item.dnsSearchDomain = StringArray(lp.domains?.split(Regex("[,\\s]+")).orEmpty().filter { it.isNotBlank() }.iterator())
+            // dnsSearchDomain not available in this libbox version
             item.gateway = StringArray(lp.routes.filter { it.destination.prefixLength == 0 }.mapNotNull { it.gateway?.hostAddress }.iterator())
             item.addresses = StringArray(javaInterface.interfaceAddresses.map { address ->
                 val host = if (address.address is Inet6Address) address.address.hostAddress.substringBefore("%") else address.address.hostAddress
@@ -219,7 +222,6 @@ class QtVpnService : VpnService(), PlatformInterface, CommandServerHandler {
         }
     }
     override fun underNetworkExtension(): Boolean = false
-    override fun underAppStore(): Boolean = false
     override fun includeAllNetworks(): Boolean = false
     override fun readWIFIState(): WIFIState? = null
     override fun clearDNSCache() {}
@@ -238,16 +240,7 @@ class QtVpnService : VpnService(), PlatformInterface, CommandServerHandler {
     override fun tailscaleHostname(): String = "QT-AS-Android"
     override fun usePlatformBridge(): Boolean = false
     override fun createBridge(options: BridgeOptions?): BridgeSession { throw UnsupportedOperationException("Platform bridge is not supported") }
-    override fun usePlatformAutoRedirect(): Boolean = false
-    override fun createAutoRedirect(options: ByteArray?, handler: AutoRedirectHandler?): AutoRedirectSession {
-        throw UnsupportedOperationException("Platform auto-redirect is not supported")
-    }
     override fun lookupUser(username: String?): PlatformUser { throw UnsupportedOperationException("Platform user lookup is not supported") }
-    override fun fileDescriptor(): Int = -1
-    override fun name(): String = "qtas-vpn"
-    override fun inet6Active(): Boolean = true
-    override fun setEgress(interfaceName: String) {}
-    override fun close() {}
     override fun localDNSTransport(): LocalDNSTransport? = null
 
     // ---- sing-box CommandServerHandler ----
@@ -262,7 +255,6 @@ class QtVpnService : VpnService(), PlatformInterface, CommandServerHandler {
     override fun writeDebugMessage(message: String?) { Log.d("QT-AS-VPN", message ?: "") }
     override fun connectSSHAgent(): Int = -1
 }
-
 
 
 private class StringArray(private val iterator: Iterator<String>) : StringIterator {

@@ -21,7 +21,6 @@ class QtApplication : Application() {
             logMaxLines = 1500
             appVersion = "50"
             appMarketingVersion = "5.0"
-            platformMetadata = "{\"os\":\"Android ${Build.VERSION.RELEASE}\",\"sdk\":${Build.VERSION.SDK_INT},\"model\":\"${Build.MODEL}\"}"
         }
         Libbox.setup(options)
     }
