@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <androidx.camera.view.PreviewView android:id="@+id/preview"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <TextView android:id="@+id/timer" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="48dp"
+        android:background="@drawable/glass" android:paddingHorizontal="16dp" android:paddingVertical="6dp"
+        android:textColor="#FF5A4F" android:text="" android:visibility="gone" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:orientation="vertical" android:paddingBottom="28dp"
+        android:gravity="center_horizontal">
+
+        <LinearLayout android:id="@+id/zoomRow" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:orientation="horizontal"
+            android:background="@drawable/glass" android:padding="4dp" />
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="96dp" android:layout_marginTop="14dp">
+            <View android:id="@+id/shutter" android:layout_width="76dp" android:layout_height="76dp"
+                android:layout_gravity="center" android:background="@drawable/shutter" />
+            <TextView android:id="@+id/flip" android:layout_width="52dp" android:layout_height="52dp"
+                android:layout_gravity="center_vertical|end" android:layout_marginEnd="32dp"
+                android:background="@drawable/glass" android:gravity="center" android:text="⟲"
+                android:textColor="#FFFFFF" android:textSize="22sp" />
+        </FrameLayout>
+
+        <LinearLayout android:id="@+id/modeRow" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:orientation="horizontal"
+            android:background="@drawable/glass" android:padding="4dp" />
+    </LinearLayout>
+</FrameLayout>
