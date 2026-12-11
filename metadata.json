@@ -1,0 +1,6 @@
+{
+  "name": "LayarAI",
+  "description": "Asisten AI floating overlay untuk menangkap isi layar dan memberikan jawaban cepat secara multimodal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

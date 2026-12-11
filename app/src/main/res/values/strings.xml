@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">LayarAI</string>
+    <string name="notification_channel_name">Layanan Floating AI</string>
+    <string name="notification_channel_desc">Menampilkan kontrol cepat tangkap layar LayarAI saat overlay aktif.</string>
+    <string name="notification_title">LayarAI Aktif</string>
+    <string name="notification_title_hidden">LayarAI (Gelembung Tersembunyi)</string>
+    <string name="notification_title_automating">LayarAI Menjalankan Aksi Otomatis</string>
+    <string name="notification_body_ready">Ketuk gelembung mengambang untuk membaca layar.</string>
+    <string name="notification_body_hidden">Gelembung disembunyikan. Ketuk Tampilkan untuk memunculkan kembali.</string>
+    <string name="notification_body_needs_projection">Ketuk untuk memperbarui izin tangkap layar.</string>
+    <string name="notification_action_capture">Tangkap Layar</string>
+    <string name="notification_action_hide">Sembunyikan</string>
+    <string name="notification_action_show">Tampilkan</string>
+    <string name="notification_action_cancel_auto">STOP AKSI</string>
+    <string name="notification_action_stop">Matikan</string>
+    <string name="accessibility_service_label">LayarAI Otomatisasi Layar</string>
+    <string name="accessibility_service_description">Mengizinkan LayarAI membaca struktur tombol atau kolom teks yang tampil di layar dan melakukan ketukan/pengisian otomatis hanya saat Anda mengaktifkan mode Auto-Jawab. LayarAI tidak membaca kolom kata sandi dan dapat dihentikan kapan saja lewat tombol STOP.</string>
+    <string name="cd_floating_bubble">Buka analisis layar LayarAI</string>
+    <string name="cd_close_panel">Perkecil ke gelembung</string>
+    <string name="cd_hide_bubble">Sembunyikan gelembung mengambang</string>
+    <string name="cd_copy_answer">Salin jawaban</string>
+    <string name="cd_recapture">Tangkap ulang layar</string>
+    <string name="cd_hero_illustration">Ilustrasi pemindai AI mengambang</string>
+    <string name="cd_custom_bubble_preview">Pratinjau ikon gelembung mengambang</string>
+</resources>
