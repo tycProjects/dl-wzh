@@ -1,0 +1,3 @@
+-keep class com.nexora.vpn.** { *; }
+-keep class com.wireguard.** { *; }
+-dontwarn org.bouncycastle.**

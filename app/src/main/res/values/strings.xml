@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NEXORA VPN</string>
+    <string name="subtitle_version">V1.0 • SECURE TUNNEL</string>
+    <string name="status_disconnected">DISCONNECTED</string>
+    <string name="status_connecting">CONNECTING…</string>
+    <string name="status_connected">CONNECTED</string>
+    <string name="status_error">CONNECTION FAILED</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_configurations">Configurations</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_settings">Settings</string>
+</resources>

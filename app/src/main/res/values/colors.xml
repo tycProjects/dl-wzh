@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <color name="navy_bg_primary">#080E1E</color>
+    <color name="navy_surface">#10192E</color>
+    <color name="navy_surface_elevated">#17233E</color>
+    <color name="navy_border">#233356</color>
+
+    
+    <color name="blue_accent">#2979FF</color>
+    <color name="blue_accent_glow">#448AFF</color>
+    <color name="blue_accent_dark">#1565C0</color>
+    <color name="cyan_highlight">#00E5FF</color>
+
+    
+    <color name="status_connected">#00E676</color>
+    <color name="status_connecting">#FFAB00</color>
+    <color name="status_disconnected">#78909C</color>
+    <color name="status_error">#FF5252</color>
+
+    
+    <color name="text_primary">#F4F7FC</color>
+    <color name="text_secondary">#9EB0D0</color>
+    <color name="text_muted">#5E7299</color>
+</resources>
