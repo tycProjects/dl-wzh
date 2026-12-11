@@ -165,7 +165,7 @@ public class MainActivity extends Activity {
         status.setText("CONNECTING…");
     }
 
-    private void refreshStatus() { status.setText(QtVpnService.currentState); }
+    private void refreshStatus() { status.setText(QtVpnService.getCurrentState()); }
     private void handleIncoming(Intent intent) { if (intent != null && intent.getDataString() != null && input != null) input.setText(intent.getDataString()); }
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 }
