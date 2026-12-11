@@ -135,8 +135,17 @@ object OverlayWindowController {
                         } else {
                             settings.blurRadius
                         }
-                        if (lp.blurBehindRadius != targetBlur) {
-                            lp.blurBehindRadius = targetBlur
+                        // Use reflection to access blurBehindRadius field
+                        val currentBlur = try {
+                            lp.javaClass.getField("blurBehindRadius").getInt(lp)
+                        } catch (_: Exception) {
+                            -1
+                        }
+                        if (currentBlur != targetBlur) {
+                            try {
+                                lp.javaClass.getField("blurBehindRadius").setInt(lp, targetBlur)
+                            } catch (_: Exception) {
+                            }
                             try {
                                 windowManager?.updateViewLayout(container, lp)
                             } catch (_: Exception) {
