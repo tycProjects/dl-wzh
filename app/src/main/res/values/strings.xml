@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Liquid Glass Control</string>
+    <string name="accessibility_service_label">Liquid Glass Edge Triggers</string>
+    <string name="accessibility_service_description">Detects top-edge swipes to open your Liquid Glass Control Center and Notification Shade, and enables quick actions like Screenshot and Lock Screen.</string>
+    <string name="notification_listener_label">Liquid Glass Notifications</string>
+</resources>
