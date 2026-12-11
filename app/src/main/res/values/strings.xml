@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_description">Deixa o toque passar para o jogo enquanto o shader do VMshader está ligado. O VMshader não lê a tela nem o que você digita por este serviço. A permissão de gestos só é usada se você ligar \"Encaminhar toque\" nos ajustes.</string>
+</resources>

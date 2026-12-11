@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VMshader</title>
+  <style>
+    :root {
+      --bg-sky: #9ecbfa;
+      --card-white: #ffffff;
+      --text-outline: #79aee8;
+      --text-fill: #ffffff;
+      --off-color: #e03a3e;
+      --on-color: #6fd638;
+      --active-tint: #eaf4ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Comic Sans MS", Arial, sans-serif;
+      background-color: var(--bg-sky);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 40px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+    }
+
+    .screen {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .outlined-text {
+      color: var(--text-fill);
+      -webkit-text-stroke: 1.35px var(--text-outline);
+      text-shadow: 0 2px 0 rgba(105, 155, 214, 0.35);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    /* Cabeçalho com as três barrinhas em cima no canto da tela */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #b9dcff 0%, #86bdf5 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(55, 105, 165, 0.2);
+      flex-shrink: 0;
+    }
+
+    .logo-vm {
+      font-size: 24px;
+      line-height: 1;
+      color: #ffffff;
+      -webkit-text-stroke: 1.5px #6da5e6;
+      font-weight: 900;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #ffffff;
+      -webkit-text-stroke: 0.8px #6da5e6;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .app-title {
+      font-size: 24px;
+    }
+
+    /* Três barrinhas no canto superior direito */
+    .top-corner-bars-btn {
+      width: 48px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: var(--card-white);
+      border: 2px solid #d5e8fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.32);
+      flex-shrink: 0;
+    }
+
+    .top-corner-bars-btn:active {
+      transform: translateY(2px);
+    }
+
+    .top-corner-bars-btn span {
+      width: 24px;
+      height: 4px;
+      border-radius: 4px;
+      background-color: #ffffff;
+      border: 1.5px solid #79aee8;
+      display: block;
+    }
+
+    /* Menu gaveta ao clicar nas 3 barrinhas do canto superior */
+    .corner-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 20px rgba(45, 90, 145, 0.25);
+    }
+
+    .corner-drawer.open {
+      display: flex;
+    }
+
+    .drawer-title {
+      font-size: 15px;
+      color: #3a75bd;
+      font-weight: 800;
+    }
+
+    .drawer-item {
+      background: #eef6ff;
+      border: 1.5px solid #b5d6fa;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #295994;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .pill-btn {
+      width: 100%;
+      background-color: var(--card-white);
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(114, 162, 222, 0.35);
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-half-width {
+      width: 68%;
+      align-self: center;
+    }
+
+    .preview-wrapper {
+      width: 68%;
+      aspect-ratio: 1 / 1;
+      align-self: center;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #46484c;
+      box-shadow: 0 6px 14px rgba(40, 75, 120, 0.25);
+      margin-top: 2px;
+      position: relative;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.2s ease;
+    }
+
+    .preset-label {
+      text-align: center;
+      font-size: 17px;
+      margin-top: 2px;
+    }
+
+    /* Quality | resolution scale com a barrinha ao lado que abre Full 100%, half 75% e low 50% */
+    .resolution-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 86%;
+      align-self: center;
+      margin-top: 4px;
+    }
+
+    .res-header-btn {
+      width: 100%;
+      background-color: var(--card-white);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 46px 12px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .res-header-btn:active {
+      transform: translateY(1px);
+    }
+
+    .res-header-icon {
+      position: absolute;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px;
+    }
+
+    .res-header-icon span {
+      width: 24px;
+      height: 4px;
+      border-radius: 4px;
+      border: 1.5px solid #79aee8;
+      background: #ffffff;
+      display: block;
+    }
+
+    .res-options-list {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .res-options-list.open {
+      display: flex;
+    }
+
+    .res-btn {
+      width: 100%;
+      background-color: var(--card-white);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .res-btn.active {
+      border-color: #5c9be6;
+      background-color: var(--active-tint);
+    }
+
+    /* Efeitos */
+    .section-title {
+      font-size: 22px;
+      margin-left: 16px;
+    }
+
+    .effects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 86%;
+      align-self: center;
+    }
+
+    .effect-row {
+      background-color: var(--card-white);
+      border-radius: 999px;
+      padding: 8px 14px 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .effect-name {
+      font-size: 16px;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      width: 44px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1.5px solid #b6d4f5;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .toggle-btn.off-btn {
+      color: var(--off-color);
+    }
+
+    .toggle-btn.off-btn.selected {
+      background-color: #ffe5e6;
+      border-color: var(--off-color);
+    }
+
+    .toggle-btn.on-btn {
+      color: var(--on-color);
+    }
+
+    .toggle-btn.on-btn.selected {
+      background-color: #e9fce0;
+      border-color: var(--on-color);
+    }
+
+    /* Launch Roblox */
+    .launch-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .launch-label {
+      font-size: 20px;
+    }
+
+    .launch-btn {
+      width: 68%;
+      padding: 14px 20px;
+      font-size: 20px;
+    }
+
+    .target-note {
+      font-size: 12px;
+      color: #264973;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    /* ========================================================================
+       JANELA FLUTUANTE IGUAL AO ESBOÇO: CARTÃO GRANDE VERTICAL BEM ARREDONDADO
+       ======================================================================== */
+    .floating-window-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      z-index: 150;
+    }
+
+    .floating-window-backdrop.visible {
+      display: flex;
+    }
+
+    .floating-home-card {
+      width: 100%;
+      max-width: 340px;
+      height: 56vh;
+      min-height: 360px;
+      max-height: 520px;
+      background-color: var(--bg-sky);
+      border: 3px solid #ffffff;
+      border-radius: 56px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .fw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fw-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fw-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #b9dcff 0%, #86bdf5 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fw-logo span:first-child {
+      font-size: 18px;
+      line-height: 1;
+      color: #ffffff;
+      -webkit-text-stroke: 1.2px #6da5e6;
+      font-weight: 900;
+    }
+
+    .fw-logo span:last-child {
+      font-size: 9px;
+      color: #ffffff;
+      -webkit-text-stroke: 0.6px #6da5e6;
+      font-weight: 800;
+    }
+
+    .fw-title {
+      font-size: 20px;
+    }
+
+    .fw-close-bars {
+      width: 44px;
+      height: 40px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #d5e8fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .fw-close-bars span {
+      width: 22px;
+      height: 3.5px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1.5px solid #79aee8;
+    }
+
+    .fw-activate-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 2.5px solid var(--off-color);
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--off-color);
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(114, 162, 222, 0.35);
+      transition: transform 0.08s ease;
+    }
+
+    .fw-activate-btn:active {
+      transform: translateY(2px);
+    }
+
+    .fw-activate-btn.active {
+      border-color: var(--on-color);
+      color: #48b81d;
+      background: #f4ffef;
+    }
+
+    .fw-placeholder-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .fw-overlays-area {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .fw-overlays-area.open {
+      display: flex;
+    }
+
+    .fw-section-label {
+      font-size: 18px;
+      margin-left: 8px;
+    }
+
+    .fw-effect-row {
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 7px 12px 7px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .fw-effect-name {
+      font-size: 15px;
+    }
+
+    .fw-toggle-pair {
+      display: flex;
+      gap: 5px;
+    }
+
+    .fw-toggle-pair button {
+      width: 40px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1.5px solid #b6d4f5;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fw-toggle-pair button.off-btn {
+      color: var(--off-color);
+    }
+
+    .fw-toggle-pair button.off-btn.selected {
+      background: #ffe5e6;
+      border-color: var(--off-color);
+    }
+
+    .fw-toggle-pair button.on-btn {
+      color: var(--on-color);
+    }
+
+    .fw-toggle-pair button.on-btn.selected {
+      background: #e9fce0;
+      border-color: var(--on-color);
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f3a5c;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+    }
+
+    /* Tela de "Importando shaders..." ao clicar em Launch, mesmo tema do Home */
+    .import-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 115, 175, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .import-backdrop.open {
+      display: flex;
+    }
+
+    .import-card {
+      width: 100%;
+      max-width: 300px;
+      background-color: var(--bg-sky);
+      border: 3px solid #ffffff;
+      border-radius: 26px;
+      padding: 26px 20px;
+      box-shadow: 0 12px 28px rgba(35, 75, 125, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .import-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.55);
+      border-top-color: #ffffff;
+      animation: vmspin 0.8s linear infinite;
+    }
+
+    @keyframes vmspin {
+      to { transform: rotate(360deg); }
+    }
+
+    .import-title {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .import-sub {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+    }
+  
+    /* Tela / Modal de Criar Preset no mesmo tema do Home */
+    .preset-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 115, 175, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 150;
+      overflow-y: auto;
+    }
+
+    .preset-modal-backdrop.open {
+      display: flex;
+    }
+
+    .preset-modal-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-sky);
+      border: 3px solid #ffffff;
+      border-radius: 26px;
+      padding: 18px 16px 22px;
+      box-shadow: 0 12px 28px rgba(35, 75, 125, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preset-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preset-modal-title {
+      font-size: 20px;
+    }
+
+    .preset-close-btn {
+      background: var(--card-white);
+      border: 2px solid #d5e8fc;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(114, 162, 222, 0.3);
+    }
+
+    .preset-field-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(70, 120, 180, 0.16);
+    }
+
+    .preset-field-label {
+      font-size: 15px;
+    }
+
+    .preset-name-input {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #9ecbfa;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #26568f;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .preset-name-input:focus {
+      border-color: #6da5e6;
+      box-shadow: 0 0 0 3px rgba(121, 174, 232, 0.25);
+    }
+
+    .preset-effects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preset-effect-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 0 rgba(114, 162, 222, 0.22);
+    }
+
+    .preset-effect-chip input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #6fd638;
+      cursor: pointer;
+    }
+
+    .preset-img-preview-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #46484c;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preset-img-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preset-save-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #eef7ff 100%);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(114, 162, 222, 0.38);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Janela flutuante grande arredondada no mesmo estilo do Home -->
+  <div class="floating-window-backdrop" id="floatingWindowBackdrop" aria-label="Janela flutuante VMshader">
+    <div class="floating-home-card">
+      <div class="fw-header">
+        <div class="fw-header-left">
+          <div class="fw-logo" aria-hidden="true">
+            <span>vm</span>
+            <span>shader</span>
+          </div>
+          <span class="fw-title outlined-text">VMshader</span>
+        </div>
+        <button type="button" class="fw-close-bars" id="fwMinimizeBtn" aria-label="Fechar prévia da janela">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Botão ativar SHADER (normalmente OFF) -->
+      <button type="button" class="fw-activate-btn" id="fwActivateShaderBtn">
+        ativar SHADER: OFF
+      </button>
+
+      <div class="fw-placeholder-box" id="fwPlaceholderBox">
+        <span class="outlined-text" style="font-size:15px;">
+          Toque em "ativar SHADER" para mostrar os overlays dos efeitos
+        </span>
+      </div>
+
+      <!-- Overlays dos efeitos que aparecem quando clicar em ativar SHADER -->
+      <div class="fw-overlays-area" id="fwOverlaysArea">
+        <span class="fw-section-label outlined-text">effects</span>
+        <div id="fwEffectsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-container">
+    <!-- TELA 1 -->
+    <section class="screen" aria-label="VMshader Home">
+      <div class="header">
+        <div class="header-left">
+          <div class="logo-box" aria-hidden="true">
+            <span class="logo-vm">vm</span>
+            <span class="logo-sub">shader</span>
+          </div>
+          <h1 class="app-title outlined-text">VMshader home</h1>
+        </div>
+
+        <!-- As três barrinhas em cima no canto da tela -->
+        <button
+          type="button"
+          class="top-corner-bars-btn"
+          id="topCornerMenuBtn"
+          aria-label="Menu superior"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Painel aberto ao tocar nas 3 barrinhas do canto superior -->
+      <div class="corner-drawer" id="cornerDrawer">
+        <span class="drawer-title">Menu rápido • VMshader</span>
+        <button type="button" class="drawer-item" id="drawerOverlayPermBtn">
+          1. Permitir sobreposição de apps
+        </button>
+        <button type="button" class="drawer-item" id="drawerPreviewHudBtn">
+          2. Ver janela flutuante ("ativar SHADER")
+        </button>
+        <button type="button" class="drawer-item" id="drawerResetBtn">
+          3. Resetar efeitos para OFF
+        </button>
+        <button type="button" class="drawer-item" id="drawerOptimizationBtn">
+          4. Optimization
+        </button>
+        <button type="button" class="drawer-item" id="drawerMoreSettingsBtn">
+          5. More settings (coming soon)
+        </button>
+        <button type="button" class="drawer-item" id="drawerCustomizationBtn">
+          6. Customization (coming soon)
+        </button>
+      </div>
+
+      <button type="button" class="pill-btn btn-half-width outlined-text" id="importPresetBtn">
+        import preset
+      </button>
+      <input type="file" id="presetFileInput" accept=".json,.txt,.cfg" hidden />
+
+      <button type="button" class="pill-btn btn-half-width outlined-text" id="createPresetBtn">
+        create preset
+      </button>
+
+      <div class="preview-wrapper">
+        <img
+          id="previewImage"
+          class="preview-img"
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><rect width='300' height='300' fill='%2355585e'/><rect x='20' y='30' width='65' height='95' fill='%2343464b'/><rect x='215' y='45' width='65' height='110' fill='%2343464b'/><rect x='115' y='105' width='70' height='65' fill='%23f5c542'/><rect x='110' y='170' width='80' height='70' fill='%23e63946'/><rect x='120' y='240' width='25' height='45' fill='%23f4a261'/><rect x='155' y='240' width='25' height='45' fill='%23e76f51'/><circle cx='150' cy='132' r='22' fill='%23d49b6a'/></svg>"
+          alt="Pré-visualização do preset selecionado"
+        />
+      </div>
+
+      <p class="preset-label outlined-text" id="selectedPresetText">
+        Selected PRESET: example
+      </p>
+
+      <!-- Quality | resolution scale com a barrinha ao lado que abre Full 100%, half 75% e low 50% -->
+      <div class="resolution-group" role="group" aria-label="Quality and resolution scale">
+        <button
+          type="button"
+          class="res-header-btn"
+          id="qualityBarToggleBtn"
+          aria-expanded="false"
+        >
+          <span class="outlined-text" id="qualityBarLabel">quality | resolution scale</span>
+          <div class="res-header-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+
+        <div class="res-options-list" id="resOptionsList">
+          <button type="button" class="res-btn active outlined-text" data-scale="1.0" data-label="Full 100%">
+            Full | 100%
+          </button>
+          <button type="button" class="res-btn outlined-text" data-scale="0.75" data-label="half 75%">
+            half | 75%
+          </button>
+          <button type="button" class="res-btn outlined-text" data-scale="0.5" data-label="low 50%">
+            low | 50%
+          </button>
+        </div>
+      </div>
+
+      <!-- Seção integrada no layout: Depth Buffer -->
+      <div class="resolution-group" id="depthBufferSection" role="group" aria-label="Depth Buffer Settings">
+        <button
+          type="button"
+          class="res-header-btn"
+          id="depthBarToggleBtn"
+          aria-expanded="false"
+        >
+          <span class="outlined-text" id="depthBarLabel">depth buffer | OFF</span>
+          <div class="res-header-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+
+        <div class="res-options-list" id="depthOptionsList" style="background:#ffffff; border-radius:16px; padding:12px 14px; box-shadow:0 3px 0 rgba(114, 162, 222, 0.3);">
+          <div class="effect-row" style="box-shadow:none; padding:4px 2px;">
+            <span class="effect-name outlined-text">depth buffer</span>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn off-btn selected" id="depthOffBtn">off</button>
+              <button type="button" class="toggle-btn on-btn" id="depthOnBtn">on</button>
+            </div>
+          </div>
+
+          <div class="effect-row" style="box-shadow:none; padding:4px 2px;">
+            <span class="effect-name outlined-text">visualizar mapa (debug)</span>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn off-btn selected" id="depthDebugOffBtn">off</button>
+              <button type="button" class="toggle-btn on-btn" id="depthDebugOnBtn">on</button>
+            </div>
+          </div>
+
+          <div class="effect-row" style="box-shadow:none; padding:4px 2px;">
+            <span class="effect-name outlined-text">inverter profundidade</span>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn off-btn selected" id="depthInvertOffBtn">off</button>
+              <button type="button" class="toggle-btn on-btn" id="depthInvertOnBtn">on</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:4px; padding:4px 2px;">
+            <span class="outlined-text" id="depthFarValueLabel" style="font-size:14px;">alcance (far): 1.00</span>
+            <input type="range" id="depthFarSlider" min="0.2" max="2.0" step="0.05" value="1.0" style="width:100%;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2 -->
+    <section class="screen" aria-label="Effects and launch">
+      <h2 class="section-title outlined-text">effects</h2>
+
+      <div class="effects-list" id="effectsList"></div>
+
+      <div class="launch-section" style="margin-bottom:10px;">
+        <span class="launch-label outlined-text">pastas de shaders</span>
+        <button type="button" class="pill-btn launch-btn outlined-text" id="importShadersBtn">importar pasta de shaders</button>
+        <span class="target-note">Aceita pastas com .frag/.glsl ou ReShade (.fx). Depois: painel no jogo &gt; aba Pastas.</span>
+      </div>
+
+      <div class="launch-section">
+        <span class="launch-label outlined-text">launch roblox</span>
+        <button type="button" class="pill-btn launch-btn outlined-text" id="launchBtn">
+          launch
+        </button>
+        <span class="target-note" id="overlayStatusBadge">
+          Alvo: Roblox padrão (com.roblox.client) • Sobreposição de apps
+        </span>
+      </div>
+
+      <p class="footer-credit outlined-text">inspired by prismshade</p>
+    </section>
+  </main>
+
+  
+  <!-- TELA / MODAL DE CRIAR PRESET (MESMO TEMA DO HOME) -->
+  <div class="preset-modal-backdrop" id="createPresetModal" role="dialog" aria-modal="true" aria-labelledby="createPresetTitle">
+    <div class="preset-modal-card">
+      <div class="preset-modal-header">
+        <h2 class="preset-modal-title outlined-text" id="createPresetTitle">criar preset</h2>
+        <button type="button" class="preset-close-btn outlined-text" id="closePresetModalBtn">voltar</button>
+      </div>
+
+      <!-- 1. Nome do preset -->
+      <div class="preset-field-card">
+        <label class="preset-field-label outlined-text" for="presetNameInput">nome do preset</label>
+        <input
+          type="text"
+          id="presetNameInput"
+          class="preset-name-input"
+          placeholder="ex: meu_preset_roblox"
+          maxlength="60"
+        />
+      </div>
+
+      <!-- 2. Efeitos do shader para adicionar -->
+      <div class="preset-field-card">
+        <span class="preset-field-label outlined-text">efeitos do shader para adicionar</span>
+        <div class="preset-effects-grid" id="presetCreatorEffectsList"></div>
+      </div>
+
+      <!-- 3. Importar imagem -->
+      <div class="preset-field-card">
+        <span class="preset-field-label outlined-text">importar imagem</span>
+        <button type="button" class="pill-btn outlined-text" id="pickPresetImageBtn" style="padding: 10px 16px; font-size: 15px;">
+          escolher imagem
+        </button>
+        <input type="file" id="presetImageInput" accept="image/*" hidden />
+        <div class="preset-img-preview-box">
+          <img id="presetCreatorImgPreview" src="" alt="Imagem do preset" />
+        </div>
+      </div>
+
+      <!-- Botão criar -> salva/baixa automaticamente como .txt -->
+      <button type="button" class="preset-save-btn outlined-text" id="confirmCreatePresetTxtBtn">
+        criar preset (.txt)
+      </button>
+    </div>
+  </div>
+
+  <div class="status-toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="import-backdrop" id="importBackdrop" role="status" aria-live="polite">
+    <div class="import-card">
+      <div class="import-spinner"></div>
+      <div class="import-title" id="importTitle">Importando shaders...</div>
+      <div class="import-sub" id="importSub">Aplicando suas pastas de shaders</div>
+    </div>
+  </div>
+
+  <script>
+/*
+ * fx2glsl.js - conversor ReShade .fx (HLSL) -> GLSL ES 3.00 para o VMshader.
+ * Usado de duas formas (mesmo codigo):
+ *   - no celular, dentro do WebView (index.html), ao importar uma pasta de shaders;
+ *   - no PC: node tools/fx2glsl.js <pasta_fx> <pasta_saida>   (gera os .frag dos assets).
+ *
+ * Suporta efeitos de UMA passagem que leem so a imagem do jogo (ReShade::BackBuffer): correcao de cor,
+ * LUT (textura PNG), nitidez, granulado, aberracao cromatica etc. NAO suporta: varias passagens, render
+ * targets proprios, depth buffer do ReShade, texto na tela. Esses arquivos sao pulados com o motivo.
+ * Conversao textual (sem compilador HLSL): se o GLSL resultante nao compilar no aparelho, o app mostra o
+ * erro e pula o efeito, sem derrubar os demais.
+ *
+ * Formato de saida (tambem aceito como shader "nativo" nas pastas):
+ *   #version 300 es ... uniform sampler2D uSceneTex; uniform vec2 uResolution; uniform float uTime;
+ *   in vec2 vTexCoord; out vec4 fragColor;
+ *   uniform float NOME; //@param MIN MAX PADRAO TIPO "Rotulo"      (TIPO: f = decimal, i = inteiro, b = liga/desliga)
+ *   uniform sampler2D NOME; //@tex arquivo.png                      (textura carregada do disco)
+ *   //@name Titulo do efeito
+ */
+(function (root) {
+  'use strict';
+
+  var RESERVED = ['input', 'output', 'filter', 'sample', 'common', 'partition', 'active', 'resource', 'patch',
+    'shared', 'buffer', 'image', 'layout', 'subroutine', 'centroid', 'flat', 'smooth', 'invariant', 'packed',
+    'fixed', 'sizeof', 'cast', 'union', 'enum', 'template', 'this', 'goto', 'long', 'short', 'public', 'extern',
+    'external', 'interface', 'unsigned', 'using', 'asm', 'class', 'volatile', 'typedef', 'noinline', 'superp'];
+  var RESERVED_RE = new RegExp('\\b(' + RESERVED.join('|') + ')\\b', 'g');
+
+  var HEADER = [
+    '#version 300 es',
+    'precision highp float;',
+    'precision highp int;',
+    'precision highp sampler2D;',
+    'uniform sampler2D uSceneTex;',
+    'uniform vec2 uResolution;',
+    'uniform float uTime;',
+    'in vec2 vTexCoord;',
+    'out vec4 fragColor;',
+    '#define __RESHADE__ 50900',
+    '#define BUFFER_COLOR_BIT_DEPTH 8',
+    '#define BUFFER_WIDTH uResolution.x',
+    '#define BUFFER_HEIGHT uResolution.y',
+    '#define BUFFER_RCP_WIDTH (1.0/uResolution.x)',
+    '#define BUFFER_RCP_HEIGHT (1.0/uResolution.y)',
+    '#define BUFFER_PIXEL_SIZE (1.0/uResolution)',
+    '#define BUFFER_SCREEN_SIZE uResolution',
+    '#define BUFFER_ASPECT_RATIO (uResolution.x/uResolution.y)',
+    '#define AspectRatio (uResolution.x/uResolution.y)',
+    '#define PixelSize (1.0/uResolution)',
+    '#define ScreenSize uResolution',
+    '#define lerp mix',
+    '#define frac fract',
+    '#define atan2 atan',
+    '#define rsqrt inversesqrt',
+    '#define ddx dFdx',
+    '#define ddy dFdy',
+    '#define mul(a,b) ((b)*(a))',
+    '#define mad(a,b,c) ((a)*(b)+(c))',
+    '#define fmod(x,y) ((x)-(y)*trunc((x)/(y)))',
+    '#define rcp(x) (1.0/(x))',
+    '#define log10(x) (log(x)*0.4342944819)',
+    '#define tex2D(s,c) texture(s,c)',
+    '#define tex2Dlod(s,c) textureLod(s,(c).xy,(c).w)',
+    '#define tex2Dbias(s,c) texture(s,(c).xy,(c).w)',
+    '#define tex2Dfetch(s,p) texelFetch(s,ivec2(p),0)',
+    '#define tex2Doffset(s,c,o) textureOffset(s,c,ivec2(o))',
+    '#define sincos(x,s,c) { s = sin(x); c = cos(x); }',
+    'float saturate(float x){return clamp(x,0.0,1.0);}',
+    'vec2 saturate(vec2 x){return clamp(x,0.0,1.0);}',
+    'vec3 saturate(vec3 x){return clamp(x,0.0,1.0);}',
+    'vec4 saturate(vec4 x){return clamp(x,0.0,1.0);}',
+    'vec2 pow(vec2 a,float b){return pow(a,vec2(b));}',
+    'vec3 pow(vec3 a,float b){return pow(a,vec3(b));}',
+    'vec4 pow(vec4 a,float b){return pow(a,vec4(b));}',
+    'float GetLinearizedDepth(vec2 uv){return 0.0;}   // sem depth buffer do ReShade: opcoes de profundidade nao fazem efeito'
+  ].join('\n');
+
+  // ---------------------------------------------------------------- utilidades de texto
+  function stripComments(s) {
+    return s.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"/g, function (m) {
+      if (m.charAt(0) === '"') return m;
+      if (m.charAt(1) === '*') return ' ' + m.replace(/[^\n]/g, '');
+      return '';
+    });
+  }
+
+  function matchBrace(s, open) {
+    var d = 0;
+    for (var i = open; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (c === '{') d++;
+      else if (c === '}') { d--; if (d === 0) return i; }
+    }
+    throw new Error('chave sem fechar');
+  }
+
+  function dirOf(p) { var i = p.lastIndexOf('/'); return i < 0 ? '' : p.slice(0, i); }
+
+  function expand(path, text, ctx, depth) {
+    if (depth > 10) throw new Error('include fundo demais');
+    text = stripComments(text.replace(/\r\n?/g, '\n'));
+    var out = [];
+    var lines = text.split('\n');
+    for (var li = 0; li < lines.length; li++) {
+      var line = lines[li];
+      var m = line.match(/^\s*#\s*include\s*["<]([^">]+)[">]/);
+      if (m) {
+        var name = m[1];
+        if (/(^|\/)(ReShade|ReShadeUI)\.fxh$/i.test(name)) continue;
+        var r = ctx.resolve(name, path);
+        if (!r) throw new Error('include nao encontrado: ' + name);
+        if (ctx.seen[r.path]) continue;
+        ctx.seen[r.path] = true;
+        out.push(expand(r.path, r.text, ctx, depth + 1));
+        continue;
+      }
+      if (/^\s*#\s*(pragma|error|warning|line)\b/.test(line)) continue;
+      out.push(line);
+    }
+    return out.join('\n');
+  }
+
+  function removeNamespaces(s) {
+    var re = /\bnamespace\s+\w+\s*\{/;
+    var m;
+    while ((m = re.exec(s))) {
+      var open = m.index + m[0].length - 1;
+      var close = matchBrace(s, open);
+      s = s.slice(0, m.index) + s.slice(open + 1, close) + s.slice(close + 1);
+    }
+    return s;
+  }
+
+  function splitTop(s, sep) {
+    var parts = [], d = 0, cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (c === '(' || c === '[' || c === '{') d++;
+      else if (c === ')' || c === ']' || c === '}') d--;
+      if (c === sep && d === 0) { parts.push(cur); cur = ''; } else cur += c;
+    }
+    if (cur.trim().length) parts.push(cur);
+    return parts;
+  }
+
+  function splitItems(s) {
+    var items = [], i = 0, n = s.length;
+    while (i < n) {
+      while (i < n && /\s/.test(s.charAt(i))) i++;
+      if (i >= n) break;
+      if (s.charAt(i) === '#') {
+        var j0 = s.indexOf('\n', i);
+        if (j0 < 0) j0 = n;
+        items.push({ kind: 'pp', text: s.slice(i, j0) });
+        i = j0;
+        continue;
+      }
+      var j = i, dp = 0, db = 0, end = -1;
+      while (j < n) {
+        var c = s.charAt(j);
+        if (c === '(') dp++;
+        else if (c === ')') dp--;
+        else if (c === '{') db++;
+        else if (c === '}') {
+          db--;
+          if (db === 0 && dp === 0) {
+            var k = j + 1;
+            while (k < n && /\s/.test(s.charAt(k))) k++;
+            if (s.charAt(k) === ';') { end = k + 1; } else end = j + 1;
+            break;
+          }
+        } else if (c === ';' && db === 0 && dp === 0) { end = j + 1; break; }
+        j++;
+      }
+      if (end < 0) end = n;
+      items.push({ kind: 'code', text: s.slice(i, end) });
+      i = end;
+    }
+    return items;
+  }
+
+  function idents(text) {
+    var set = {}, re = /[A-Za-z_]\w*/g, m;
+    while ((m = re.exec(text))) set[m[0]] = true;
+    return set;
+  }
+
+  // ---------------------------------------------------------------- conversao de codigo
+  function convertTypes(s) {
+    s = s.replace(/\bfloat([234])x([234])\b/g, function (m, a, b) { return a === b ? 'mat' + a : 'matERRO' + a + 'x' + b; });
+    s = s.replace(/\b(?:float|half|double|min16float|min10float)([234])\b/g, 'vec$1');
+    s = s.replace(/\b(?:int|uint|dword|min16int|min16uint)([234])\b/g, 'vec$1');   // tudo vira float (GLSL ES nao converte int->float)
+    s = s.replace(/\bbool([234])\b/g, 'bvec$1');
+    s = s.replace(/\b(?:half|double|min16float|min10float|int|uint|dword|min16int|min16uint)\b/g, 'float');
+    s = s.replace(/\bsampler\b/g, 'sampler2D');
+    s = s.replace(/\bstatic\b\s*/g, '');
+    s = s.replace(/\b(?:inline|extern|precise|volatile|nointerpolation|linear|noperspective|centroid)\b\s*/g, '');
+    s = s.replace(/\[\s*(?:unroll|loop|branch|flatten|fastopt|forcecase|call)\s*(?:\([^)]*\))?\s*\]/g, '');
+    return s;
+  }
+
+  function convertNumbers(s) {
+    // 1.0f -> 1.0 ; 1.f -> 1.0 ; 5 -> 5.0 ; (nao mexe em 0x..., identificadores nem swizzles)
+    return s.replace(/(^|[^\w.])((?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)([fFhH]?)(?![\w.])/g, function (m, pre, num, suf) {
+      if (/^0[xX]/.test(num)) return m;
+      if (!/[.eE]/.test(num)) num += '.0';
+      else if (/\.$/.test(num)) num += '0';
+      else if (/^\./.test(num)) num = '0' + num;
+      return pre + num;
+    }).replace(/(\d)\.(?=[eE])/g, '$1.0');
+  }
+
+  function fixArrayIndex(s) {
+    return s.replace(/\[\s*(\d+)\.0\s*\]/g, '[$1]');
+  }
+
+  // vecN a = x;  ->  vecN a = vecN(x);   (HLSL aceita escalar -> vetor; GLSL nao)
+  function wrapVecInit(s) {
+    var re = /(^|[;{}(\s])((?:const\s+)?)(vec[234])\s+(\w+)\s*=\s*/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(s))) {
+      var start = m.index + m[0].length;
+      var d = 0, j = start;
+      for (; j < s.length; j++) {
+        var c = s.charAt(j);
+        if (c === '(' || c === '[' || c === '{') d++;
+        else if (c === ')' || c === ']' || c === '}') { if (d === 0) break; d--; }
+        else if ((c === ';' || c === ',') && d === 0) break;
+      }
+      var expr = s.slice(start, j);
+      if (/^\s*\{/.test(expr)) continue;
+      out += s.slice(last, start) + m[3] + '(' + expr.trim() + ')';
+      last = j;
+      re.lastIndex = j;
+    }
+    return out + s.slice(last);
+  }
+
+
+  function backOperand(s, end) {            // end = indice logo depois do operando
+    var i = end - 1;
+    while (i >= 0 && /\s/.test(s.charAt(i))) i--;
+    var stop = i + 1;
+    for (;;) {
+      var c = s.charAt(i);
+      if (c === ')' || c === ']') {
+        var d = 0;
+        for (; i >= 0; i--) {
+          var ch = s.charAt(i);
+          if (ch === ')' || ch === ']') d++;
+          else if (ch === '(' || ch === '[') { d--; if (d === 0) break; }
+        }
+        i--;
+        while (i >= 0 && /[\w.]/.test(s.charAt(i))) i--;
+        break;
+      } else if (/[\w.]/.test(c)) {
+        while (i >= 0 && /[\w.]/.test(s.charAt(i))) i--;
+        break;
+      } else break;
+    }
+    return { start: i + 1, stop: stop };
+  }
+
+  function fwdOperand(s, from) {
+    var i = from;
+    while (i < s.length && /\s/.test(s.charAt(i))) i++;
+    var start = i;
+    if (s.charAt(i) === '-' || s.charAt(i) === '+') i++;
+    while (i < s.length && /[\w.]/.test(s.charAt(i))) i++;
+    while (s.charAt(i) === '(' || s.charAt(i) === '[') {
+      var d = 0;
+      for (; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if (ch === '(' || ch === '[') d++;
+        else if (ch === ')' || ch === ']') { d--; if (d === 0) { i++; break; } }
+      }
+      while (i < s.length && /[\w.]/.test(s.charAt(i))) i++;
+    }
+    return { start: start, end: i };
+  }
+
+  // a % b  ->  mod(a, b)   (GLSL ES nao tem % em float)
+  function fixMod(s) {
+    var out = s, guard = 0;
+    for (;;) {
+      if (guard++ > 500) break;
+      var k = -1;
+      for (var i = 0; i < out.length; i++) {
+        if (out.charAt(i) === '%' && out.charAt(i + 1) !== '=') {
+          var ls = out.lastIndexOf('\n', i);
+          if (/^\s*#/.test(out.slice(ls + 1, i))) continue;
+          k = i; break;
+        }
+      }
+      if (k < 0) break;
+      var L = backOperand(out, k), R = fwdOperand(out, k + 1);
+      out = out.slice(0, L.start) + 'mod(' + out.slice(L.start, L.stop).trim() + ', ' + out.slice(k + 1, R.end).trim() + ')' + out.slice(R.end);
+    }
+    return out;
+  }
+
+  // switch (x) { case 1.0: ... }  ->  switch (int(x)) { case 1: ... }
+  function fixSwitch(s) {
+    var re = /\bswitch\s*\(/g, m;
+    while ((m = re.exec(s))) {
+      var open = m.index + m[0].length - 1, d = 0, j = open;
+      for (; j < s.length; j++) {
+        if (s.charAt(j) === '(') d++;
+        else if (s.charAt(j) === ')') { d--; if (d === 0) break; }
+      }
+      s = s.slice(0, open) + '(int(' + s.slice(open + 1, j) + '))' + s.slice(j + 1);
+      re.lastIndex = open + 4;
+    }
+    return s.replace(/\bcase\s+(-?\d+)\.0\s*:/g, 'case $1:');
+  }
+
+  function convertCode(s) {
+    s = s.replace(/\bReShade::BackBuffer\b/g, 'uSceneTex');
+    s = s.replace(/\bReShade::/g, '');
+    s = s.replace(/\b\w+::/g, '');
+    s = convertTypes(s);
+    s = convertNumbers(s);
+    s = fixArrayIndex(s);
+    s = wrapVecInit(s);
+    s = fixMod(s);
+    s = fixSwitch(s);
+    return s;
+  }
+
+  // ---------------------------------------------------------------- conversao principal
+  /**
+   * convert(path, text, resolve) -> { ok, glsl, reason, name, params:[{name,kind,min,max,def,label}], textures:[arquivo] }
+   * resolve(nomeInclude, arquivoAtual) -> { path, text } | null
+   */
+  function convert(path, text, resolve) {
+    var res = { ok: false, glsl: '', reason: '', name: '', params: [], textures: [] };
+    try {
+      var ctx = { resolve: resolve, seen: {} };
+      ctx.seen[path] = true;
+      var s = expand(path, text, ctx, 0);
+      s = s.replace(/\\\n/g, ' ');
+
+      // mascara strings ("..." -> "@sN@") para ; < > nao atrapalharem
+      var strings = [];
+      s = s.replace(/"(?:\\.|[^"\\\n])*"/g, function (m) { strings.push(m.slice(1, -1)); return '"@s' + (strings.length - 1) + '@"'; });
+      s = s.replace(RESERVED_RE, '_vm_$1');
+      s = removeNamespaces(s);
+
+      function strOf(v) { var m = v && v.match(/@s(\d+)@/); return m ? strings[+m[1]] : null; }
+
+      // #define NOME "texto"  (nomes de textura)
+      var strDefs = {};
+      s = s.replace(/^[ \t]*#[ \t]*define[ \t]+(\w+)[ \t]+("@s\d+@")[ \t]*$/gm, function (m, n, v) { strDefs[n] = strOf(v); return ''; });
+      // macros usados em #if / #elif mantem inteiros
+      var condNames = {};
+      s.replace(/^[ \t]*#[ \t]*(?:if|elif)\b(.*)$/gm, function (m, rest) { var ids = idents(rest); for (var k in ids) condNames[k] = true; return m; });
+
+      // ---- technique
+      var passInfo = null, techName = '';
+      var techRe = /\btechnique\w*\s+(\w+)\s*(?:<[^<>]*>)?\s*\{/;
+      var tm;
+      while ((tm = techRe.exec(s))) {
+        var open = tm.index + tm[0].length - 1;
+        var close = matchBrace(s, open);
+        var body = s.slice(open + 1, close);
+        s = s.slice(0, tm.index) + s.slice(close + 1);
+        if (passInfo) continue;                       // so a primeira technique
+        var passes = [], pm, pre = /\bpass\s*(\w*)\s*(?:<[^<>]*>)?\s*\{([^{}]*)\}/g;
+        while ((pm = pre.exec(body))) passes.push(pm[2]);
+        if (!passes.length) { res.reason = 'technique sem pass'; return res; }
+        if (passes.length > 1) { res.reason = 'varias passagens (' + passes.length + ')'; return res; }
+        var ps = passes[0].match(/PixelShader\s*=\s*(?:compile\s+\w+\s+)?(\w+)/);
+        if (!ps) { res.reason = 'sem PixelShader'; return res; }
+        if (/\bRenderTarget\d?\b|\bClearRenderTargets\b|\bBlendEnable\b/.test(passes[0])) { res.reason = 'usa render target/blend proprio'; return res; }
+        passInfo = ps[1];
+        techName = tm[1];
+      }
+      if (!passInfo) { res.reason = 'sem technique'; return res; }
+
+      // ---- texturas e samplers
+      var texInfo = {};
+      s = s.replace(/\btexture\w*\s+(\w+)\s*(?:<([^<>]*)>)?\s*(?:\{[^{}]*\})?\s*(?::\s*\w+)?\s*;/g, function (m, name, ann) {
+        var src = null;
+        if (ann) {
+          var sm = ann.match(/\bsource\s*=\s*([^;]+);/);
+          if (sm) { var v = sm[1].trim(); src = strOf(v) || strDefs[v] || null; }
+        }
+        texInfo[name] = { source: src, backbuffer: /:\s*COLOR/.test(m) || /^BackBuffer/i.test(name) };
+        return '';
+      });
+      var samplers = {};
+      s = s.replace(/\bsampler(?:2D)?\s+(\w+)\s*\{([^{}]*)\}\s*;/g, function (m, name, body) {
+        var tm2 = body.match(/\bTexture\s*=\s*(\w+)/);
+        samplers[name] = tm2 ? tm2[1] : null;
+        return '';
+      });
+
+      // ---- uniforms
+      var params = [], vecConsts = {};
+      s = s.replace(/\buniform\s+(\w+)\s+(\w+)\s*(?:<([^<>]*)>)?\s*(?:=\s*([^;]+))?;/g, function (m, type, name, ann, def) {
+        ann = ann || '';
+        var num = function (key, dflt) {
+          var mm = ann.match(new RegExp('\\b' + key + '\\s*=\\s*(-?[\\d.]+(?:[eE][+-]?\\d+)?)'));
+          return mm ? parseFloat(mm[1]) : dflt;
+        };
+        var srcm = ann.match(/\bsource\s*=\s*([^;]+);/);
+        var source = srcm ? (strOf(srcm[1].trim()) || '') : '';
+        var scalar = /^(float|half|double|int|uint|bool|min16float)$/.test(type);
+        if (source) {
+          if (source === 'timer') return '#define ' + name + ' (uTime*1000.0)\n';
+          if (source === 'frametime') return '#define ' + name + ' 16.6\n';
+          if (source === 'framecount') return '#define ' + name + ' floor(uTime*60.0)\n';
+          if (source === 'pingpong' || source === 'random') return '#define ' + name + ' 0.0\n';
+          return '';
+        }
+        if (!scalar) {
+          var cdef = (def || '').trim();
+          var vt = convertTypes(type);
+          return 'const ' + vt + ' ' + name + ' = ' + (cdef ? cdef : vt + '(0.0)') + ';\n';
+        }
+        var kind = (type === 'bool') ? 'b' : (/int/.test(type) ? 'i' : 'f');
+        var dv = parseFloat((def || '0').replace(/[fF]\s*$/, '').replace(/^\s*(true)\s*$/, '1').replace(/^\s*(false)\s*$/, '0'));
+        if (isNaN(dv)) dv = 0;
+        var label = strOf((ann.match(/\bui_label\s*=\s*("@s\d+@")/) || [])[1]) || name;
+        var uit = strOf((ann.match(/\bui_type\s*=\s*("@s\d+@")/) || [])[1]) || '';
+        var items = strOf((ann.match(/\bui_items\s*=\s*("@s\d+@")/) || [])[1]) || '';
+        var mn = num('ui_min', 0), mx = num('ui_max', NaN);
+        if (kind === 'b') { mn = 0; mx = 1; }
+        else if (uit === 'combo' && items) { mn = 0; mx = Math.max(1, items.split('\\0').length - 2); }
+        else if (isNaN(mx)) mx = Math.max(1, dv * 2);
+        if (dv < mn) mn = dv;
+        if (dv > mx) mx = dv;
+        label = label.replace(/\\n/g, ' ').replace(/\\0/g, '').replace(/"/g, "'").replace(/\s+/g, ' ').trim().slice(0, 64);
+        params.push({ name: name, kind: kind, min: mn, max: mx, def: dv, label: label });
+        if (kind === 'b') return 'uniform float ' + name + '_f;\n#define ' + name + ' (' + name + '_f > 0.5)\n';
+        return 'uniform float ' + name + ';\n';
+      });
+
+      // ---- itens de topo, alcancabilidade a partir do PixelShader
+      var items2 = splitItems(s);
+      var defs = {};          // nome -> [indices]
+      items2.forEach(function (it, idx) {
+        if (it.kind !== 'code') return;
+        var t = it.text, nm = null;
+        var br = t.indexOf('{'), pr = t.indexOf('(');
+        if (/^\s*struct\s+(\w+)/.test(t)) { nm = t.match(/^\s*struct\s+(\w+)/)[1]; it.kind = 'struct'; }
+        else if (pr >= 0 && (br < 0 || pr < br) && br >= 0 && !/=/.test(t.slice(0, pr))) {
+          var fm = t.slice(0, pr).match(/(\w+)\s*$/); if (fm) { nm = fm[1]; it.kind = 'func'; }
+        } else {
+          var head = t.split(/=|;|\[/)[0];
+          var dm = head.match(/(\w+)\s*$/); if (dm) { nm = dm[1]; it.kind = 'decl'; }
+        }
+        it.name = nm;
+        if (nm) (defs[nm] = defs[nm] || []).push(idx);
+      });
+      if (!defs[passInfo]) { res.reason = 'PixelShader ' + passInfo + ' nao encontrado'; return res; }
+
+      var keep = {}, work = [passInfo];
+      while (work.length) {
+        var nmk = work.pop();
+        if (!defs[nmk]) continue;
+        defs[nmk].forEach(function (ix) {
+          if (keep[ix]) return;
+          keep[ix] = true;
+          var ids = idents(items2[ix].text);
+          for (var k in ids) if (defs[k] && k !== nmk) work.push(k);
+          work.push(nmk);
+        });
+      }
+      // uniforms (decl 'uniform ...') so entram se usados: ja tratados pelo mesmo mecanismo (decl por nome)
+
+      // ---- assinatura do PixelShader
+      if (/depth/i.test(path.replace(/^.*\//, ''))) { res.reason = 'ferramenta de profundidade (sem depth buffer do ReShade)'; return res; }
+      var psItem = items2[defs[passInfo].filter(function (ix) { return items2[ix].kind === 'func'; })[0]];
+      if (!psItem) { res.reason = 'PixelShader invalido'; return res; }
+      var phead = psItem.text.slice(0, psItem.text.indexOf('{'));
+      var pm2 = phead.match(/^\s*([\w\s]*?)\s*(\w+)\s*\(([\s\S]*)\)\s*(?::\s*(\w+))?\s*$/);
+      if (!pm2) { res.reason = 'assinatura do PixelShader nao entendida'; return res; }
+      var retType = pm2[1].trim().replace(/^(?:in|out|inout)\s+/, '');
+      var plist = splitTop(pm2[3], ',');
+      var args = [], outDecl = '', outVar = '', outType = '';
+      for (var pi = 0; pi < plist.length; pi++) {
+        var p = plist[pi].trim();
+        var q = p.match(/^(?:(in|out|inout)\s+)?(\w+)\s+(\w+)\s*(?::\s*(\w+))?$/);
+        if (!q) { res.reason = 'parametro do PixelShader nao suportado: ' + p; return res; }
+        var qual = q[1] || 'in', ty = q[2], pn = q[3], sem = (q[4] || '').toUpperCase();
+        if (qual === 'out' && /^SV_TARGET\d*$/.test(sem)) {
+          outType = convertTypes(ty); outVar = '_vm_out'; outDecl = '  ' + outType + ' _vm_out;\n'; args.push('_vm_out');
+        } else if (/^(SV_POSITION|POSITION|VPOS)$/.test(sem) && ty === 'float4') args.push('vec4(vTexCoord * uResolution, 0.0, 1.0)');
+        else if (ty === 'float2') args.push('vTexCoord');
+        else if (ty === 'float4' && /^TEXCOORD\d*$/.test(sem)) args.push('vec4(vTexCoord, 0.0, 1.0)');
+        else if (ty === 'float3' && /^TEXCOORD\d*$/.test(sem)) args.push('vec3(vTexCoord, 0.0)');
+        else { res.reason = 'parametro ' + pn + ' (' + ty + ' : ' + sem + ') nao suportado'; return res; }
+      }
+      var call = passInfo + '(' + args.join(', ') + ')';
+      var mainBody;
+      if (outVar) {
+        mainBody = outDecl + '  ' + call + ';\n  fragColor = vec4(vec4(_vm_out).rgb, 1.0);\n';
+      } else if (retType === 'float4') mainBody = '  fragColor = vec4(' + call + '.rgb, 1.0);\n';
+      else if (retType === 'float3') mainBody = '  fragColor = vec4(' + call + ', 1.0);\n';
+      else { res.reason = 'retorno ' + retType + ' nao suportado'; return res; }
+      mainBody = '\nvoid main() {\n' + mainBody + '}\n';
+
+      // ---- montagem
+      var keptText = [];
+      items2.forEach(function (it, idx) {
+        if (it.kind === 'pp') keptText.push(it.text);
+        else if (keep[idx]) keptText.push(it.text);
+      });
+      // cabecalhos de funcao: tira semanticas (": SV_Position")
+      var joined = keptText.join('\n');
+      var usedIds = idents(joined);
+      var out = [];
+      // declaracoes de uniform sao itens 'decl'/'pp' ja filtrados; garante os que foram usados
+      var code = joined;
+      code = code.replace(/\)\s*:\s*[A-Za-z_]\w*\s*(?=\{)/g, ') ');                    // retorno : SV_Target
+      code = code.replace(/(\bfloat[234]?\b|\bint\b|\buint\b|\bhalf[234]?\b|\bfloat\d?x\d\b|\bbool\b|\bsampler\w*\b)(\s+\w+)\s*:\s*[A-Za-z_]\w*(?=\s*[,)])/g, '$1$2');
+      code = convertCode(code);
+      // #define NUM  -> float, salvo se usado em #if
+      code = code.split('\n').map(function (ln) {
+        var dm = ln.match(/^(\s*#\s*define\s+)(\w+)(.*)$/);
+        if (dm) {
+          if (condNames[dm[2]]) return ln.replace(/(\d+)\.0\b/g, '$1');
+          return ln;
+        }
+        return ln;
+      }).join('\n');
+      // numeros dentro de #if/#elif voltam a inteiros
+      code = code.replace(/^([ \t]*#[ \t]*(?:if|elif)\b.*)$/gm, function (ln) { return ln.replace(/(\d+)\.0\b/g, '$1'); });
+
+      // uniforms usados / texturas
+      var used = idents(code);
+      if (/=\s*\{/.test(code)) { res.reason = 'usa array com chaves {..} (nao suportado em GLSL ES)'; return res; }
+      if (used.DepthBuffer || used.DepthBufferTex) { res.reason = 'usa o depth buffer do ReShade'; return res; }
+      var decls = [];
+      var texOut = [];
+      Object.keys(samplers).forEach(function (sn) {
+        if (!used[sn]) return;
+        var tn = samplers[sn], ti = texInfo[tn];
+        if (!ti) { return; }
+        if (ti.backbuffer) { decls.push('#define ' + sn + ' uSceneTex'); return; }
+        if (!ti.source) { res.reason = 'usa textura/render target proprio (' + tn + ')'; return; }
+        decls.push('uniform sampler2D ' + sn + '; //@tex ' + ti.source);
+        texOut.push(ti.source);
+      });
+      if (res.reason) return res;
+      // sampler nao declarado usado no codigo (render target)?
+      var paramLines = [];
+      params.forEach(function (p) {
+        var nm = p.kind === 'b' ? p.name : p.name;
+        if (!used[nm]) return;
+        paramLines.push('//@param ' + p.name + (p.kind === 'b' ? '_f' : '') + ' ' + p.min + ' ' + p.max + ' ' + p.def + ' ' + p.kind + ' "' + p.label + '"');
+        res.params.push(p);
+      });
+      // remove uniforms nao usados do codigo
+      params.forEach(function (p) {
+        if (used[p.name]) return;
+        var nm = p.name + (p.kind === 'b' ? '_f' : '');
+        code = code.replace(new RegExp('^\\s*uniform\\s+float\\s+' + nm + '\\s*;\\s*$', 'm'), '');
+        if (p.kind === 'b') code = code.replace(new RegExp('^\\s*#define\\s+' + p.name + '\\s.*$', 'm'), '');
+      });
+
+      var glsl = HEADER + '\n//@name ' + (techName || path) + '\n' + decls.join('\n') + '\n' + paramLines.join('\n') + '\n' + code + '\n' + mainBody;
+      glsl = glsl.replace(/\n{3,}/g, '\n\n');
+      // sobras de HLSL que denunciam conversao incompleta
+      var left = glsl.match(/\b(float[234]|int[234]|tex2D\w*\s*\(\s*\w+\s*,\s*float|SV_\w+|matERRO\w*|cbuffer|Texture2D|SamplerState)\b/);
+      if (left && !/#define tex2D/.test(left[0])) { res.reason = 'sobrou HLSL: ' + left[0]; return res; }
+      res.ok = true;
+      res.glsl = glsl;
+      res.name = techName;
+      res.textures = texOut;
+      return res;
+    } catch (e) {
+      res.reason = String(e && e.message ? e.message : e);
+      return res;
+    }
+  }
+
+  var api = { convert: convert, HEADER: HEADER };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Fx2Glsl = api;
+
+})(typeof self !== 'undefined' ? self : this);
+
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("importShadersBtn");
+      if (btn) btn.addEventListener("click", function () {
+        // v34: pede "Acesso a todos os arquivos" (uma vez) para as pastas ficarem na pasta pública
+        // /sdcard/VMshader, visível também pelo injetor. Sem a permissão, a importação ainda funciona,
+        // só fica numa pasta privada do app.
+        if (window.AndroidBridge && typeof window.AndroidBridge.checkStoragePermission === "function" &&
+            !window.AndroidBridge.checkStoragePermission()) {
+          showToast("Ative \"Acesso a todos os arquivos\" para o VMshader (abrindo configurações)...");
+          window.AndroidBridge.requestStoragePermission();
+        }
+        if (window.AndroidBridge && AndroidBridge.pickShaderFolder) AndroidBridge.pickShaderFolder();
+        else alert("Disponível só no app Android.");
+      });
+      window.onShaderFolderCopied = function (pack) {
+        var files = JSON.parse(AndroidBridge.listShaderFiles(pack));
+        var byBase = {};
+        files.forEach(function (f) { var b = f.split("/").pop().toLowerCase(); (byBase[b] = byBase[b] || []).push(f); });
+        function resolve(name, from) {
+          var dir = from.indexOf("/") >= 0 ? from.slice(0, from.lastIndexOf("/")) : "";
+          var cands = [dir ? dir + "/" + name : name];
+          var b = byBase[name.split("/").pop().toLowerCase()];
+          if (b) cands = cands.concat(b);
+          for (var i = 0; i < cands.length; i++) {
+            if (files.indexOf(cands[i]) >= 0) return { path: cands[i], text: AndroidBridge.readShaderFile(cands[i]) };
+          }
+          return null;
+        }
+        var ok = 0, skipped = 0, rep = [];
+        files.filter(function (f) { return /\.fx$/i.test(f); }).forEach(function (f) {
+          var r = Fx2Glsl.convert(f, AndroidBridge.readShaderFile(f), resolve);
+          if (r.ok) { AndroidBridge.writeShaderFile(f.replace(/\.fx$/i, ".frag"), r.glsl); ok++; }
+          else { skipped++; rep.push(f.split("/").pop() + ": " + r.reason); }
+        });
+        var native_ = files.filter(function (f) { return /\.(frag|glsl)$/i.test(f); }).length;
+        AndroidBridge.shaderImportDone(pack, ok + native_, skipped, rep.join("\n"));
+      };
+    })();
+  </script>
+
+  <script>
+    const EFFECTS = [
+      { id: "quint_ssr", label: "qUINT_ssr", defaultOn: false },
+      { id: "quint_mxao", label: "qUINT_mxao", defaultOn: false },
+      { id: "vibrance", label: "vibrance", defaultOn: false },
+      { id: "adaptive_fog", label: "Adaptivefog", defaultOn: false },
+      { id: "fxaa", label: "FXAA", defaultOn: false },
+      { id: "smaa", label: "SMAA", defaultOn: false }
+    ];
+
+    const state = {
+      targetPackage: "com.roblox.client",
+      presetName: "example",
+      resolutionScale: 1.0,
+      depthBuffer: {
+        enabled: false,
+        debugView: false,
+        invert: false,
+        far: 1.0
+      },
+      shaderHudActive: false,
+      effects: Object.fromEntries(EFFECTS.map((e) => [e.id, e.defaultOn]))
+    };
+
+    const effectsListEl = document.getElementById("effectsList");
+    const presetTextEl = document.getElementById("selectedPresetText");
+    const previewImgEl = document.getElementById("previewImage");
+    const toastEl = document.getElementById("toast");
+    const overlayBadgeEl = document.getElementById("overlayStatusBadge");
+
+    // 1. Três barrinhas em cima no canto da tela
+    const topCornerMenuBtn = document.getElementById("topCornerMenuBtn");
+    const cornerDrawer = document.getElementById("cornerDrawer");
+    topCornerMenuBtn.addEventListener("click", () => {
+      const isOpen = cornerDrawer.classList.toggle("open");
+      topCornerMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // 2. Barrinha do lado da quality | resolution scale que abre Full 100%, half 75% e low 50%
+    const qualityBarToggleBtn = document.getElementById("qualityBarToggleBtn");
+    const resOptionsList = document.getElementById("resOptionsList");
+    const qualityBarLabel = document.getElementById("qualityBarLabel");
+
+    qualityBarToggleBtn.addEventListener("click", () => {
+      const isOpen = resOptionsList.classList.toggle("open");
+      qualityBarToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    const depthBarToggleBtn = document.getElementById("depthBarToggleBtn");
+    const depthOptionsList = document.getElementById("depthOptionsList");
+    const depthBarLabel = document.getElementById("depthBarLabel");
+    const depthOffBtn = document.getElementById("depthOffBtn");
+    const depthOnBtn = document.getElementById("depthOnBtn");
+    const depthDebugOffBtn = document.getElementById("depthDebugOffBtn");
+    const depthDebugOnBtn = document.getElementById("depthDebugOnBtn");
+    const depthInvertOffBtn = document.getElementById("depthInvertOffBtn");
+    const depthInvertOnBtn = document.getElementById("depthInvertOnBtn");
+    const depthFarSlider = document.getElementById("depthFarSlider");
+    const depthFarValueLabel = document.getElementById("depthFarValueLabel");
+
+    depthBarToggleBtn.addEventListener("click", () => {
+      const isOpen = depthOptionsList.classList.toggle("open");
+      depthBarToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    function syncDepthBufferUi() {
+      const db = state.depthBuffer;
+      depthBarLabel.textContent = db.enabled
+        ? (db.debugView ? "depth buffer | ON (Debug)" : "depth buffer | ON")
+        : "depth buffer | OFF";
+
+      depthOffBtn.classList.toggle("selected", !db.enabled);
+      depthOnBtn.classList.toggle("selected", db.enabled);
+      depthDebugOffBtn.classList.toggle("selected", !db.debugView);
+      depthDebugOnBtn.classList.toggle("selected", db.debugView);
+      depthInvertOffBtn.classList.toggle("selected", !db.invert);
+      depthInvertOnBtn.classList.toggle("selected", db.invert);
+      depthFarValueLabel.textContent = `alcance (far): ${db.far.toFixed(2)}`;
+      updateVisualPreview();
+    }
+
+    depthOffBtn.addEventListener("click", () => { state.depthBuffer.enabled = false; syncDepthBufferUi(); });
+    depthOnBtn.addEventListener("click", () => { state.depthBuffer.enabled = true; syncDepthBufferUi(); });
+    depthDebugOffBtn.addEventListener("click", () => { state.depthBuffer.debugView = false; syncDepthBufferUi(); });
+    depthDebugOnBtn.addEventListener("click", () => { state.depthBuffer.debugView = true; syncDepthBufferUi(); });
+    depthInvertOffBtn.addEventListener("click", () => { state.depthBuffer.invert = false; syncDepthBufferUi(); });
+    depthInvertOnBtn.addEventListener("click", () => { state.depthBuffer.invert = true; syncDepthBufferUi(); });
+    depthFarSlider.addEventListener("input", () => {
+      state.depthBuffer.far = Number(depthFarSlider.value);
+      syncDepthBufferUi();
+    });
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2500);
+    }
+
+    function updateVisualPreview() {
+      if (state.depthBuffer && state.depthBuffer.enabled && state.depthBuffer.debugView) {
+        previewImgEl.style.filter = state.depthBuffer.invert
+          ? "grayscale(1) invert(1) contrast(1.8)"
+          : "grayscale(1) contrast(1.8)";
+        return;
+      }
+      const filters = [];
+      if (state.effects.vibrance) filters.push("saturate(1.35)");
+      if (state.effects.adaptive_fog) filters.push("contrast(0.92) brightness(1.04)");
+      if (state.effects.quint_mxao) filters.push("contrast(1.12)");
+      if (state.effects.quint_ssr) {
+        if (state.resolutionScale >= 0.90) {
+          // Full 100%: 100% reflexo sem nenhum borrão
+          filters.push("contrast(1.06)");
+        } else if (state.resolutionScale >= 0.62) {
+          // half 75%: um pouco borrado
+          filters.push("blur(1.4px)");
+        } else {
+          // low 50%: mais borrado e otimizado
+          filters.push("blur(3.6px)");
+        }
+      }
+      previewImgEl.style.filter = filters.length ? filters.join(" ") : "none";
+    }
+
+    window.onNativeOverlayState = function (granted) {
+      overlayBadgeEl.textContent = granted
+        ? "Alvo: com.roblox.client • Sobreposição de apps: ATIVA"
+        : "Alvo: com.roblox.client • Sobreposição: toque para permitir";
+    };
+
+    function syncOverlayBadge() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.checkOverlayPermission === "function") {
+        window.onNativeOverlayState(Boolean(window.AndroidBridge.checkOverlayPermission()));
+      } else {
+        overlayBadgeEl.textContent = "Alvo: com.roblox.client • Sobreposição pronta";
+      }
+    }
+
+    function requestOverlayPermissionFlow() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.requestOverlay === "function") {
+        window.AndroidBridge.requestOverlay();
+      } else {
+        showToast("No APK Android, abre a permissão 'Sobrepor a outros apps'.");
+      }
+    }
+
+    overlayBadgeEl.addEventListener("click", requestOverlayPermissionFlow);
+    document.getElementById("drawerOverlayPermBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      requestOverlayPermissionFlow();
+    });
+
+    // Janela Flutuante no estilo do Home (cartão grande bem arredondado)
+    const floatingWindowBackdrop = document.getElementById("floatingWindowBackdrop");
+    const fwActivateShaderBtn = document.getElementById("fwActivateShaderBtn");
+    const fwPlaceholderBox = document.getElementById("fwPlaceholderBox");
+    const fwOverlaysArea = document.getElementById("fwOverlaysArea");
+    const fwEffectsList = document.getElementById("fwEffectsList");
+
+    function renderFloatingCardEffects() {
+      fwActivateShaderBtn.textContent = state.shaderHudActive
+        ? "ativar SHADER: ON"
+        : "ativar SHADER: OFF";
+      fwActivateShaderBtn.classList.toggle("active", state.shaderHudActive);
+      fwOverlaysArea.classList.toggle("open", state.shaderHudActive);
+      fwPlaceholderBox.style.display = state.shaderHudActive ? "none" : "flex";
+
+      fwEffectsList.innerHTML = "";
+      EFFECTS.forEach((effect) => {
+        const isOn = Boolean(state.effects[effect.id]);
+        const row = document.createElement("div");
+        row.className = "fw-effect-row";
+
+        const label = document.createElement("span");
+        label.className = "fw-effect-name outlined-text";
+        label.textContent = effect.label;
+
+        const pair = document.createElement("div");
+        pair.className = "fw-toggle-pair";
+
+        const offBtn = document.createElement("button");
+        offBtn.type = "button";
+        offBtn.className = `off-btn ${!isOn ? "selected" : ""}`;
+        offBtn.textContent = "off";
+        offBtn.addEventListener("click", () => {
+          state.effects[effect.id] = false;
+          renderEffects();
+    syncDepthBufferUi();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+        });
+
+        const onBtn = document.createElement("button");
+        onBtn.type = "button";
+        onBtn.className = `on-btn ${isOn ? "selected" : ""}`;
+        onBtn.textContent = "on";
+        onBtn.addEventListener("click", () => {
+          state.effects[effect.id] = true;
+          renderEffects();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+        });
+
+        pair.append(offBtn, onBtn);
+        row.append(label, pair);
+        fwEffectsList.appendChild(row);
+      });
+    }
+
+    fwActivateShaderBtn.addEventListener("click", () => {
+      state.shaderHudActive = !state.shaderHudActive;
+      renderFloatingCardEffects();
+      showToast(
+        state.shaderHudActive
+          ? "ativar SHADER: ON — Overlays dos efeitos exibidos!"
+          : "ativar SHADER: OFF"
+      );
+    });
+
+    document.getElementById("fwMinimizeBtn").addEventListener("click", () => {
+      floatingWindowBackdrop.classList.remove("visible");
+    });
+
+    document.getElementById("drawerPreviewHudBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      state.shaderHudActive = false;
+      floatingWindowBackdrop.classList.add("visible");
+      renderFloatingCardEffects();
+    });
+
+    document.getElementById("drawerResetBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      EFFECTS.forEach((e) => {
+        state.effects[e.id] = false;
+      });
+      state.shaderHudActive = false;
+      renderEffects();
+      renderFloatingCardEffects();
+      updateVisualPreview();
+      showToast("Todos os efeitos foram redefinidos para OFF");
+    });
+
+    // Optimization: aplica a resolução Low 50% (mais FPS)
+    document.getElementById("drawerOptimizationBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      const lowBtn = document.querySelector('.res-btn[data-scale="0.5"]');
+      if (lowBtn) lowBtn.click();
+      showToast("Optimization: resolução Low 50% aplicada para mais FPS");
+    });
+
+    // Em breve: mostram o aviso na tela
+    document.getElementById("drawerMoreSettingsBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      showToast("More settings ainda não está disponível (coming soon)");
+    });
+    document.getElementById("drawerCustomizationBtn").addEventListener("click", () => {
+      cornerDrawer.classList.remove("open");
+      showToast("Customization ainda não está disponível (coming soon)");
+    });
+
+    function renderEffects() {
+      effectsListEl.innerHTML = "";
+      EFFECTS.forEach((effect) => {
+        const isOn = Boolean(state.effects[effect.id]);
+        const row = document.createElement("div");
+        row.className = "effect-row";
+
+        const label = document.createElement("span");
+        label.className = "effect-name outlined-text";
+        label.textContent = effect.label;
+
+        const toggleGroup = document.createElement("div");
+        toggleGroup.className = "toggle-group";
+
+        const offBtn = document.createElement("button");
+        offBtn.type = "button";
+        offBtn.className = `toggle-btn off-btn ${!isOn ? "selected" : ""}`;
+        offBtn.textContent = "off";
+        offBtn.setAttribute("aria-pressed", String(!isOn));
+        offBtn.addEventListener("click", () => {
+          state.effects[effect.id] = false;
+          renderEffects();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+          showToast(`${effect.label}: OFF`);
+        });
+
+        const onBtn = document.createElement("button");
+        onBtn.type = "button";
+        onBtn.className = `toggle-btn on-btn ${isOn ? "selected" : ""}`;
+        onBtn.textContent = "on";
+        onBtn.setAttribute("aria-pressed", String(isOn));
+        onBtn.addEventListener("click", () => {
+          state.effects[effect.id] = true;
+          renderEffects();
+          renderFloatingCardEffects();
+          updateVisualPreview();
+          showToast(`${effect.label}: ON`);
+        });
+
+        toggleGroup.append(offBtn, onBtn);
+        row.append(label, toggleGroup);
+        effectsListEl.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".res-btn[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".res-btn[data-scale]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.resolutionScale = Number(btn.dataset.scale);
+        qualityBarLabel.textContent = `quality | ${btn.dataset.label}`;
+        resOptionsList.classList.remove("open");
+        qualityBarToggleBtn.setAttribute("aria-expanded", "false");
+        updateVisualPreview();
+        showToast(`Resolução selecionada: ${btn.dataset.label}`);
+      });
+    });
+
+    const presetFileInput = document.getElementById("presetFileInput");
+    document.getElementById("importPresetBtn").addEventListener("click", () => {
+      presetFileInput.click();
+    });
+
+    presetFileInput.addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed.effects) {
+            Object.assign(state.effects, parsed.effects);
+          }
+          if (typeof parsed.resolutionScale === "number") {
+            state.resolutionScale = parsed.resolutionScale;
+          }
+        } catch (_) {}
+        state.presetName = file.name.replace(/\.[^/.]+$/, "");
+        presetTextEl.textContent = `Selected PRESET: ${state.presetName}`;
+        renderEffects();
+        renderFloatingCardEffects();
+        updateVisualPreview();
+        showToast(`Preset importado: ${state.presetName}`);
+      };
+      reader.readAsText(file);
+    });
+
+    const createPresetModal = document.getElementById("createPresetModal");
+    const presetNameInput = document.getElementById("presetNameInput");
+    const presetCreatorEffectsList = document.getElementById("presetCreatorEffectsList");
+    const presetImageInput = document.getElementById("presetImageInput");
+    const presetCreatorImgPreview = document.getElementById("presetCreatorImgPreview");
+    let draftPresetImageDataUrl = previewImgEl.src;
+    let draftPresetImageName = "preview_padrao";
+    let draftPresetEffects = { ...state.effects };
+
+    function renderCreatorEffects() {
+      presetCreatorEffectsList.innerHTML = "";
+      EFFECTS.forEach((effect) => {
+        const row = document.createElement("label");
+        row.className = "preset-effect-chip";
+
+        const txt = document.createElement("span");
+        txt.className = "effect-name outlined-text";
+        txt.style.fontSize = "15px";
+        txt.textContent = effect.label;
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(draftPresetEffects[effect.id]);
+        cb.addEventListener("change", () => {
+          draftPresetEffects[effect.id] = cb.checked;
+        });
+
+        row.append(txt, cb);
+        presetCreatorEffectsList.appendChild(row);
+      });
+    }
+
+    function openCreatePresetScreen() {
+      draftPresetEffects = { ...state.effects };
+      draftPresetImageDataUrl = previewImgEl.src;
+      presetNameInput.value = state.presetName && state.presetName !== "example"
+        ? state.presetName
+        : "meu_preset_vmshader";
+      presetCreatorImgPreview.src = draftPresetImageDataUrl;
+      renderCreatorEffects();
+      createPresetModal.classList.add("open");
+    }
+
+    document.getElementById("createPresetBtn").addEventListener("click", () => {
+      openCreatePresetScreen();
+    });
+
+    document.getElementById("closePresetModalBtn").addEventListener("click", () => {
+      createPresetModal.classList.remove("open");
+    });
+
+    document.getElementById("pickPresetImageBtn").addEventListener("click", () => {
+      presetImageInput.click();
+    });
+
+    presetImageInput.addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      draftPresetImageName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultUrl = String(reader.result || "");
+        if (resultUrl) {
+          draftPresetImageDataUrl = resultUrl;
+          presetCreatorImgPreview.src = resultUrl;
+          previewImgEl.src = resultUrl;
+          showToast(`Imagem importada: ${file.name}`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function triggerTxtDownload(filename, contentText) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.savePresetTxt === "function") {
+        window.AndroidBridge.savePresetTxt(filename, contentText);
+      }
+      const blob = new Blob([contentText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    document.getElementById("confirmCreatePresetTxtBtn").addEventListener("click", () => {
+      const rawName = (presetNameInput.value || "").trim();
+      const safeName = (rawName || "meu_preset_vmshader")
+        .replace(/[\\/:*?"<>|]+/g, "_")
+        .replace(/\.txt$/i, "");
+
+      state.presetName = safeName;
+      state.effects = { ...draftPresetEffects };
+      presetTextEl.textContent = `Selected PRESET: ${state.presetName}`;
+      renderEffects();
+      renderFloatingCardEffects();
+      updateVisualPreview();
+
+      const activeEffects = EFFECTS
+        .filter((e) => Boolean(state.effects[e.id]))
+        .map((e) => e.label);
+
+      const txtContent = [
+        "=== VMshader PRESET ===",
+        `Nome: ${state.presetName}`,
+        `Pacote alvo: ${state.targetPackage}`,
+        `Qualidade / Escala: ${state.resolutionScale}`,
+        `Efeitos ativos: ${activeEffects.length ? activeEffects.join(", ") : "Nenhum"}`,
+        `Imagem importada: ${draftPresetImageName}`,
+        "",
+        "[Detalhes dos Efeitos]",
+        ...EFFECTS.map((e) => `${e.label}=${Boolean(state.effects[e.id]) ? "ON" : "OFF"}`),
+        "",
+        "[Imagem Base64]",
+        draftPresetImageDataUrl
+      ].join("\n");
+
+      const fileNameTxt = `${safeName}.txt`;
+      triggerTxtDownload(fileNameTxt, txtContent);
+      createPresetModal.classList.remove("open");
+      showToast(`Preset "${fileNameTxt}" criado e enviado para Download!`);
+    });
+
+    // Launch: mostra "Importando shaders...", varre as pastas de verdade, so depois abre o Roblox + janela flutuante
+    const importBackdropEl = document.getElementById("importBackdrop");
+    const importTitleEl = document.getElementById("importTitle");
+
+    function openRobloxNow(payload) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.launchRoblox === "function") {
+        window.AndroidBridge.launchRoblox(payload);
+      } else {
+        state.shaderHudActive = false;
+        floatingWindowBackdrop.classList.add("visible");
+        renderFloatingCardEffects();
+        showToast("Abrindo Roblox (com.roblox.client) + janela flutuante...");
+        window.location.href = "intent://#Intent;package=com.roblox.client;scheme=roblox;end";
+      }
+    }
+
+    // Chamado pelo Android quando a varredura das pastas de shaders termina (ver AndroidBridge.prepareLaunch)
+    window.onShadersReadyToLaunch = function (payload) {
+      importTitleEl.textContent = "Shaders prontos!";
+      setTimeout(() => {
+        importBackdropEl.classList.remove("open");
+        openRobloxNow(payload);
+      }, 350);
+    };
+
+    document.getElementById("launchBtn").addEventListener("click", () => {
+      const payload = JSON.stringify({
+        targetPackage: state.targetPackage,
+        presetName: state.presetName,
+        resolutionScale: state.resolutionScale,
+        depthBuffer: state.depthBuffer,
+        effects: state.effects
+      });
+
+      importTitleEl.textContent = "Importando shaders...";
+      importBackdropEl.classList.add("open");
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.prepareLaunch === "function") {
+        window.AndroidBridge.prepareLaunch(payload);
+      } else {
+        // Pre-visualizacao no navegador (sem Android): simula a espera e segue o mesmo fluxo
+        setTimeout(() => window.onShadersReadyToLaunch(payload), 900);
+      }
+    });
+
+    renderEffects();
+    renderFloatingCardEffects();
+    updateVisualPreview();
+    syncOverlayBadge();
+  </script>
+</body>
+</html>
