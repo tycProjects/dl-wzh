@@ -158,7 +158,7 @@ public final class ConfigurationParser {
         } else {
             // Legacy Base64 format: base64(method:password@host:port)
             String decodedAll = decodeBase64Flexible(working);
-            Pattern p = Pattern.compile("^([^:]+):(.+)@(\[[^\]]+\]|[^:]+):(\d+)$");
+            Pattern p = Pattern.compile("^([^:]+):(.+)@((\\[[^\\]]+\\])|[^:]+):(\\d+)$");
             Matcher m = p.matcher(decodedAll);
             if (!m.matches()) {
                 throw new IllegalArgumentException("Malformed Legacy Base64 ss:// URI.");
