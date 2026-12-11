@@ -510,7 +510,7 @@ ${feature.howItWorks}", style = MaterialTheme.typography.bodySmall)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             "EVIDENCE:
-" + if (feature.evidence.isEmpty()) "None detected in imported library." else feature.evidence.joinToString("
+" + if (feature.evidence.isEmpty()) \"None detected in imported library.\" else feature.evidence.joinToString("
 • ", prefix = "• "),
                             style = MaterialTheme.typography.bodySmall
                         )
