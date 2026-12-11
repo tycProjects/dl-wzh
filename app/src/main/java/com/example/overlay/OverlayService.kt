@@ -99,7 +99,7 @@ class OverlayService : Service() {
 
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         preferencesRepository = PreferencesRepository(applicationContext)
-        screenAiRepository = ScreenAiRepository(applicationContext, preferencesRepository)
+        screenAiRepository = ScreenAiRepository(applicationContext)
         screenCaptureManager = ScreenCaptureManager(
             context = applicationContext,
             onProjectionRevoked = {

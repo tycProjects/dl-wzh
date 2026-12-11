@@ -50,7 +50,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val appContext = application.applicationContext
     private val preferencesRepository = PreferencesRepository(appContext)
-    private val screenAiRepository = ScreenAiRepository(appContext, preferencesRepository)
+    private val screenAiRepository = ScreenAiRepository(appContext)
 
     val preferences: StateFlow<UserPreferences> = preferencesRepository.preferencesFlow
         .stateIn(
