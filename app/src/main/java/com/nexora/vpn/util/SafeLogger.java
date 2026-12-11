@@ -64,7 +64,7 @@ public final class SafeLogger {
         // Strip potential PrivateKey / Password assignments if accidentally passed
         return input
                 .replaceAll("(?i)(PrivateKey\s*=\s*)[^\s\n]+", "$1[REDACTED]")
-                .replaceAll("(?i)(password["':=\s]+)[^\s\n"'}]+", "$1[REDACTED]")
+                .replaceAll("(?i)(password\\s*[:=]\\s*)\\S+", "$1[REDACTED]")
                 .replaceAll("ss://[^\s]+", "ss://[REDACTED_URI]");
     }
 }
