@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "application-security"
+    ],
+    "query": "Review my login and profile endpoints.",
+    "files": [],
+    "expected_behavior": [
+      "Checks object-level authorization, rate limits, hashing",
+      "Tests with two accounts",
+      "Prioritizes findings"
+    ]
+  },
+  {
+    "skills": [
+      "application-security"
+    ],
+    "query": "Add file uploads to my app.",
+    "files": [],
+    "expected_behavior": [
+      "Validates type/size, stores safely, randomizes names",
+      "Avoids path traversal and unsafe serving",
+      "Scans/limits abuse"
+    ]
+  },
+  {
+    "skills": [
+      "application-security"
+    ],
+    "query": "Where should I store API keys?",
+    "files": [],
+    "expected_behavior": [
+      "Secret manager/env, not code/client",
+      "Rotation on exposure",
+      "Redaction in logs"
+    ]
+  }
+]

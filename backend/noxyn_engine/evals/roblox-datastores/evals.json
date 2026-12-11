@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-datastores"
+    ],
+    "query": "Write player data saving for coins and inventory.",
+    "files": [],
+    "expected_behavior": [
+      "Uses UpdateAsync or session-locked library with pcall and bounded retries",
+      "Saves on PlayerRemoving and BindToClose and handles load failure without overwriting",
+      "Includes a schema version"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-datastores"
+    ],
+    "query": "Players say they lost their data after a server crash.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies missing shutdown save, retry, or overwrite-on-failure risks",
+      "Proposes autosave plus safe-failure behavior",
+      "Provides a way to test the fix"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-datastores"
+    ],
+    "query": "Can I save a Vector3 and an Instance in my DataStore?",
+    "files": [],
+    "expected_behavior": [
+      "States they are not serializable",
+      "Shows conversion to primitives",
+      "Notes size and key limits should be checked in docs"
+    ]
+  }
+]

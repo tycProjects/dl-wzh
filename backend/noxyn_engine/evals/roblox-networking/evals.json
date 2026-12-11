@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-networking"
+    ],
+    "query": "Players see lag when I update 200 NPC positions via RemoteEvent every frame.",
+    "files": [],
+    "expected_behavior": [
+      "Proposes batching/deltas and a lower tick rate",
+      "Mentions UnreliableRemoteEvent for loss-tolerant data",
+      "Suggests measuring in Developer Console"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-networking"
+    ],
+    "query": "Design the remotes for a trading system.",
+    "files": [],
+    "expected_behavior": [
+      "Provides a remote contract (name, direction, payload, validation)",
+      "Keeps authority on server with confirmation flow",
+      "Handles late join and disconnects"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-networking"
+    ],
+    "query": "My client can't find a part the server created.",
+    "files": [],
+    "expected_behavior": [
+      "Explains replication/streaming and WaitForChild",
+      "Suggests sending IDs not instance references when needed",
+      "Provides a verification step"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "game-design"
+    ],
+    "query": "Players quit after the tutorial.",
+    "files": [],
+    "expected_behavior": [
+      "Analyzes onboarding funnel",
+      "Proposes specific changes and playtest plan",
+      "Defines success metric"
+    ]
+  },
+  {
+    "skills": [
+      "game-design"
+    ],
+    "query": "Design the core loop for a merge game.",
+    "files": [],
+    "expected_behavior": [
+      "Defines action-feedback-reward-goal",
+      "Progression and pacing",
+      "Hypotheses to test"
+    ]
+  },
+  {
+    "skills": [
+      "game-design"
+    ],
+    "query": "Is my game too grindy?",
+    "files": [],
+    "expected_behavior": [
+      "Looks at time-to-reward and goal structure",
+      "Suggests changes that alter play not just numbers",
+      "Avoids manipulative mechanics"
+    ]
+  }
+]

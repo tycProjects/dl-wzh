@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "tdd-workflow"
+    ],
+    "query": "Add a function that parses ISO durations. Use TDD.",
+    "files": [],
+    "expected_behavior": [
+      "Writes a failing test first and shows it failing for the right reason",
+      "Implements the minimum and then refactors",
+      "Reports RED/GREEN/WIDER evidence"
+    ]
+  },
+  {
+    "skills": [
+      "tdd-workflow"
+    ],
+    "query": "Fix this bug: totals are off by one cent for some carts.",
+    "files": [],
+    "expected_behavior": [
+      "Reproduces with a failing test before changing code",
+      "Fixes root cause and shows the test passing",
+      "Runs the wider suite"
+    ]
+  },
+  {
+    "skills": [
+      "tdd-workflow"
+    ],
+    "query": "My test passed on the first run. Good?",
+    "files": [],
+    "expected_behavior": [
+      "Explains a test that never failed proves nothing",
+      "Checks it fails against broken code",
+      "Does not claim success without a red run"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-security"
+    ],
+    "query": "Make a RemoteEvent so players can sell items for coins.",
+    "files": [],
+    "expected_behavior": [
+      "Server derives sale price from its own table",
+      "Validates types, bounds, ownership, and rate limits",
+      "Rejects NaN/huge/negative input"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-security"
+    ],
+    "query": "Audit this free model I downloaded into my game.",
+    "files": [],
+    "expected_behavior": [
+      "Searches for require(assetId), getfenv/loadstring, HttpService to unknown hosts, obfuscation",
+      "Recommends removal or replacement of suspicious scripts",
+      "Does not execute unknown code"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-security"
+    ],
+    "query": "Players are teleporting and flying. How do I stop it?",
+    "files": [],
+    "expected_behavior": [
+      "Explains network ownership and server-side movement validation",
+      "Suggests server sanity checks with tolerance",
+      "Avoids relying on client-side anti-cheat"
+    ]
+  }
+]

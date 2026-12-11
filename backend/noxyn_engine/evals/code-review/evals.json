@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "code-review"
+    ],
+    "query": "Review this PR that changes the payment flow.",
+    "files": [],
+    "expected_behavior": [
+      "Prioritizes correctness, security, data integrity",
+      "Gives severity-labeled, file-anchored findings",
+      "Notes missing tests/rollback"
+    ]
+  },
+  {
+    "skills": [
+      "code-review"
+    ],
+    "query": "Review AI-generated code for me.",
+    "files": [],
+    "expected_behavior": [
+      "Checks for invented APIs and weakened validation",
+      "Runs or states not running tests",
+      "Separates blockers from nits"
+    ]
+  },
+  {
+    "skills": [
+      "code-review"
+    ],
+    "query": "Is this diff ready to merge?",
+    "files": [],
+    "expected_behavior": [
+      "Gives clear verdict with reasons",
+      "Lists must-fix vs follow-up",
+      "Asks about unclear intent"
+    ]
+  }
+]

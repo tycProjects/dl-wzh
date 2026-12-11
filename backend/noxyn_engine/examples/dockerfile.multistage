@@ -1,0 +1,7 @@
+# Illustrative multi-stage Dockerfile. Pin the base image by digest in production.
+FROM python:3.12-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY --chown=10001:10001 . /app
+USER 10001:10001
+CMD ["python", "-m", "your_package"]

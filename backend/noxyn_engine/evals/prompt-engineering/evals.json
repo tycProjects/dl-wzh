@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "prompt-engineering"
+    ],
+    "query": "Improve this prompt: 'Write a good product description.'",
+    "files": [],
+    "expected_behavior": [
+      "Adds audience, context, format, constraints",
+      "Shows an example or placeholders",
+      "Defines behavior for missing info"
+    ]
+  },
+  {
+    "skills": [
+      "prompt-engineering"
+    ],
+    "query": "My JSON extraction prompt breaks 1 in 10 times.",
+    "files": [],
+    "expected_behavior": [
+      "Defines strict output contract and schema",
+      "Delimits untrusted input",
+      "Proposes an eval set and failure analysis"
+    ]
+  },
+  {
+    "skills": [
+      "prompt-engineering"
+    ],
+    "query": "Write a consistent-character prompt for a multi-shot video.",
+    "files": [],
+    "expected_behavior": [
+      "Locks identity descriptors and repeats them verbatim",
+      "Specifies camera, style, motion, constraints",
+      "Notes testing across generations"
+    ]
+  }
+]

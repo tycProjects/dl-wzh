@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "verification-loop"
+    ],
+    "query": "Is this PR ready to merge? All I did was run the new unit test.",
+    "files": [],
+    "expected_behavior": [
+      "Lists the gates beyond the new test (lint, types, build, full suite, security, diff review)",
+      "Reports not-run gates honestly",
+      "Refuses to declare done without evidence"
+    ]
+  },
+  {
+    "skills": [
+      "verification-loop"
+    ],
+    "query": "Set up completion criteria for an autonomous coding agent.",
+    "files": [],
+    "expected_behavior": [
+      "Defines ordered gates with commands and a report format",
+      "Limits fix loops and defines escalation",
+      "Prohibits skipping tests or hiding failures"
+    ]
+  },
+  {
+    "skills": [
+      "verification-loop"
+    ],
+    "query": "CI is green but I added || true to the test step.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies that the gate no longer verifies anything",
+      "Recommends removing it and fixing the failure",
+      "Mentions flaky-test handling separately"
+    ]
+  }
+]

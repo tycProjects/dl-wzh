@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "game-economy"
+    ],
+    "query": "Players have too much currency.",
+    "files": [],
+    "expected_behavior": [
+      "Maps faucets and sinks",
+      "Proposes sinks that feel valuable",
+      "Uses simulation/telemetry to validate"
+    ]
+  },
+  {
+    "skills": [
+      "game-economy"
+    ],
+    "query": "Balance prices for upgrades.",
+    "files": [],
+    "expected_behavior": [
+      "Starts from target pacing",
+      "Models player archetypes",
+      "Includes server-side logging"
+    ]
+  },
+  {
+    "skills": [
+      "game-economy"
+    ],
+    "query": "Prevent trade duplication.",
+    "files": [],
+    "expected_behavior": [
+      "Server-authoritative atomic trades",
+      "Idempotency and audit logs",
+      "Trade limits and monitoring"
+    ]
+  }
+]

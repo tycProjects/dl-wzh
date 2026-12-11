@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "javascript-typescript"
+    ],
+    "query": "Fetch user data and handle errors in TypeScript.",
+    "files": [],
+    "expected_behavior": [
+      "Checks response.ok and validates JSON at runtime",
+      "Uses AbortController/timeout and typed result",
+      "Handles rejection"
+    ]
+  },
+  {
+    "skills": [
+      "javascript-typescript"
+    ],
+    "query": "Why is my function returning undefined/NaN?",
+    "files": [],
+    "expected_behavior": [
+      "Explains coercion/async/scoping cause",
+      "Provides minimal fix",
+      "Suggests a test"
+    ]
+  },
+  {
+    "skills": [
+      "javascript-typescript"
+    ],
+    "query": "Migrate this JS file to strict TypeScript.",
+    "files": [],
+    "expected_behavior": [
+      "Avoids any, uses unknown plus narrowing",
+      "Keeps behavior",
+      "Runs tsc --noEmit"
+    ]
+  }
+]

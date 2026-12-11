@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "payments-commerce"
+    ],
+    "query": "Integrate card payments with webhooks.",
+    "files": [],
+    "expected_behavior": [
+      "Uses hosted fields and never stores PAN",
+      "Verifies webhook signatures, idempotent processing",
+      "Treats webhook as source of truth"
+    ]
+  },
+  {
+    "skills": [
+      "payments-commerce"
+    ],
+    "query": "Customers got charged twice.",
+    "files": [],
+    "expected_behavior": [
+      "Looks at idempotency, retries, duplicate submissions",
+      "Reconciles with provider data",
+      "Adds safeguards and tests"
+    ]
+  },
+  {
+    "skills": [
+      "payments-commerce"
+    ],
+    "query": "Design refunds.",
+    "files": [],
+    "expected_behavior": [
+      "State machine for refunds",
+      "Partial refund and ledger entries",
+      "Reconciliation process"
+    ]
+  }
+]

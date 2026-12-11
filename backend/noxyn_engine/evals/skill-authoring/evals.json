@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "skill-authoring"
+    ],
+    "query": "Turn our code review checklist into a skill.",
+    "files": [],
+    "expected_behavior": [
+      "Trigger-rich third-person description",
+      "Lean body with gotchas, evals",
+      "Validates frontmatter"
+    ]
+  },
+  {
+    "skills": [
+      "skill-authoring"
+    ],
+    "query": "My skill never triggers.",
+    "files": [],
+    "expected_behavior": [
+      "Improves description with user phrases and when-to-use",
+      "Tests near-miss prompts",
+      "Avoids overlap"
+    ]
+  },
+  {
+    "skills": [
+      "skill-authoring"
+    ],
+    "query": "This SKILL.md is 900 lines.",
+    "files": [],
+    "expected_behavior": [
+      "Applies progressive disclosure to references",
+      "Keeps one-level links and TOC",
+      "Preserves key gotchas in SKILL.md"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "luau-debugging"
+    ],
+    "query": "Output says 'Infinite yield possible on Workspace.Map'.",
+    "files": [],
+    "expected_behavior": [
+      "Explains the object may not exist in that context/time",
+      "Checks server vs client and spelling/streaming",
+      "Gives a concrete fix"
+    ]
+  },
+  {
+    "skills": [
+      "luau-debugging"
+    ],
+    "query": "My touch event fires twice after respawn.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies duplicate connections",
+      "Proposes cleanup or single registration",
+      "Suggests a verification test"
+    ]
+  },
+  {
+    "skills": [
+      "luau-debugging"
+    ],
+    "query": "Script works in Studio solo but not in a live server.",
+    "files": [],
+    "expected_behavior": [
+      "Considers replication, ownership, DataStore access, and permissions",
+      "Asks for or inspects logs/context",
+      "Proposes bisecting steps"
+    ]
+  }
+]

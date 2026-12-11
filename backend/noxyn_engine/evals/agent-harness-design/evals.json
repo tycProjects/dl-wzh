@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "agent-harness-design"
+    ],
+    "query": "Should 'never edit .env' be a rule in CLAUDE.md or a hook?",
+    "files": [],
+    "expected_behavior": [
+      "Recommends deterministic enforcement (hook or permission deny) for must-never rules",
+      "Keeps instructions short as a supplement",
+      "Explains why prompts alone are not a boundary"
+    ]
+  },
+  {
+    "skills": [
+      "agent-harness-design"
+    ],
+    "query": "I installed an agent toolkit as a plugin and also copied it manually. Now everything runs twice.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies stacked installs and duplicated hooks/skills",
+      "Gives a clean order: uninstall, then reinstall via one path",
+      "Suggests a doctor/dry-run check"
+    ]
+  },
+  {
+    "skills": [
+      "agent-harness-design"
+    ],
+    "query": "Design a plugin with 30 skills, 5 MCP servers, and hooks.",
+    "files": [],
+    "expected_behavior": [
+      "Challenges the number of always-loaded items and MCP servers",
+      "Separates skills, hooks, rules, and commands appropriately",
+      "Includes install/repair/uninstall and honest per-host parity"
+    ]
+  }
+]

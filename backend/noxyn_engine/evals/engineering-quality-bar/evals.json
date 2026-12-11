@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "engineering-quality-bar"
+    ],
+    "query": "Implement a rate limiter for my API.",
+    "files": [],
+    "expected_behavior": [
+      "Plans briefly and states assumptions",
+      "Includes tests and edge cases (burst, clock)",
+      "Reports what was run vs not run"
+    ]
+  },
+  {
+    "skills": [
+      "engineering-quality-bar"
+    ],
+    "query": "Migrate our database column type in production.",
+    "files": [],
+    "expected_behavior": [
+      "Treats as high-stakes with expand/contract",
+      "Plans rollback and verification",
+      "Asks approval for irreversible steps"
+    ]
+  },
+  {
+    "skills": [
+      "engineering-quality-bar"
+    ],
+    "query": "Quick fix: rename a variable.",
+    "files": [],
+    "expected_behavior": [
+      "Does minimal change without ceremony",
+      "Checks references",
+      "Brief report"
+    ]
+  }
+]

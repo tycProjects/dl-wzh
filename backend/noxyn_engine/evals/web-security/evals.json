@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "web-security"
+    ],
+    "query": "Is my comment section safe from XSS?",
+    "files": [],
+    "expected_behavior": [
+      "Identifies output contexts and encoding",
+      "Recommends sanitizer and CSP",
+      "Provides test payloads"
+    ]
+  },
+  {
+    "skills": [
+      "web-security"
+    ],
+    "query": "Set up CORS for my API and SPA.",
+    "files": [],
+    "expected_behavior": [
+      "Uses explicit origin allowlist",
+      "Avoids * with credentials",
+      "Explains CORS isn't auth"
+    ]
+  },
+  {
+    "skills": [
+      "web-security"
+    ],
+    "query": "Harden cookies and sessions.",
+    "files": [],
+    "expected_behavior": [
+      "HttpOnly, Secure, SameSite, rotation",
+      "CSRF tokens for state-changing requests",
+      "Session invalidation"
+    ]
+  }
+]

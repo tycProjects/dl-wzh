@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "search-first"
+    ],
+    "query": "Write me a retry-with-backoff helper.",
+    "files": [],
+    "expected_behavior": [
+      "Searches the repo and dependencies for an existing helper first",
+      "Checks the standard library or official docs before building",
+      "States adopt/extend/build with a reason"
+    ]
+  },
+  {
+    "skills": [
+      "search-first"
+    ],
+    "query": "Add a library for parsing CSVs in my Node project.",
+    "files": [],
+    "expected_behavior": [
+      "Vets candidates for maintenance, license, security, and fit",
+      "Verifies exact package names against typosquatting",
+      "Considers existing dependencies and built-ins"
+    ]
+  },
+  {
+    "skills": [
+      "search-first"
+    ],
+    "query": "How do I do pagination with this SDK?",
+    "files": [],
+    "expected_behavior": [
+      "Checks the docs for the exact installed version",
+      "Looks for existing usage in the codebase",
+      "Avoids answering from memory alone"
+    ]
+  }
+]

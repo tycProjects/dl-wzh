@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "testing-qa"
+    ],
+    "query": "Write tests for this discount function.",
+    "files": [],
+    "expected_behavior": [
+      "Covers boundaries, invalid input, and rule combinations",
+      "Uses parametrized/table tests",
+      "Verifies tests fail on broken code"
+    ]
+  },
+  {
+    "skills": [
+      "testing-qa"
+    ],
+    "query": "Our test suite is flaky.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies sleeps, shared state, order dependence",
+      "Proposes deterministic waits and isolation",
+      "Quarantines with owner and fix plan"
+    ]
+  },
+  {
+    "skills": [
+      "testing-qa"
+    ],
+    "query": "What's a good test strategy for a new API?",
+    "files": [],
+    "expected_behavior": [
+      "Pyramid with contract/integration tests",
+      "Defines critical journeys",
+      "States what is not covered"
+    ]
+  }
+]

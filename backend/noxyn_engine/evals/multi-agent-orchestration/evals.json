@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "multi-agent-orchestration"
+    ],
+    "query": "Split a refactor of 40 files across agents.",
+    "files": [],
+    "expected_behavior": [
+      "Assigns disjoint file ownership",
+      "Uses task envelopes with acceptance criteria",
+      "Coordinator verifies tests before merge"
+    ]
+  },
+  {
+    "skills": [
+      "multi-agent-orchestration"
+    ],
+    "query": "Is multi-agent worth it for writing a report?",
+    "files": [],
+    "expected_behavior": [
+      "Compares token cost vs benefit",
+      "Suggests single agent unless parallel research",
+      "Defines a review role"
+    ]
+  },
+  {
+    "skills": [
+      "multi-agent-orchestration"
+    ],
+    "query": "Subagents keep returning long transcripts.",
+    "files": [],
+    "expected_behavior": [
+      "Defines compact return schema",
+      "Includes findings, files, tests, risks",
+      "Coordinator re-verifies"
+    ]
+  }
+]

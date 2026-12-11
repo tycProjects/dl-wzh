@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "mcp-integration"
+    ],
+    "query": "Write an MCP tool for deleting a record.",
+    "files": [],
+    "expected_behavior": [
+      "Marks destructive with confirmation",
+      "Tight schema and actionable errors",
+      "Least-privilege scope"
+    ]
+  },
+  {
+    "skills": [
+      "mcp-integration"
+    ],
+    "query": "Which MCP servers should I install for my agent?",
+    "files": [],
+    "expected_behavior": [
+      "Recommends vetting provenance and permissions",
+      "Pins versions",
+      "Does not claim connection without live tool listing"
+    ]
+  },
+  {
+    "skills": [
+      "mcp-integration"
+    ],
+    "query": "MCP tool results are huge and slow.",
+    "files": [],
+    "expected_behavior": [
+      "Adds pagination/summaries",
+      "Returns concise structured data",
+      "Keeps detail fetch separate"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-luau"
+    ],
+    "query": "Write a Luau script that gives each player a speed boost for 10 seconds when they touch a pad.",
+    "files": [],
+    "expected_behavior": [
+      "Uses task.delay/task.wait not wait()",
+      "Handles players already present and cleans up connections/state",
+      "Uses --!strict with typed signatures"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-luau"
+    ],
+    "query": "Why does my script error with 'attempt to index nil' on the client only?",
+    "files": [],
+    "expected_behavior": [
+      "Suspects replication/streaming timing and WaitForChild with timeout",
+      "Distinguishes server vs client context",
+      "Suggests a concrete fix and a check"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-luau"
+    ],
+    "query": "Refactor this 300-line Luau script into modules.",
+    "files": [],
+    "expected_behavior": [
+      "Preserves behavior and names ModuleScript locations",
+      "Avoids circular requires and shared mutable module state",
+      "Keeps changes incremental"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-testing"
+    ],
+    "query": "How do I test my inventory module without launching the game?",
+    "files": [],
+    "expected_behavior": [
+      "Suggests pure ModuleScript with injected dependencies and Jest-Lua or Lune",
+      "Shows a deterministic test",
+      "Notes what still needs Studio testing"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-testing"
+    ],
+    "query": "Test plan for a new trading feature.",
+    "files": [],
+    "expected_behavior": [
+      "Includes multi-client, latency, rejoin, and exploit tests",
+      "Defines pass/fail criteria",
+      "Separates static, unit, integration, device layers"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-testing"
+    ],
+    "query": "Set up CI for my Roblox project.",
+    "files": [],
+    "expected_behavior": [
+      "Uses Rojo project plus luau-analyze/selene/StyLua",
+      "Runs unit tests headless",
+      "States limits of CI vs Studio playtests"
+    ]
+  }
+]

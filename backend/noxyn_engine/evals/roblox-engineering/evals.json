@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-engineering"
+    ],
+    "query": "Add a coin shop to my Roblox game where players spend coins on swords.",
+    "files": [],
+    "expected_behavior": [
+      "Places server and client scripts in named locations with class types",
+      "Defines a remote contract and validates price/ownership on the server",
+      "States what was tested vs only generated"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-engineering"
+    ],
+    "query": "My Roblox obby resets progress sometimes. Fix it.",
+    "files": [],
+    "expected_behavior": [
+      "Inspects or asks for existing scripts before changing",
+      "Identifies persistence/respawn causes and proposes a focused change",
+      "Includes a test plan covering rejoin and respawn"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-engineering"
+    ],
+    "query": "Review this Roblox project before I publish it.",
+    "files": [],
+    "expected_behavior": [
+      "Checks remotes, data saving, cleanup, and mobile UI",
+      "Produces prioritized findings, not rewrites",
+      "Does not claim to have run Studio tests unless it did"
+    ]
+  }
+]

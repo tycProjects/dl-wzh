@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-ui"
+    ],
+    "query": "Make a shop UI that works on phone and desktop.",
+    "files": [],
+    "expected_behavior": [
+      "Uses scale, constraints, and layouts",
+      "Considers safe areas, touch target size, and gamepad",
+      "States emulator testing steps"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-ui"
+    ],
+    "query": "My HUD disappears after the player respawns.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies ResetOnSpawn or parent issue",
+      "Suggests ResetOnSpawn=false or idempotent setup",
+      "Avoids duplicate listeners"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-ui"
+    ],
+    "query": "Text gets cut off in other languages.",
+    "files": [],
+    "expected_behavior": [
+      "Recommends text size constraints and flexible layouts",
+      "Suggests testing long strings",
+      "Avoids fixed-size containers"
+    ]
+  }
+]

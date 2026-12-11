@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "roblox-studio": {
+      "command": "REPLACE_WITH_DOCUMENTED_COMMAND",
+      "args": [
+        "REPLACE_WITH_DOCUMENTED_ARGUMENTS"
+      ],
+      "env": {
+        "ROBLOX_MCP_TOKEN": "${ROBLOX_MCP_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "frontend"
+    ],
+    "query": "Build a signup form component.",
+    "files": [],
+    "expected_behavior": [
+      "Labels, validation, error and loading states",
+      "Keyboard/screen-reader support",
+      "Prevents double submit"
+    ]
+  },
+  {
+    "skills": [
+      "frontend"
+    ],
+    "query": "My page has a bad LCP score.",
+    "files": [],
+    "expected_behavior": [
+      "Measures and identifies LCP element",
+      "Optimizes image/server/render path",
+      "Reports before/after"
+    ]
+  },
+  {
+    "skills": [
+      "frontend"
+    ],
+    "query": "Search-as-you-type shows stale results.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies race conditions",
+      "Cancels or ignores stale requests",
+      "Adds a test"
+    ]
+  }
+]

@@ -1,0 +1,182 @@
+{
+  "version": "7.3.0",
+  "project_root": ".",
+  "safe_mode": true,
+  "allowlisted_commands": [
+    [
+      "python",
+      "-m",
+      "pytest"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest"
+    ],
+    [
+      "ruff",
+      "check"
+    ],
+    [
+      "mypy"
+    ],
+    [
+      "npm",
+      "test"
+    ],
+    [
+      "npm",
+      "run",
+      "lint"
+    ],
+    [
+      "npm",
+      "run",
+      "build"
+    ],
+    [
+      "git",
+      "status",
+      "--short"
+    ],
+    [
+      "git",
+      "diff",
+      "--check"
+    ]
+  ],
+  "require_approval_for": [
+    "shell_execution",
+    "dependency_install",
+    "file_delete",
+    "git_push",
+    "publish",
+    "deploy",
+    "database_migration",
+    "credential_change",
+    "purchase"
+  ],
+  "agent_roles": [
+    "lead",
+    "product_manager",
+    "architect",
+    "researcher",
+    "planner",
+    "builder",
+    "frontend",
+    "backend",
+    "database",
+    "devops",
+    "tester",
+    "reviewer",
+    "security",
+    "performance",
+    "documentation",
+    "release_manager",
+    "roblox_engineer",
+    "ml_engineer",
+    "worker",
+    "code_reviewer",
+    "explorer",
+    "companion",
+    "integrator"
+  ],
+  "max_test_iterations": 3,
+  "model_profiles": {
+    "fable": {
+      "model_id": "claude-fable-5-2",
+      "tier": "frontier",
+      "guidance": "Use as the coordinator. Lean instructions: full scope, success criteria, approval gates. Delegate high-volume reading and independent review to Opus subagents and verify what they return.",
+      "effort": "high",
+      "provider": "anthropic"
+    },
+    "opus": {
+      "model_id": "claude-opus-5-5",
+      "tier": "frontier",
+      "guidance": "Lean instructions; state constraints and success criteria; ask for minimal diffs and a verification report.",
+      "grader": true,
+      "effort": "medium",
+      "provider": "anthropic"
+    },
+    "sonnet": {
+      "model_id": "claude-sonnet-5-5",
+      "tier": "balanced",
+      "guidance": "Enforce plan-then-implement and the self-review pass from engineering-quality-bar.",
+      "provider": "anthropic"
+    },
+    "haiku": {
+      "model_id": "claude-haiku-5-5",
+      "tier": "fast",
+      "guidance": "Keep tasks small, follow checklists literally, require tool-based verification, include examples.",
+      "provider": "anthropic"
+    },
+    "local_ollama": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model_id": "qwen2.5-coder:7b",
+      "tier": "local",
+      "guidance": "Use only when the model is installed and reachable. Verify with scripts/ollama_smoke.py; model quality and tool support depend on the selected runtime."
+    }
+  },
+  "model_profiles_note": "Fable is the primary coordinator and user-facing model; Opus runs specialist subagents. Current Claude API model IDs are listed in docs/MODEL_PROFILES.md. Override the local runner with NOXYN_FABLE_MODEL / NOXYN_OPUS_MODEL or --model. Model access and IDs may vary by provider.",
+  "quality_gate": {
+    "require_verification_report": true,
+    "require_self_review_for": [
+      "high_stakes"
+    ],
+    "max_test_iterations": 3,
+    "require_tests_for_code_changes": true,
+    "require_security_review_for_sensitive_changes": true,
+    "require_diff_review": true
+  },
+  "agent_team": {
+    "lead": "lead",
+    "lead_model": "fable",
+    "subagent_model": "opus",
+    "user_facing_primary": "companion",
+    "primary_roles": [
+      "companion",
+      "lead",
+      "integrator"
+    ]
+  },
+  "local_team": {
+    "enabled": true,
+    "provider_order": [
+      "ollama",
+      "openai_compatible"
+    ],
+    "ollama_base_url": "http://127.0.0.1:11434",
+    "openai_compatible_base_url": "http://127.0.0.1:1234/v1",
+    "default_model": "qwen2.5-coder:7b",
+    "max_rounds": 1,
+    "temperature": 0.15,
+    "max_tokens": 2048,
+    "require_human_approval_for_file_writes": true,
+    "network_access": "localhost_only_by_default"
+  },
+  "flagship_persona_agents": [
+    "noxyn-sol",
+    "noxyn-astra",
+    "noxyn-neon",
+    "noxyn-argon"
+  ],
+  "agent_runtime": {
+    "enabled": true,
+    "orchestration": "fable_plan_parallel_opus_specialists_fable_integrate",
+    "default_specialists": [
+      "architect",
+      "researcher",
+      "builder",
+      "tester",
+      "security",
+      "reviewer"
+    ],
+    "max_workers": 4,
+    "persistent_memory": "sqlite",
+    "workspace_context": true,
+    "command_execution": "exact_configured_allowlist_only",
+    "file_writes": "git_patch_with_explicit_approval",
+    "model_calls_may_not_modify_files": true
+  }
+}

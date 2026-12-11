@@ -1,0 +1,24 @@
+name: NØXYN CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Framework doctor
+        run: python noxyn.py doctor
+      - name: Strict skill validation
+        run: python noxyn.py lint --strict
+      - name: Agent validation
+        run: python noxyn.py agents
+      - name: Manifest verification
+        run: python noxyn.py verify
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v

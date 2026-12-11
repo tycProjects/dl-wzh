@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "python"
+    ],
+    "query": "Write a script that processes a folder of CSVs safely.",
+    "files": [],
+    "expected_behavior": [
+      "Uses pathlib, validation, and error handling",
+      "Writes outputs atomically",
+      "Includes tests or sample run"
+    ]
+  },
+  {
+    "skills": [
+      "python"
+    ],
+    "query": "My asyncio code is slow.",
+    "files": [],
+    "expected_behavior": [
+      "Finds blocking calls in the event loop",
+      "Uses to_thread/gather/TaskGroup appropriately",
+      "Measures before/after"
+    ]
+  },
+  {
+    "skills": [
+      "python"
+    ],
+    "query": "Why does my default list argument keep growing?",
+    "files": [],
+    "expected_behavior": [
+      "Explains mutable default arguments",
+      "Shows None-default fix",
+      "Adds a test"
+    ]
+  }
+]

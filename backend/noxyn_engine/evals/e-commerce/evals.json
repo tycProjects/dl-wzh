@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "e-commerce"
+    ],
+    "query": "Plan the checkout for a home decor Shopify store.",
+    "files": [],
+    "expected_behavior": [
+      "Minimizes steps, shows shipping/tax early, guest checkout",
+      "Addresses mobile and trust signals",
+      "Defines test orders"
+    ]
+  },
+  {
+    "skills": [
+      "e-commerce"
+    ],
+    "query": "Customers bought items that were out of stock.",
+    "files": [],
+    "expected_behavior": [
+      "Explains inventory race/reservation",
+      "Proposes atomic inventory handling",
+      "Adds tests"
+    ]
+  },
+  {
+    "skills": [
+      "e-commerce"
+    ],
+    "query": "My store gets traffic but few sales.",
+    "files": [],
+    "expected_behavior": [
+      "Analyzes funnel stages",
+      "Prioritizes the biggest drop-off",
+      "Proposes measurable experiments"
+    ]
+  }
+]

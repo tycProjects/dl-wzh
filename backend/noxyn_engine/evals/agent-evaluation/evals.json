@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "agent-evaluation"
+    ],
+    "query": "How do I know if my new prompt is better?",
+    "files": [],
+    "expected_behavior": [
+      "Builds a task set with graders and baseline",
+      "Runs multiple trials and compares",
+      "Reads transcripts for failures"
+    ]
+  },
+  {
+    "skills": [
+      "agent-evaluation"
+    ],
+    "query": "Our LLM-judge scores look inflated.",
+    "files": [],
+    "expected_behavior": [
+      "Suggests rubrics, human calibration, pairwise comparison",
+      "Checks length/confidence bias",
+      "Adds deterministic checks"
+    ]
+  },
+  {
+    "skills": [
+      "agent-evaluation"
+    ],
+    "query": "Create evals for a coding agent.",
+    "files": [],
+    "expected_behavior": [
+      "Uses executable tests as primary grader",
+      "Separates capability and regression suites",
+      "Isolates/reset environments"
+    ]
+  }
+]

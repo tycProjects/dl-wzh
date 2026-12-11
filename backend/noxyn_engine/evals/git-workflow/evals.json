@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "git-workflow"
+    ],
+    "query": "I committed an API key and pushed.",
+    "files": [],
+    "expected_behavior": [
+      "Rotates the key first",
+      "Explains history cleanup options and force-with-lease coordination",
+      "Adds prevention"
+    ]
+  },
+  {
+    "skills": [
+      "git-workflow"
+    ],
+    "query": "Undo my last commit but keep changes.",
+    "files": [],
+    "expected_behavior": [
+      "Suggests git reset --soft or mixed appropriately",
+      "Warns about shared history",
+      "Verifies state with status/log"
+    ]
+  },
+  {
+    "skills": [
+      "git-workflow"
+    ],
+    "query": "Find which commit broke the build.",
+    "files": [],
+    "expected_behavior": [
+      "Uses git bisect with a test command",
+      "Explains good/bad marking",
+      "Validates the culprit"
+    ]
+  }
+]

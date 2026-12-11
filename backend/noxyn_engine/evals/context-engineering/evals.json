@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "context-engineering"
+    ],
+    "query": "My agent gets worse and starts ignoring my instructions after a few hours.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies context bloat and always-loaded instruction cost",
+      "Recommends compacting at a boundary with a handoff note and restating constraints",
+      "Suggests moving procedures into on-demand skills"
+    ]
+  },
+  {
+    "skills": [
+      "context-engineering"
+    ],
+    "query": "How should I structure CLAUDE.md for a large monorepo?",
+    "files": [],
+    "expected_behavior": [
+      "Keeps it short and specific, with details in skills or scoped files",
+      "Avoids duplicating rules across files",
+      "Includes how to build and test and what not to do"
+    ]
+  },
+  {
+    "skills": [
+      "context-engineering"
+    ],
+    "query": "Our agent costs too much per task.",
+    "files": [],
+    "expected_behavior": [
+      "Measures tokens per task and instruction/tool-schema share",
+      "Routes cheaper models to mechanical work and strongest to planning/review",
+      "Trims MCP servers and tool output"
+    ]
+  }
+]

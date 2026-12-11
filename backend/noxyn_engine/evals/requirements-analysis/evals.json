@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "requirements-analysis"
+    ],
+    "query": "Build me a booking app.",
+    "files": [],
+    "expected_behavior": [
+      "Asks at most a few high-impact questions",
+      "States assumptions and non-goals",
+      "Provides acceptance criteria and first slice"
+    ]
+  },
+  {
+    "skills": [
+      "requirements-analysis"
+    ],
+    "query": "The client wants it 'fast and easy'.",
+    "files": [],
+    "expected_behavior": [
+      "Converts into measurable criteria",
+      "Surfaces conflicts/trade-offs",
+      "Documents open questions"
+    ]
+  },
+  {
+    "skills": [
+      "requirements-analysis"
+    ],
+    "query": "Turn this email thread into requirements.",
+    "files": [],
+    "expected_behavior": [
+      "Extracts goals, constraints, users, risks",
+      "Flags ambiguities",
+      "Traces criteria to tests"
+    ]
+  }
+]

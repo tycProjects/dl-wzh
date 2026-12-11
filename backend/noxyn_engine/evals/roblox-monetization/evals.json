@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-monetization"
+    ],
+    "query": "Implement a 100 gem developer product.",
+    "files": [],
+    "expected_behavior": [
+      "Single ProcessReceipt on server",
+      "Idempotent by PurchaseId and returns PurchaseGranted only after durable save",
+      "Never grants from client signal"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-monetization"
+    ],
+    "query": "Players got double gems for one purchase.",
+    "files": [],
+    "expected_behavior": [
+      "Identifies non-idempotent receipt handling",
+      "Adds PurchaseId tracking in durable storage",
+      "Provides a duplicate-receipt test"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-monetization"
+    ],
+    "query": "Add a lucky spin that costs Robux.",
+    "files": [],
+    "expected_behavior": [
+      "Flags platform policy on paid random items and odds disclosure",
+      "Keeps odds and grants server-side",
+      "Recommends clear player-facing disclosure"
+    ]
+  }
+]

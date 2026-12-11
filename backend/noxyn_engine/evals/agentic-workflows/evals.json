@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "agentic-workflows"
+    ],
+    "query": "Design an agent that triages GitHub issues.",
+    "files": [],
+    "expected_behavior": [
+      "Chooses workflow vs agent with justification",
+      "Defines tools, state, stop conditions, and approval for side effects",
+      "Includes logging and evals"
+    ]
+  },
+  {
+    "skills": [
+      "agentic-workflows"
+    ],
+    "query": "My agent loops calling the same failing tool.",
+    "files": [],
+    "expected_behavior": [
+      "Detects repetition and bounds retries",
+      "Improves tool errors",
+      "Adds escalation"
+    ]
+  },
+  {
+    "skills": [
+      "agentic-workflows"
+    ],
+    "query": "Should I use multiple agents for this task?",
+    "files": [],
+    "expected_behavior": [
+      "Weighs cost vs parallelism/isolation",
+      "Recommends simplest effective pattern",
+      "Defines success measurement"
+    ]
+  }
+]

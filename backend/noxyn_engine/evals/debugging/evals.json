@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "debugging"
+    ],
+    "query": "My function returns wrong totals sometimes.",
+    "files": [],
+    "expected_behavior": [
+      "Asks for reproduction or inputs",
+      "Hypothesizes causes and bisects",
+      "Adds a regression test"
+    ]
+  },
+  {
+    "skills": [
+      "debugging"
+    ],
+    "query": "Tests pass locally but fail in CI.",
+    "files": [],
+    "expected_behavior": [
+      "Compares environments (versions, time zone, order, resources)",
+      "Isolates variables",
+      "Fixes root cause not retries"
+    ]
+  },
+  {
+    "skills": [
+      "debugging"
+    ],
+    "query": "Here's a stack trace: NullReferenceException.",
+    "files": [],
+    "expected_behavior": [
+      "Reads trace to the failing line",
+      "Finds why null was possible",
+      "Proposes fix plus test"
+    ]
+  }
+]

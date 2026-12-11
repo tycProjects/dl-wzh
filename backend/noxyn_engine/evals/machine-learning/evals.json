@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "machine-learning"
+    ],
+    "query": "Fine-tune a 7B model on my JSONL on a free Colab T4.",
+    "files": [],
+    "expected_behavior": [
+      "Mentions fp16/4-bit/LoRA and memory constraints",
+      "Validates dataset and splits",
+      "Saves checkpoints to persistent storage"
+    ]
+  },
+  {
+    "skills": [
+      "machine-learning"
+    ],
+    "query": "Validation loss increases while train loss decreases.",
+    "files": [],
+    "expected_behavior": [
+      "Diagnoses overfitting",
+      "Suggests fewer epochs/lower LR/more data",
+      "Evaluates against baseline"
+    ]
+  },
+  {
+    "skills": [
+      "machine-learning"
+    ],
+    "query": "How should I split my dataset?",
+    "files": [],
+    "expected_behavior": [
+      "Splits before preprocessing and prevents leakage",
+      "Uses grouped/time splits where needed",
+      "Deduplicates across splits"
+    ]
+  }
+]

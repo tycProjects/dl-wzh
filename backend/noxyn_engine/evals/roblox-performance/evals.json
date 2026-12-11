@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "roblox-performance"
+    ],
+    "query": "My game drops to 15 FPS on phones.",
+    "files": [],
+    "expected_behavior": [
+      "Starts with measurement (MicroProfiler/Developer Console)",
+      "Targets largest cost: parts, physics, scripts, or effects",
+      "Reports before/after metrics"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-performance"
+    ],
+    "query": "Memory grows the longer a server runs.",
+    "files": [],
+    "expected_behavior": [
+      "Looks for undisconnected connections and uncleared tables",
+      "Suggests per-player cleanup",
+      "Defines a repro/measurement method"
+    ]
+  },
+  {
+    "skills": [
+      "roblox-performance"
+    ],
+    "query": "Should I use Parallel Luau for my pathfinding?",
+    "files": [],
+    "expected_behavior": [
+      "Explains Actors and desynchronize/synchronize constraints",
+      "Recommends it only for pure compute",
+      "Suggests profiling first"
+    ]
+  }
+]
