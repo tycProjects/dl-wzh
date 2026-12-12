@@ -1,0 +1,552 @@
+.grid2x3 {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr; /* 2 cột */
+    grid-template-rows: repeat(2, 150px) 110px; /* 3 hàng */
+    gap: 10px;
+    width: calc(100% - 4px);
+    max-width: 300px;
+}
+
+.grid2x3 .itemChild {
+    position: relative;
+    border: solid 1px rgba(128, 128, 128, 0.5);
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 17px;
+    transition: 0.4s;
+    overflow: hidden;
+}
+.grid2x3 .itemChild.wallpaperForGrid2x3 {
+    grid-row: span 2;
+    background: var(--bg-wallpaperHome) no-repeat center center/cover;
+}
+.grid2x3 .itemChild a {
+    position: absolute;
+    bottom: 0;
+    font-size: 12px;
+    width: 100%;
+    padding: 5px 0;
+    text-align: center;
+    background: linear-gradient(to bottom, #00000000, #00000060);
+    color: white;
+    font-family: "noto sans", sans-serif;
+}
+.grid2x3 .itemChild:active {
+    transition: 0.1s;
+    transform: scale(0.97);
+}
+
+.grid2x3 [data-openappid="app_SettingsAppAOD"] {
+    background-color: #0b0b0b;
+}
+.grid2x3 [data-openappid="app_SettingsAppPhoneColor"] .phonePreview {
+    position: absolute;
+    top: 10px;
+}
+
+.grid2x3 .itemChild .containerPreIcon {
+    position: absolute;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 cột */
+    grid-template-rows: 1fr 1fr; /* 2 hàng */
+    height: calc(100% - 30px);
+    padding: 10px;
+    left: 50%;
+    translate: -50%;
+    column-gap: 10px;
+}
+.grid2x3 .itemChild .containerPreIcon .icon {
+    width: 35px;
+    height: 35px;
+    border-radius: calc(2 / 3 * var(--bg-borderRadiusIcon));
+}
+.grid2x3 .itemChild .containerPreIcon .icon.app_settings {
+    background: url("../../../originData/iconPacks/exquisite_icons/com.android.settings.png") no-repeat center
+        center/var(--icon-bg-size);
+}
+.grid2x3 .itemChild .containerPreIcon .icon.app_files {
+    background: url("../../../originData/iconPacks/exquisite_icons/com.android.filemanager.png") no-repeat center
+        center/var(--icon-bg-size);
+}
+.grid2x3 .itemChild .containerPreIcon .icon.app_music {
+    background: url("../../../originData/iconPacks/exquisite_icons/com.android.bbkmusic.png") no-repeat center
+        center/var(--icon-bg-size);
+}
+.grid2x3 .itemChild .containerPreIcon .icon.app_calculator {
+    background: url("../../../originData/iconPacks/exquisite_icons/com.android.bbkcalculator.png") no-repeat center
+        center/var(--icon-bg-size);
+}
+
+#app_SettingsAppWallpaper h4 {
+    width: calc(100% - 30px);
+    margin: 10px 0 0 0;
+    font-family: "Noto Sans", sans-serif;
+    font-weight: bold;
+}
+
+.overlayFullScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #00000050;
+    opacity: 0;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    pointer-events: none;
+    transition: 0.15s;
+    transition-delay: 0.15s;
+}
+.overlayFullScreen.openForWallpaper {
+    transition-delay: 0s;
+    opacity: 1;
+    pointer-events: all;
+}
+.overlayFullScreen.openForWallpaper #optionSelectWallpaper {
+    translate: none;
+}
+
+#optionSelectWallpaper {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    border-top-left-radius: var(--bg-borderRadiusPhone);
+    border-top-right-radius: var(--bg-borderRadiusPhone);
+    padding: 20px;
+    padding-bottom: 40px;
+    gap: 10px;
+    width: calc(100% - 40px);
+    bottom: 0;
+    translate: 0 100%;
+    transition: 0.3s;
+}
+#optionSelectWallpaper h4 {
+    color: var(--bg-color);
+    font-family: "Noto Sans", sans-serif;
+    margin: 5px 0 5px 10px;
+    padding: 0;
+    font-weight: bold;
+}
+#optionSelectWallpaper button {
+    background: color-mix(in srgb, var(--bg-itemBackground) 80%, transparent 20%);
+    border: none;
+    padding: 10px;
+    border-radius: calc(var(--bg-borderRadiusPhone));
+    color: var(--bg-color);
+    font-family: "Noto Sans", sans-serif;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+#app_SettingsAppTheme .aodPre {
+    font-family: var(--bg-fontLockClock);
+    font-size: 35px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    color: color-mix(in oklab, var(--bg-colorLockClock), #00000000 var(--bg-opacityLockClock));
+    filter: brightness(3);
+}
+
+/* Lock editor */
+#app_SettingsAppLockEditor {
+    --bg-itemBackground: #171717;
+    --bg-appbackground: #000000;
+    --bg-color: #fff;
+    color: white;
+}
+#app_SettingsAppLockEditor .lockContent::before {
+    content: "";
+    position: absolute;
+    width: calc(100% - 20px);
+    height: 100%;
+    border: solid 3px gray;
+    border-radius: 15px;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    opacity: 0;
+    animation: opacity0to1 0.3s 0.3s ease forwards;
+}
+#app_SettingsAppLockEditor .lockContent {
+    transition: all 0.2s, transform 0s;
+}
+#app_SettingsAppLockEditor .lockContent:active {
+    opacity: 0.8;
+}
+
+.lockEditor-controls {
+    transition: 0.4s;
+    translate: 0 100%;
+    width: calc(100% - 2px);
+    padding-bottom: 30px;
+}
+.lockEditor-controls::before {
+    content: "";
+    margin-top: 60px;
+}
+.lockEditor-phonePre {
+    transition: 0.4s;
+    transform: scale(0.74) translateY(calc(-25px - var(--nav-padding)));
+}
+
+#app_SettingsAppLockEditor.active bottom {
+    transition: 0.4s;
+    transform: scale(0.9) translateY(150px);
+}
+#app_SettingsAppLockEditor.active .lockEditor-phonePre {
+    transform: scale(0.6) translateY(-150px);
+}
+
+#app_SettingsAppLockEditor.lockClockEditor.active .lockClockEditor {
+    translate: none;
+}
+#app_SettingsAppLockEditor.wallpaperStyleEditor.active .wallpaperStyleEditor {
+    translate: none;
+}
+
+#app_SettingsAppLockEditor .lockClockEditor .horizontalScroll {
+    scrollbar-color: #555 transparent;
+    width: calc(100% - 20px);
+    translate: 10px 0;
+}
+#app_SettingsAppLockEditor .colorCircle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    flex: none;
+    scroll-snap-align: start;
+    border: solid 3px transparent;
+}
+#app_SettingsAppLockEditor .colorCircle.active {
+    border: solid 3px var(--bg-colorDark5System);
+}
+
+#app_SettingsAppLockEditor .fontCircle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    flex: none;
+    scroll-snap-align: start;
+    border: solid 3px transparent;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    background-color: rgba(128, 128, 128, 0.5);
+}
+#app_SettingsAppLockEditor .fontCircle.active {
+    border: solid 3px var(--bg-colorDark5System);
+}
+
+#app_SettingsAppLockEditor .slider-container {
+    display: grid;
+    width: calc(100% - 20px);
+    translate: 10px 0;
+    font-family: "Noto Sans", sans-serif;
+    font-size: 14px;
+    margin-top: 5px;
+}
+#app_SettingsAppLockEditor .slider-container input[type="range"] {
+    width: 100%;
+    scrollbar-color: gray transparent;
+}
+
+#app_SettingsAppLockEditor .resetBtn {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    top: 50px;
+    fill: var(--bg-color);
+    padding: 5px;
+    background: var(--bg-appbackground);
+    border-radius: 50%;
+}
+#app_SettingsAppLockEditor bottom {
+    display: flex;
+    position: absolute;
+    bottom: var(--nav-padding);
+    transition: 0.5s;
+    gap: 5px;
+}
+#app_SettingsAppLockEditor bottom button {
+    background: var(--bg-itemBackground);
+    border: none;
+    border-radius: 100%;
+    transition: transform 0.3s;
+    width: 40px;
+    height: 40px;
+}
+#app_SettingsAppLockEditor bottom button:active {
+    transition: transform 0.1s;
+    transform: scale(0.9);
+}
+#app_SettingsAppLockEditor bottom button svg {
+    fill: var(--bg-color);
+    height: 20px;
+    width: 20px;
+}
+
+/* icon */
+
+#app_SettingsAppIcon .preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 20px;
+    width: 100%;
+    height: calc(55px * var(--bg-scaleIcon));
+    min-height: 55px;
+    border-radius: 15px;
+    opacity: 0.9999999;
+}
+#app_SettingsAppIcon .preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bg-wallpaperHome) no-repeat center center/100%;
+    border-radius: 25px;
+    filter: brightness(0.5);
+}
+#app_SettingsAppIcon .preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 25px;
+    backdrop-filter: blur(5px);
+}
+#app_SettingsAppIcon .preview .favApp {
+    bottom: unset;
+}
+#app_SettingsAppIcon .iconAppPre {
+    display: flex;
+    height: 55px;
+    width: 55px;
+    background: gray;
+    border-radius: var(--bg-borderRadiusIcon);
+    transition: transform calc(0.2s * var(--bg-speedAnimation)), translate calc(0.3s * var(--bg-speedAnimation)),
+        filter calc(0.1s * var(--bg-speedAnimation)), scale calc(0.1s * var(--bg-speedAnimation));
+    pointer-events: all;
+    scale: var(--bg-scaleIcon);
+}
+
+#app_SettingsAppIcon .iconAppPre label {
+    all: unset;
+    position: absolute;
+    font-family: "Fredoka";
+    font-size: 12px;
+    text-align: center;
+    top: 100%;
+    left: 50%;
+    translate: -50%;
+    pointer-events: none;
+    max-height: 24px;
+    width: 55px;
+    transform: scale(var(--bg-scaleIconName));
+
+    color: rgba(255, 255, 255, 0.9);
+    mix-blend-mode: difference;
+}
+.phone.hideIconText #app_SettingsAppIcon .iconAppPre label {
+    display: none;
+}
+
+.preview-cc {
+    --itemCC-borderRadius: calc(var(--bg-borderRadiusSys) * 0.7);
+    border-radius: var(--bg-borderRadiusPhone);
+    justify-content: center;
+    align-items: flex-start;
+    font-family: "noto sans", sans-serif;
+    color: white;
+    position: relative;
+    height: 120px;
+    display: flex;
+    width: 100%;
+
+    & .grid-cc.main {
+        position: absolute;
+        display: grid;
+        grid-template-columns: repeat(4, 45px);
+        grid-template-rows: repeat(8, 45px);
+        gap: 13px;
+        row-gap: 15px;
+        translate: 0 115px;
+        color: white;
+        fill: white;
+        pointer-events: none;
+        justify-items: center;
+        align-items: center;
+        translate: none !important;
+
+        .item {
+            box-sizing: border-box;
+            height: 100%;
+            width: 100%;
+            padding: 6px;
+            border-radius: var(--itemCC-borderRadius);
+            background: rgba(255, 255, 255, calc(var(--bg-liquidOpacity) + 30%));
+            pointer-events: auto;
+            position: relative;
+            backdrop-filter: none;
+
+            svg {
+                height: calc(100% - 10px);
+                aspect-ratio: 1 / 1;
+                padding: 5px;
+                pointer-events: none;
+                transition: fill 0.3s, background 0.3s;
+            }
+            label {
+                pointer-events: none;
+            }
+
+            &.wifi {
+                height: 100%;
+                width: 100%;
+
+                display: grid;
+                grid-template-columns: repeat(2, calc(50% - 2.5px));
+                grid-template-rows: repeat(2, calc(50% - 2.5px));
+                gap: 5px;
+
+                padding: 5px;
+
+                .iitem {
+                    display: flex;
+                    width: 100%;
+                    height: 100%;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: row;
+
+                    svg {
+                        display: flex;
+                        flex: 0 0 auto;
+                        height: 20px;
+                        width: 20px;
+                        aspect-ratio: 1 / 1;
+                        margin-inline: 4px;
+                        padding: 7.5px;
+                        border-radius: 50%;
+                        background-color: rgba(255, 255, 255, 0.25);
+                    }
+                    label {
+                        font-size: 12px;
+                        height: min-content;
+                        width: 100%;
+                        opacity: 1 !important;
+                    }
+
+                    &.wifi.active svg {
+                        background: #4192fb;
+                    }
+                    &.data.active svg {
+                        background: #5ace79;
+                    }
+                    &.apm.active svg {
+                        background: #ffc250;
+                    }
+                }
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    translate: -50% -50%;
+                    height: 1px;
+                    width: calc(100% - 18px);
+                    background-color: rgba(255, 255, 255, 0.3);
+                }
+            }
+
+            &.slider {
+                overflow: hidden;
+                .cn {
+                    position: absolute;
+                    overflow: hidden;
+                    border-radius: inherit;
+                    align-content: end;
+                    height: 100%;
+                    width: 100%;
+                    top: 0;
+                    left: 0;
+                    .sliderIN {
+                        width: 100%;
+                        background-color: white;
+                    }
+                }
+
+                svg {
+                    all: unset;
+                    position: absolute;
+                    height: 20px;
+                    width: 100%;
+                    bottom: 13px;
+                    left: 0;
+                }
+            }
+
+            &.music {
+                height: 100%;
+                width: 100%;
+
+                display: grid;
+                grid-template-columns: repeat(3, calc((100% - 10px) / 3));
+                grid-template-rows: calc((40%) - 10px * 0.4) calc((30%) - 10px * 0.3) calc((30%) - 10px * 0.3);
+                gap: 5px;
+                padding: 10px;
+
+                svg {
+                    all: unset;
+                    pointer-events: none;
+                }
+
+                .trackImg {
+                    height: 35px;
+                    aspect-ratio: 1 / 1;
+                    background-color: rgba(255, 255, 255, 0.6);
+                    border-radius: calc(var(--bg-borderRadiusSys) - 15px);
+                    pointer-events: none;
+                }
+                .trackShare {
+                    display: flex;
+                    justify-content: end;
+                    align-items: start;
+                    svg {
+                        width: 18px;
+                        fill: rgba(255, 255, 255, 0.3);
+                        pointer-events: none;
+                    }
+                }
+                .trackName {
+                    font-size: 10px;
+                    pointer-events: none;
+                }
+
+                button {
+                    border: none;
+                    background: none;
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    svg {
+                        aspect-ratio: 1 / 1;
+                        height: 24px;
+                    }
+                }
+            }
+        }
+    }
+}

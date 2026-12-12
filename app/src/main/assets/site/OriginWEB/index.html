@@ -1,0 +1,2203 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta name="theme-color" content="rgb(10, 10, 10)">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>OriginOS WEB v2</title>
+
+        <link rel="icon" type="image/png" href="OriginWEB/originData/OriginOS6LogoSquareRounded.png">
+
+        </head><body><fontcss>
+            <link href="../_external/fonts.googleapis.com/css2_65b35446" rel="stylesheet">
+            <link href="../_external/fonts.googleapis.com/css2_e3c2d051" rel="stylesheet">
+            <link href="../_external/fonts.googleapis.com/css2_216abb8c" rel="stylesheet">
+            <link href="../_external/fonts.googleapis.com/css2_d56bb8cc" rel="stylesheet"><link href="../_external/fonts.googleapis.com/css2_0b28eaae" rel="stylesheet">
+            <link href="../_external/fonts.googleapis.com/css2_4acb8999" rel="stylesheet"><link href="../_external/fonts.googleapis.com/css2_934ea7e1" rel="stylesheet">
+
+            <link href="../_external/fonts.googleapis.com/css2_c8138cd0" rel="stylesheet">
+        </fontcss>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="../_external/fonts.googleapis.com/css2_8515d839" rel="stylesheet">
+        <link rel="stylesheet" href="css/keyFrames.css">
+        <link rel="stylesheet" href="css/appScreen.css">
+        <link rel="stylesheet" href="css/phone.css">
+        <link rel="stylesheet" href="css/systemToast_popupAlert.css">
+
+        <link rel="stylesheet" href="root.css">
+        <link rel="stylesheet" href="body.css">
+    
+
+    
+        <div class="loadingScreen" style="display: flex">
+            <link rel="stylesheet" href="css/loadingScreen.css">
+            <!--<div class="new__bg">
+                <div class="hello__div">
+                    <svg class="hello__svg" viewBox="0 0 1230.94 414.57">
+                        <path
+                            d="M-293.58-104.62S-103.61-205.49-60-366.25c9.13-32.45,9-58.31,0-74-10.72-18.82-49.69-33.21-75.55,31.94-27.82,70.11-52.22,377.24-44.11,322.48s34-176.24,99.89-183.19c37.66-4,49.55,23.58,52.83,47.92a117.06,117.06,0,0,1-3,45.32c-7.17,27.28-20.47,97.67,33.51,96.86,66.93-1,131.91-53.89,159.55-84.49,31.1-36.17,31.1-70.64,19.27-90.25-16.74-29.92-69.47-33-92.79,16.73C62.78-179.86,98.7-93.8,159-81.63S302.7-99.55,393.3-269.92c29.86-58.16,52.85-114.71,46.14-150.08-7.44-39.21-59.74-54.5-92.87-8.7-47,65-61.78,266.62-34.74,308.53S416.62-58,481.52-130.31s133.2-188.56,146.54-256.23c14-71.15-56.94-94.64-88.4-47.32C500.53-375,467.58-229.49,503.3-127a73.73,73.73,0,0,0,23.43,33.67c25.49,20.23,55.1,16,77.46,6.32a111.25,111.25,0,0,0,30.44-19.87c37.73-34.23,29-36.71,64.58-127.53C724-284.3,785-298.63,821-259.13a71,71,0,0,1,13.69,22.56c17.68,46,6.81,80-6.81,107.89-12,24.62-34.56,42.72-61.45,47.91-23.06,4.45-48.37-.35-66.48-24.27a78.88,78.88,0,0,1-12.66-25.8c-14.75-51,4.14-88.76,11-101.41,6.18-11.39,37.26-69.61,103.42-42.24,55.71,23.05,100.66-23.31,100.66-23.31"
+                            transform="translate(311.08 476.02)"
+                            style="
+                                fill: none;
+                                stroke: #fff;
+                                stroke-linecap: round;
+                                stroke-miterlimit: 10;
+                                stroke-width: 35px;
+                            "
+                        />
+                    </svg>
+                </div>
+            </div>-->
+            <div class="webName" style="transform: translateY(20px) scale(1.5)">OriginWEB</div>
+            <div class="version" version-text>V</div>
+            <div class="loadingLogo">
+                <div class="lds-ellipsis">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+            <script type="module" src="otherJS/loadingScreen.js"></script>
+        </div>
+        <script src="otherJS/addVdCanvas.js"></script>
+        <div class="phone" id="frame">
+            <div id="powerBtn"></div>
+            <div class="volumeBtn">
+                <div id="volumeUp"></div>
+                <div id="volumeDown"></div>
+            </div>
+            <div class="cameraBtn" data-appcamerabtn="app_camera"></div>
+
+            <div class="borderOut"></div>
+            <div class="borderIn"></div>
+        </div>
+
+        <div class="phone 2ndScreen"></div>
+
+        <div class="phone liquidIcon" id="phone">
+            <div class="wallpaper" id="wallpaperHome"></div>
+
+            <div class="editorHomeScreen displayN">
+                <top class="w100 displayF top positionA">
+                    <left>
+                        <div class="liquid" name="appApp" onclick="addApps(`none`, `app_none`, `gray`, 1, true, {image1x1: '1', image1x2: '1', image2x1: '1', image2x2: '1'})">
+                            Create app
+                        </div>
+                    </left>
+                    <right>
+                        <div class="liquid" name="done">Done</div>
+                    </right>
+                </top>
+                <botom class="w100 displayF bottom positionA">
+                    <div class="liquid settingsBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="m332-34-19-141q-3-2-6.5-4t-6.5-4l-133 56L19-388l112-85q0-2 .5-4t.5-4q0-2-.5-3.5t-.5-3.5L19-573l148-258 133 54q4-1 7.5-3t6.5-4l18-143h296l18 143 8 4 8 4 131-55 148 258-114 85v8q0 2-.5 4t-.5 4l114 84-150 261-132-56q-3 1-6 3.5t-5 3.5L628-34H332Zm146-296q63 0 107-44t44-107q0-62-44-106.5T478-632q-63 0-107 44.5T327-481q0 63 44 107t107 44Z" />
+                        </svg>
+                    </div>
+                </botom>
+
+                <menu class="menuSettings">
+                    <nav style="padding: 0; margin-bottom: 3px; width: 100%"><div class="closeBtn small"></div></nav>
+                    <div class="settingsItem brTop noActiveAnim">
+                        <div class="settingsText marginLeft">Dock bar</div>
+                        <div class="toggleBtn active" id="toggle_turnDockBarOff2"></div>
+                    </div>
+
+                    <div class="settingsItem brBottom noActiveAnim" notworkby="toggle_turnLiquidOff">
+                        <div class="settingsText marginLeft">Dock bar with liquid glass</div>
+                        <div class="toggleBtn active" id="toggle_turnLiquidDockBarOff2"></div>
+                    </div>
+
+                    <div class="settingsItem brTop brBottom noActiveAnim">
+                        <div class="settingsText marginLeft">Blur animation</div>
+                        <div class="toggleBtn active" id="toggle_turnBlurOff2"></div>
+                    </div>
+                </menu>
+            </div>
+
+            <div id="allAppIconScreen">
+                <div id="horizontalScrollAppScreen">
+                    <div class="appScreen" id="appScreen1">
+                        <div class="iconApp" style="
+                                grid-area: 1 / 1;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.vivo.browser.png');
+                            " data-image1x1="com.vivo.browser.png" data-image1x2="com.vivo.browser_2x1.png" data-image2x1="com.vivo.browser_1x2.png" data-image2x2="com.vivo.browser_2x2.png" data-app="app_browser" data-noremove="1">
+                            <label>Browser</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 1 / 2;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.android.camera.png');
+                            " data-image1x1="com.android.camera.png" data-image1x2="com.android.camera_2x1.png" data-image2x1="com.android.camera_1x2.png" data-image2x2="com.android.camera_2x2.png" data-app="app_camera" data-noremove="1">
+                            <label>Camera</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 1 / 3;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.android.BBKClock.png');
+                            " data-image1x1="com.android.BBKClock.png" data-image1x2="com.android.BBKClock_2x1.png" data-image2x1="com.android.BBKClock_1x2.png" data-image2x2="com.android.BBKClock_2x2.png" data-app="app_clock" data-noremove="1">
+                            <label>Clock</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 1 / 4;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.vivo.compass.png');
+                            " data-image1x1="com.vivo.compass.png" data-image1x2="com.vivo.compass_2x1.png" data-image2x1="com.vivo.compass_1x2.png" data-image2x2="com.vivo.compass_2x2.png" data-app="app_compass" data-noremove="1">
+                            <label>Compass</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 2 / 1;
+                                background-image: url('originData/iconPacks/exquisite_icons/dynamic_icon/com.bbk.calendar/calendar_bg_1.png');
+                            " data-image1x1="dynamic_icon/com.bbk.calendar/calendar_bg_1.png" data-image1x2="dynamic_icon/com.bbk.calendar/calendar_bg_2x1_1.png" data-image2x1="dynamic_icon/com.bbk.calendar/calendar_bg_1x2_1.png" data-image2x2="dynamic_icon/com.bbk.calendar/calendar_bg_2x2_1.png" data-app="app_calendar" data-noremove="1">
+                            <label>Calendar</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 2 / 2;
+                                background-image: url('originData/iconPacks/exquisite_icons/dynamic_icon/com.android.dialer.TwelveKeyDialer/0.png');
+                            " data-image1x1="dynamic_icon/com.android.dialer.TwelveKeyDialer/0.png" data-image1x2="dynamic_icon/com.android.dialer.TwelveKeyDialer/2x1_0.png" data-image2x1="dynamic_icon/com.android.dialer.TwelveKeyDialer/1x2_0.png" data-image2x2="dynamic_icon/com.android.dialer.TwelveKeyDialer/2x2_0.png" data-app="app_dialer" data-noremove="1">
+                            <label>Dialer</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 2 / 3;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.vivo.gallery.png');
+                            " data-image1x1="com.vivo.gallery.png" data-image1x2="com.vivo.gallery_2x1.png" data-image2x1="com.vivo.gallery_1x2.png" data-image2x2="com.vivo.gallery_2x2.png" data-app="app_gallery" data-noremove="1">
+                            <label>gallery</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 2 / 4;
+                                background-size: 100%;
+                                background-image: url('originData/other_icon/app_magisk.png');
+                            " data-image2x2="1" data-app="app_magisk" data-noremove="1">
+                            <label>Magisk</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 3 / 1;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.vivo.health.png');
+                            " data-image1x1="com.vivo.health.png" data-image1x2="com.vivo.health_2x1.png" data-image2x1="com.vivo.health_1x2.png" data-image2x2="com.vivo.health_2x2.png" data-noremove="1" data-app="app_health">
+                            <label>Health</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 3 / 2;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.vivo.smartremote.png');
+                            " data-image1x1="com.vivo.smartremote.png" data-image1x2="com.vivo.smartremote_2x1.png" data-image2x1="com.vivo.smartremote_1x2.png" data-image2x2="com.vivo.smartremote_2x2.png" data-noremove="1" data-app="app_smart_remote">
+                            <label>Smart remote</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 3 / 3;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.android.bbksoundrecorder.png');
+                            " data-image1x1="com.android.bbksoundrecorder.png" data-image1x2="com.android.bbksoundrecorder_2x1.png" data-image2x1="com.android.bbksoundrecorder_1x2.png" data-image2x2="com.android.bbksoundrecorder_2x2.png" data-noremove="1" data-app="app_sound_recorder">
+                            <label>Sound recorder</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 3 / 4;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.xt.retouch.png');
+                            " data-image1x1="com.xt.retouch.png" data-image1x2="com.xt.retouch_2x1.png" data-image2x1="com.xt.retouch_1x2.png" data-image2x2="com.xt.retouch_2x2.png" data-noremove="1" data-app="app_hapic">
+                            <label>Hapic</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 4 / 1;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.android.mms.png');
+                            " data-image1x1="com.android.mms.png" data-image1x2="com.android.mms_2x1.png" data-image2x1="com.android.mms_1x2.png" data-image2x2="com.android.mms_2x2.png" data-noremove="1" data-app="app_message">
+                            <label>Message</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 4 / 2;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.bbk.appstore.png');
+                            " data-image1x1="com.bbk.appstore.png" data-image1x2="com.bbk.appstore_2x1.png" data-image2x1="com.bbk.appstore_1x2.png" data-image2x2="com.bbk.appstore_2x2.png" data-noremove="1" data-app="app_none13">
+                            <label>App store</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 4 / 3;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.tencent.qqmusic.png');
+                            " data-image1x1="com.tencent.qqmusic.png" data-image1x2="com.tencent.qqmusic_2x1.png" data-image2x1="com.tencent.qqmusic_1x2.png" data-image2x2="com.tencent.qqmusic_2x2.png" data-noremove="1" data-app="app_none14">
+                            <label>QQ music</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 4 / 4;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.ss.android.ugc.aweme.png');
+                            " data-image1x1="com.ss.android.ugc.aweme.png" data-image1x2="com.ss.android.ugc.aweme_2x1.png" data-image2x1="com.ss.android.ugc.aweme_1x2.png" data-image2x2="com.ss.android.ugc.aweme_2x2.png" data-noremove="1" data-app="app_none15">
+                            <label>TikTok</label>
+                        </div>
+                        <div class="iconApp" style="
+                                grid-area: 5 / 1;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.vivo.weather.png');
+                            " data-image1x1="com.vivo.weather.png" data-image1x2="com.vivo.weather_2x1.png" data-image2x1="com.vivo.weather_1x2.png" data-image2x2="com.vivo.weather_2x2.png" data-noremove="1" data-app="app_none16">
+                            <label>weather</label>
+                        </div>
+                    </div>
+
+                    <div class="appScreen" id="appScreen2">
+                        <div class="iconApp" style="
+                                grid-area: 1 / 1;
+                                background-image: url('originData/iconPacks/exquisite_icons/com.vivo.weather.png');
+                            " data-image1x1=".png" data-image1x2="_2x1.png" data-image2x1="_1x2.png" data-image2x2="_2x2.png" data-noremove="1" data-app="app_none17">
+                            <label>none</label>
+                        </div>
+                        <div class="iconApp" style="grid-area: 1 / 2" data-image1x1="1" data-image1x2="1" data-image2x1="1" data-image2x2="1" data-app="app_none18">
+                            <label>none</label>
+                        </div>
+                        <div class="iconApp" style="grid-area: 1 / 3" data-image1x1="1" data-image1x2="1" data-image2x1="1" data-image2x2="1" data-app="app_none19">
+                            <label>none</label>
+                        </div>
+                        <div class="iconApp" style="grid-area: 1 / 4" data-image1x1="1" data-image1x2="1" data-image2x1="1" data-image2x2="1" data-app="app_none20">
+                            <label>none</label>
+                        </div>
+                        <div class="iconApp" style="grid-area: 2 / 1" data-image1x1="1" data-image1x2="1" data-image2x1="1" data-image2x2="1" data-app="app_none21">
+                            <label>none</label>
+                        </div>
+                        <div class="iconApp" style="grid-area: 2 / 2" data-image1x1="1" data-image1x2="1" data-image2x1="1" data-image2x2="1" data-app="app_none22">
+                            <label>none</label>
+                        </div>
+                        <div class="iconApp" style="grid-area: 2 / 3" data-image1x1="1" data-image1x2="1" data-image2x1="1" data-image2x2="1" data-app="app_none23">
+                            <label>none</label>
+                        </div>
+                        <div class="iconApp" style="grid-area: 2 / 4" data-image1x1="1" data-image1x2="1" data-image2x1="1" data-image2x2="1" data-app="app_none24">
+                            <label>none</label>
+                        </div>
+                    </div>
+
+                    <!--More app screen-->
+                </div>
+
+                <div id="favApp" class="liquid noActiveAnim">
+                    <div id="pager" class="liquid noActiveAnim"></div>
+                    <!--Favorite app-->
+
+                    <div class="iconApp" style="
+                            grid-area: 1 / 1;
+                            background-image: url('originData/iconPacks/exquisite_icons/com.android.bbkcalculator.png');
+                        " data-image1x1="com.android.bbkcalculator.png" data-image1x2="com.android.bbkcalculator_2x1.png" data-image2x1="com.android.bbkcalculator_1x2.png" data-image2x2="com.android.bbkcalculator_2x2.png" data-app="app_calculator" data-noremove="1">
+                        <label>Ccalculator</label>
+                    </div>
+                    <div class="iconApp" style="
+                            grid-area: 1 / 2;
+                            background-image: url('originData/iconPacks/exquisite_icons/com.android.filemanager.png');
+                        " data-image1x1="com.android.filemanager.png" data-image1x2="com.android.filemanager_2x1.png" data-image2x1="com.android.filemanager_1x2.png" data-image2x2="com.android.filemanager_2x2.png" data-app="app_files" data-noremove="1">
+                        <label>File manager</label>
+                    </div>
+                    <div class="iconApp" style="
+                            grid-area: 1 / 3;
+                            background-image: url('originData/iconPacks/exquisite_icons/com.android.bbkmusic.png');
+                        " data-image1x1="com.android.bbkmusic.png" data-image1x2="com.android.bbkmusic_2x1.png" data-image2x1="com.android.bbkmusic_1x2.png" data-image2x2="com.android.bbkmusic_2x2.png" data-app="app_music" data-noremove="1">
+                        <label>Music</label>
+                    </div>
+                    <div class="iconApp" style="
+                            grid-area: 1 / 4;
+                            background-image: url('originData/iconPacks/exquisite_icons/com.android.settings.png');
+                        " data-image1x1="com.android.settings.png" data-image1x2="com.android.settings_2x1.png" data-image2x1="com.android.settings_1x2.png" data-image2x2="com.android.settings_2x2.png" data-app="app_settings" data-noremove="1">
+                        <label>Settings</label>
+                    </div>
+                </div>
+
+                <div id="blurAllApp"></div>
+
+                <div class="app" id="app_calculator">
+                    <div class="appDisplay darkMode"></div>
+                </div>
+                <div class="app" id="app_files">
+                    <div class="appDisplay"></div>
+                </div>
+                <div class="app" id="app_music">
+                    <div class="appDisplay"></div>
+                </div>
+                <div class="app" id="app_settings">
+                    <link rel="stylesheet" href="appData/app_settings/css/main.css">
+                    <script src="appData/app_settings/js/main.js"></script>
+                    <div class="appDisplay">
+                        <div class="scrollYSettings settings-screen" id="viewportScrollYSettingsMain">
+                            <div class="scrollContent before50px" id="contentScrollYSettingsMain">
+                                <div id="topTextSettings">Settings</div>
+
+                                <div class="settingsItem brTop brBottom" data-openappid="app_SettingsAppAbout">
+                                    <div class="settingsIcon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M291 6q-57 0-96.5-39.5T155-130v-700q0-57.4 39.3-96.7Q233.6-966 291-966h377q57 0 96.5 39.5T804-830v91q20.1 12.05 31.05 32.03Q846-687 846-664v74q0 23-10.95 43.47Q824.1-526.05 804-514v384q0 57-39.5 96.5T668 6H291Zm144-316h90v-224h-90v224Zm45-254q18.45 0 31.23-12.89Q524-589.77 524-608.39q0-18.61-12.77-31.11Q498.45-652 480-652q-18.45 0-31.23 12.68-12.77 12.69-12.77 31Q436-590 448.77-577q12.78 13 31.23 13Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="sortByY">
+                                        <div class="settingsText">About</div>
+                                        <div class="settingsTextSmall">
+                                            OS information • phone name • website version
+                                        </div>
+                                    </div>
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="settingsItem brTop" data-openappid="app_SettingsAppAnimation">
+                                    <div class="settingsIcon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M504 2q-57.12 0-96.56-39.44Q368-76.88 368-134v-323q0-55.72 39.44-95.86T504-593h322q57.13 0 96.56 40.14Q962-512.72 962-457v323q0 57.12-39.44 96.56Q883.13 2 826 2H504ZM183-216v-426q0-55.72 39.44-95.86T319-778h425v136H319v426H183ZM-2-386v-441q0-55.72 39.44-95.36T134-962h440v135H134v441H-2Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="settingsText">Animation</div>
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                    </svg>
+                                </div>
+                                <div class="settingsItem" data-openappid="app_SettingsAppSound">
+                                    <div class="settingsIcon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M580-86v-109q97-28 157.5-107T798-481q0-100-61-179T580-767v-109q142 29 232.5 139.5T903-481q0 144-90.5 255.5T580-86ZM57-318v-324h185l258-258v840L242-318H57Zm523 15v-355q53 26 86 73t33 105q0 58-33 105t-86 72Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="settingsText">Sounds &amp; Haptic tap</div>
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                    </svg>
+                                </div>
+                                <div class="settingsItem" data-openappid="app_SettingsAppDisplayAndBrightness">
+                                    <div class="settingsIcon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M412-787v-172h136v172H412Zm0 786v-172h136V-1H412Zm375-411v-136h172v136H787ZM1-412v-136h172v136H1Zm757-250-96-97 107-108 97 97-108 108ZM191-93l-97-97 108-108 96 97L191-93Zm578 0L662-201l96-97 108 108-97 97ZM201-662 94-769l97-97 107 107-97 97Zm279 434q-105 0-178.5-73.5T228-480q0-105 73.5-178.5T480-732q105 0 178.5 73.5T732-480q0 105-73.5 178.5T480-228Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="settingsText">Display &amp; brightness</div>
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                    </svg>
+                                </div>
+                                <div class="settingsItem brBottom" data-openappid="app_SettingsAppTheme" id="temp44">
+                                    <div class="settingsIcon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M212-76q-57.12 0-96.56-39.44Q76-154.88 76-212v-536q0-57.13 39.44-96.56Q154.88-884 212-884h536q57.13 0 96.56 39.44Q884-805.13 884-748v536q0 57.12-39.44 96.56Q805.13-76 748-76H212Zm4-186h528L571-502 450-341l-91-121-143 200Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="settingsText">Home screen, lock screen &amp; wallpaper</div>
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="settingsItem brTop brBottom" data-openappid="app_SettingsAppSystemManagement">
+                                    <div class="settingsIcon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M480-400-4-664l484-263 484 263-484 264Zm0 183L20-469l120-79 340 187 341-187 120 79-461 252Zm0 183L20-285l120-79 340 186 341-186 120 79L480-34Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="settingsText">System management &amp; upgrade</div>
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appInApp" id="app_SettingsAppAbout">
+                            <div class="backBtnForAppInApp">About</div>
+                            <link rel="stylesheet" href="appData/app_settings/css/about.css">
+
+                            <div class="scrollYSettings" style="width: calc(100% - 10px)">
+                                <div class="scrollContent">
+                                    <img class="settingsItem settingsUnset" id="imageOceanWebpOriginOSLogoAbout" data-openappid="app_SettingsAppAboutOcean" src="originData/OriginOS6Logo.png">
+                                    <div id="rightBigTextNameDeviceInAbout" onclick="
+                      showPopupInput({
+                        message: &quot;Enter your product name&quot;,
+                        placeholder: document.getElementById(&quot;rightBigTextNameDeviceInAbout&quot;).textContent.trim(),
+                        defaultText: document.getElementById(&quot;rightBigTextNameDeviceInAbout&quot;).textContent.trim(),
+                        maxLength: 20,
+                        buttonText: &quot;Rename&quot;,
+                        onSubmit: (resultText) => {
+                          document.getElementById(&quot;rightBigTextNameDeviceInAbout&quot;).textContent = resultText;
+                          localStorage.setItem(&quot;rightBigTextNameDeviceInAbout&quot;, resultText);
+                        },
+                      });"></div>
+                                    <div class="divider1"></div>
+
+                                    <div class="aboutI4Item" id="khaysetting1-1" onclick="
+                      showPopupInput({
+                        message: &quot;Enter your device name&quot;,
+                        placeholder: document.getElementById(&quot;phoneName&quot;).textContent.trim(),
+                        defaultText: document.getElementById(&quot;phoneName&quot;).textContent.trim(),
+                        maxLength: 30,
+                        buttonText: &quot;Rename&quot;,
+                        onSubmit: (resultText) => {
+                          document.getElementById(&quot;phoneName&quot;).textContent = resultText;
+                          localStorage.setItem(&quot;phoneName&quot;, resultText);
+                        },
+                      });">
+                                        <div class="icon_element_red"></div>
+                                        <div>
+                                            <div class="aboutI4ItemTextSmall">
+                                                Device name
+                                                <div class="icon_element_cheos"></div>
+                                            </div>
+                                            <div class="aboutI4ItemText" id="phoneName">Click to rename</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="aboutI4Item">
+                                        <div class="icon_element_red"></div>
+                                        <div>
+                                            <div class="aboutI4ItemTextSmall">Version</div>
+                                            <div class="aboutI4ItemText" id="Version" version-text hkskbb3 bmftzwrldg5 s5ccsc>
+                                                V
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="aboutI4Item">
+                                        <div class="icon_element_red"></div>
+                                        <div>
+                                            <div class="aboutI4ItemTextSmall" id="Develop">Developer</div>
+                                            <div class="aboutI4ItemText bmANSivX17Wldg" id="name_dev" hkskbb -a bmftzwrldg sccsc>
+                                                TikTok: @sungsamtech
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="aboutI4Item">
+                                        <div class="icon_element_red"></div>
+                                        <div>
+                                            <div class="aboutI4ItemTextSmall">CPU</div>
+                                            <div class="aboutI4ItemText" id="CPU_NAME">Snapdragon 8 elite gen 5</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="aboutI4Item">
+                                        <div class="icon_element_red" hkskbb3h kskbb3 bmftzwrldg5 s5ccsc></div>
+                                        <div>
+                                            <div class="aboutI4ItemTextSmall" bmftzwrldg5>used</div>
+                                            <div class="aboutI4ItemText" id="storageUsed" s5ccsc bmftzwrldg5>-- MB</div>
+                                        </div>
+
+                                        <div class="icon_element_red"></div>
+                                        <div>
+                                            <div class="aboutI4ItemTextSmall" s5csdcsc>Browser storage</div>
+                                            <div class="aboutI4ItemText" id="storage">-- MB</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="aboutI4Item">
+                                        <div class="icon_element_red"></div>
+                                        <div>
+                                            <div class="aboutI4ItemTextSmall">CPU</div>
+                                            <div class="aboutI4ItemText" id="CPUCore">Can't get</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="divider1"></div>
+                                    <div class="settingsItem aboutI4Item justifyContent-end" data-openappid="app_SettingsAppAboutMoreInfo">
+                                        <div>
+                                            <div class="aboutI4ItemText">More info</div>
+                                            <div class="aboutI4ItemTextSmall">Browser, GPU, etc.</div>
+                                        </div>
+                                        <div class="icon_element_cheos"></div>
+                                    </div>
+                                    <div class="divider1"></div>
+                                    <div class="settingsItem aboutI4Item justifyContent-end" onclick="
+                    showPopup2_alert(
+      `Found some bugs or want to join our channel?`,
+      `join`,
+      `No`,
+      () => { window.open(&quot;https://t.me/OriginWB&quot;, &quot;_blank&quot;);},
+      () =>{})">
+                                        <div>
+                                            <div class="aboutI4ItemText">Join my group</div>
+                                            <div class="aboutI4ItemTextSmall">Report bug and more</div>
+                                        </div>
+                                        <div class="icon_element_cheos"></div>
+                                    </div>
+
+                                    <div class="powered-logo">
+                                        <div class="powered">Powered by</div>
+                                        <div class="brand">
+                                            <div class="html-text">HTML</div>
+                                            <img src="originData/HTML5.png" alt="HTML5 Logo">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppAboutOcean">
+                                <div class="backBtnForAppInApp">About this version</div>
+                                <div id="OriginOSocean"></div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppAboutMoreInfo">
+                                <div class="backBtnForAppInApp">More info</div>
+
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop">
+                                            <div class="settingsText">GPU</div>
+                                            <div class="aboutI4ItemTextSmall" id="GPU">Unknow</div>
+                                        </div>
+
+                                        <div class="settingsItem">
+                                            <div class="settingsText">Browser</div>
+                                            <div class="aboutI4ItemTextSmall" id="nameBrowser">Unknow</div>
+                                        </div>
+
+                                        <div class="settingsItem brBottom" onclick="
+                    showPopup2_alert(
+      `Do you want to open this link?`,
+      `Yes`,
+      `No`,
+      () => { window.open(&quot;https://github.com/quandz24-ui/OriginWEB&quot;, &quot;_blank&quot;);},
+      () =>{})">
+                                            <div class="settingsText">source code</div>
+                                            <div class="aboutI4ItemTextSmall">
+                                                Click here to get the open source code
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppAboutOcean">
+                                <div class="backBtnForAppInApp">More info</div>
+                            </div>
+                        </div>
+
+                        <div class="appInApp" id="app_SettingsAppSound">
+                            <div class="backBtnForAppInApp">Sound and haptic tap</div>
+                            <div class="scrollYSettings">
+                                <div class="scrollContent"></div>
+                            </div>
+                        </div>
+
+                        <div class="appInApp" id="app_SettingsAppAnimation">
+                            <div class="backBtnForAppInApp">Animation</div>
+                            <div class="scrollYSettings">
+                                <div class="scrollContent">
+                                    <div class="settingsItem brTop">
+                                        <div class="sortByY">
+                                            <div class="settingsText marginLeft">
+                                                Blurred animation when opening app
+                                            </div>
+                                            <div class="settingsTextSmall magrinL5">
+                                                Enabling this option may reduce performance.
+                                            </div>
+                                        </div>
+                                        <div class="toggleBtn active" id="toggle_turnBlurOff"></div>
+                                    </div>
+
+                                    <div class="settingsItem">
+                                        <div class="sortByY">
+                                            <div class="settingsText marginLeft">Advanced blur</div>
+                                            <div class="settingsTextSmall magrinL5">
+                                                Not recommended on low-end devices.
+                                            </div>
+                                        </div>
+                                        <div class="toggleBtn" id="toggle_turnAdvancedBlurOn"></div>
+                                    </div>
+
+                                    <div class="settingsItem brBottom noActiveAnim">
+                                        <div class="settingsText marginLeft">Unlock animation</div>
+
+                                        <div class="select left" name="unlockAnimation">
+                                            <div class="selectTrigger">
+                                                <span class="currentValue">OriginOS</span>
+                                            </div>
+
+                                            <div class="selectBoxs">
+                                                <div class="itemChild active" data-value="OriginOS">OriginOS</div>
+                                                <div class="itemChild" data-value="ColorOS">ColorOS</div>
+                                                <div class="itemChild" data-value="HyperOS">HyperOS</div>
+                                                <div class="itemChild" data-value="HarmonyOS">HarmonyOS</div>
+                                                <div class="itemChild" data-value="OneUI6">OneUI 6</div>
+                                                <div class="itemChild" data-value="OneUI7">OneUI 7</div>
+                                                <div class="itemChild" data-value="customAnim" data-hiddenbydev="1">
+                                                    animation 1
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appInApp" id="app_SettingsAppTheme">
+                            <link rel="stylesheet" href="appData/app_settings/css/themes.css">
+                            <div class="backBtnForAppInApp">Home screen, lock screen &amp; wallpaper</div>
+
+                            <div class="scrollYSettings">
+                                <div class="scrollContent">
+                                    <div class="grid2x3" id="gridAllThemes">
+                                        <div class="itemChild wallpaperForGrid2x3 settingsItem" data-openappid="app_SettingsAppWallpaper">
+                                            <a>Wallpaper</a>
+                                        </div>
+                                        <div class="itemChild settingsItem" data-openappid="app_SettingsAppAOD">
+                                            <div class="clockMain lockClock aodPre"></div>
+                                            <a>AOD</a>
+                                        </div>
+                                        <div class="itemChild settingsItem" style="background: var(--bg-wallpaperLock) no-repeat center center/cover" data-openappid="app_SettingsAppLockEditor">
+                                            <a>Lock screen</a>
+                                        </div>
+                                        <div class="itemChild settingsItem" data-openappid="app_SettingsAppPhoneColor">
+                                            <div class="phonePreview small" style="
+                                                    background: url('originData/phoneFrame/white.png')
+                                                        no-repeat center center/var(--icon-bg-size);
+                                                "></div>
+                                            <a>phone color</a>
+                                        </div>
+                                        <div class="itemChild settingsItem" data-openappid="app_SettingsAppIcon">
+                                            <div class="containerPreIcon">
+                                                <div class="icon app_settings"></div>
+                                                <div class="icon app_files"></div>
+                                                <div class="icon app_music"></div>
+                                                <div class="icon app_calculator"></div>
+                                            </div>
+                                            <a>Icon</a>
+                                        </div>
+                                    </div>
+                                    <div class="space"></div>
+                                    <div class="settingsItem brTop" data-openappid="app_SettingsAppSystemStyle">
+                                        <div class="settingsText magrinL5">system style</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="settingsItem">
+                                        <div class="settingsText magrinL5">dynamic effects</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="settingsItem brBottom" data-openappid="app_SettingsAppHomeLockSettings">
+                                        <div class="settingsText magrinL5">home screen and lock screen settings</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="appInApp" id="app_SettingsAppSystemStyle">
+                                <div class="backBtnForAppInApp">System style</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop brBottom noActiveAnim">
+                                            <div class="sortByY">
+                                                <div class="preview-cc">
+                                                    <div class="grid-cc main">
+                                                        <div class="item liquid cc music nonActive" name="music" style="grid-area: 1 / 3 / 3 / 5" data-size="2x2" data-cc-id="music-2x2">
+                                                            <div class="iitem trackImg nonActive" style="grid-area: 1 / 1 / 2 / 3"></div>
+                                                            <div class="iitem trackShare nonActive" style="grid-area: 1 / 3">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                                    <path d="M420 12v-393.45q-24-14.55-40-40.7-16-26.16-16-57.32 0-48.28 34.36-82.4 34.37-34.13 82-34.13Q528-596 562-561.72q34 34.27 34 81.79 0 31.54-15.5 57.74Q565-396 540-382V12H420ZM158-144Q89.92-207.82 51.96-293.97 14-380.12 14-480.25 14-577 50.45-661.56q36.44-84.57 100-148Q214-873 298.73-909.5T480.18-946q96.73 0 181.37 36.37t148.13 99.79q63.49 63.42 99.91 148.08Q946-577.09 946-480.1 946-380 908-294T802-144l-85-85q49.6-47.95 79.3-111.87Q826-404.8 826-480.02 826-624 725-725T480-826q-144 0-245 101T134-480.16q0 75.16 28.91 139.51Q191.81-276.29 242-228l-84 84Zm124-124q-44-39-68.5-93.72-24.5-54.71-24.5-118.2 0-121.25 84.88-206.16 84.88-84.92 206-84.92T686-686.12q85 84.88 85 206.07Q771-416 746.5-362T678-268l-84-84q26-24 41-57t15-70.52q0-70.78-49.65-120.63-49.66-49.85-120-49.85Q410-650 360-600.29q-50 49.72-50 120.15Q310-442 325-409t41 57l-84 84Z" />
+                                                                </svg>
+                                                            </div>
+                                                            <div class="iitem trackName nonActive" style="grid-area: 2 / 1 / 3 / 4">
+                                                                Not playing
+                                                            </div>
+
+                                                            <button class="iitem nonActive">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                                    <path d="M142-162v-636h136v636H142Zm676 0L340-480l478-318v636Z" />
+                                                                </svg>
+                                                            </button>
+                                                            <button class="iitem nonActive">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                                    <path d="M540-128v-705h272v705H540Zm-392 0v-705h272v705H148Z" />
+                                                                </svg>
+                                                            </button>
+                                                            <button class="iitem nonActive">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                                    <path d="M682-162v-636h136v636H682Zm-540 0v-636l478 318-478 318Z" />
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                        <div class="item liquid cc slider sound noActiveAnim notEvent nonActive" name="soundSlider" style="grid-area: 1 / 1 / 3 / 2" data-size="1x2" data-cc-id="soundSlider-1x2">
+                                                            <div class="cn">
+                                                                <div class="sliderIN notEvent" style="height: 50%"></div>
+                                                            </div>
+                                                            <svg class="notEvent" xmlns="http://www.w3.org/2000/svg" style="fill: #4b9afa" viewbox="0 -960 960 960">
+                                                                <path d="M585-130.5v-94q84-28 136.5-98t52.5-158q0-88-52.5-158t-136.5-98v-94q122.5 29 200.75 126.75T864-480.5q0 125.5-78.25 223.25T585-130.5ZM96-332v-296h175l239-239v774L271-332H96Zm489 20v-337q50.5 24 83.75 68.25T702-480q0 56-33.25 100.5T585-312Z" />
+                                                            </svg>
+                                                        </div>
+                                                        <div class="item liquid cc slider brightness noActiveAnim notEvent nonActive" name="brightnessSlider" style="grid-area: 1 / 2 / 3 / 3" data-size="1x2" data-cc-id="brightnessSlider-1x2">
+                                                            <div class="cn">
+                                                                <div class="sliderIN notEvent" style="height: 100%"></div>
+                                                            </div>
+                                                            <svg class="notEvent" xmlns="http://www.w3.org/2000/svg" style="fill: #ee9300" viewbox="0 -960 960 960">
+                                                                <path d="M419.5-781v-162h121v162h-121Zm0 763v-162h121v162h-121Zm361-402v-121h162v121h-162Zm-763 0v-121h162v121h-162Zm730-242-86-86 101-102 87 87-102 101Zm-550 551-87-87 102-101 86 86-101 102Zm565 0-101-102 86-86 102 101-87 87Zm-550-551-102-101 87-87 101 102-86 86Zm102.75 346.25Q247.5-383.5 247.5-480.5t67.75-164.75Q383-713 480-713t164.75 67.75Q712.5-577.5 712.5-480.5t-67.75 164.75Q577-248 480-248t-164.75-67.75Z" />
+                                                            </svg>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="settingsText">System corner radius:</div>
+                                                <input class="inputInSettings" type="range" max="32" min="20" value="25" step="1" id="inputRangeSystemCornerRadius">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--app of appThem-->
+                            <div class="appInApp" id="app_SettingsAppAOD">
+                                <div class="backBtnForAppInApp">Always on display</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop brBottom noActiveAnim">
+                                            <div class="sortByY">
+                                                <div class="sortByX">
+                                                    <div class="settingsText marginLeft">Always on display</div>
+                                                    <div class="toggleBtn active" id="toggle_turnAodOff"></div>
+                                                </div>
+
+                                                <div class="space"></div>
+                                                <div class="contentName magrinL5">Always on display style</div>
+
+                                                <div class="horizontalScroll">
+                                                    <div class="itemChild activeBorder padding5_9 notoSans" data-style="0">
+                                                        Style 1
+                                                    </div>
+                                                    <div class="itemChild activeBorder padding5_9 notoSans" data-style="1">
+                                                        Style 2
+                                                    </div>
+                                                    <div class="itemChild activeBorder padding5_9 notoSans" data-style="2">
+                                                        Style 3
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppHomeLockSettings">
+                                <div class="backBtnForAppInApp">home screen and lock screen settings</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="contentName">Home screen</div>
+                                        <div class="settingsItem brTop" onclick="closeAppToCenter(); openEditorHomeScreen();">
+                                            <script src="otherJS/editorHomeScreen.js"></script>
+                                            <div class="settingsText marginLeft">Edit home screen</div>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                            </svg>
+                                        </div>
+                                        <div class="settingsItem brBottom">
+                                            <div class="settingsText marginLeft">darken wallpaper in dark mode</div>
+                                            <div class="toggleBtn active" id="toggle_turnDarkenWallpaperOff"></div>
+                                        </div>
+
+                                        <div class="contentName">Lock screen</div>
+                                        <div class="settingsItem brTop brBottom">
+                                            <div class="settingsText marginLeft">Double tap to turn on/off screen</div>
+                                            <div class="toggleBtn active" id="toggle_doubleTapOnOff"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp darkMode" id="app_SettingsAppPhoneColor" style="background-color: #101010">
+                                <div class="backBtnForAppInApp">phone color</div>
+                                <iframe width="300" height="300" src="" frameborder="0" allowfullscreen></iframe>
+
+                                <div class="horizontalScroll notoSans">
+                                    <div class="itemChild padding5_9 liquid" data-colorphone="#535353" data-iframe="https://embed.studio.binkies3d.com/live3d/6947a249748435005994aae7">
+                                        phantom black
+                                    </div>
+                                    <div class="itemChild padding5_9 liquid" data-colorphone="#EAE5D0" data-iframe="https://embed.studio.binkies3d.com/live3d/6947a0c6748435005994aa88">
+                                        dune brown
+                                    </div>
+                                    <div class="itemChild padding5_9 liquid" data-colorphone="rgb(175, 205, 219)" data-iframe="https://embed.studio.binkies3d.com/live3d/6947a614748435005994abf7">
+                                        mist blue
+                                    </div>
+                                    <div class="itemChild padding5_9 liquid active" data-colorphone="rgb(221, 221, 221)" data-iframe="https://embed.studio.binkies3d.com/live3d/6947a68fa8379b005839aed0">
+                                        cloud white
+                                    </div>
+                                </div>
+                                <div class="settingsItem brTop brBottom">
+                                    <div class="sortByY">
+                                        <div class="settingsText marginLeft">Phone shadow</div>
+                                        <div class="settingsTextSmall magrinL5">
+                                            Enabling this option may reduce performance.
+                                        </div>
+                                    </div>
+                                    <div class="toggleBtn" id="togglePhoneShadow"></div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppWallpaper">
+                                <div class="backBtnForAppInApp">Wallpaper</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop brBottom noActiveAnim" name="uploadWallpaperBtn">
+                                            <div class="settingsText marginLeft">Upload your wallpaper</div>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                            </svg>
+                                            <input type="file" id="wallpaperInput" accept="image/*" hidden>
+                                        </div>
+                                        <div class="settingsItem brBottom noActiveAnim" name="uploadVdWallpaperBtn" style="display: none">
+                                            <div class="settingsText marginLeft">
+                                                Upload your video for lock screen wallpaper
+                                            </div>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                            </svg>
+                                            <input type="file" id="wallpaperVdInput" accept="video/*" hidden>
+                                        </div>
+
+                                        <div class="settingsItem brTop brBottom sortYForFlex noActiveAnim">
+                                            <h4>OriginOS</h4>
+                                            <div class="horizontalScroll">
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/wallpaper_1.png');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/wallpaper_2.png');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/wallpaper_3.png');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/wallpaper_4.png');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/wallpaper_5.png');
+                                                    "></div>
+                                            </div>
+                                        </div>
+                                        <div class="settingsItem brTop brBottom sortYForFlex noActiveAnim">
+                                            <h4>ColorOS 16</h4>
+                                            <div class="horizontalScroll">
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_1.jpg');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_2.jpg');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_3.jpg');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_4.jpg');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_5.jpg');
+                                                    "></div>
+                                            </div>
+                                        </div>
+                                        <div class="settingsItem brTop brBottom sortYForFlex noActiveAnim">
+                                            <h4>ColorOS 16</h4>
+                                            <div class="horizontalScroll">
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_6.jpg');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_7.jpg');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_8.jpg');
+                                                    "></div>
+                                                <div class="itemChild phonePreview small" style="
+                                                        background-image: url('originData/wallpaper/coloros15/wallpaper_9.jpg');
+                                                    "></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="overlayFullScreen">
+                                    <div id="optionSelectWallpaper" class="liquid noActiveAnim">
+                                        <h4>Select options for wallpapers</h4>
+                                        <button data-buttonwallpaper="setForLockScreen" class="liquid noBLur">
+                                            set for lock screen
+                                        </button>
+                                        <button data-buttonwallpaper="setForHomeScreen" class="liquid noBLur">
+                                            set for home screen
+                                        </button>
+                                        <button data-buttonwallpaper="setForBothScreen" class="liquid noBLur">
+                                            set for both screen
+                                        </button>
+                                        <button data-buttonwallpaper="cancelSetWallpaper" class="liquid noBLur">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppIcon">
+                                <div class="backBtnForAppInApp">Icon</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop brBottom">
+                                            <div class="preview">
+                                                <div class="favApp liquid noActiveAnim hiddenBackground" style="background-color: #d3d3d350">
+                                                    <div class="iconAppPre" style="
+                                                            grid-area: 1 / 1;
+                                                            background: url('originData/iconPacks/exquisite_icons/com.android.bbkcalculator.png')
+                                                                no-repeat center center/var(--icon-bg-size);
+                                                        ">
+                                                        <label>calculator</label>
+                                                    </div>
+                                                    <div class="iconAppPre" style="
+                                                            grid-area: 1 / 2;
+                                                            background: url('originData/iconPacks/exquisite_icons/com.android.filemanager.png')
+                                                                no-repeat center center/var(--icon-bg-size);
+                                                        ">
+                                                        <label>my files</label>
+                                                    </div>
+                                                    <div class="iconAppPre" style="
+                                                            grid-area: 1 / 3;
+                                                            background: url('originData/iconPacks/exquisite_icons/com.android.bbkmusic.png')
+                                                                no-repeat center center/var(--icon-bg-size);
+                                                        ">
+                                                        <label>music</label>
+                                                    </div>
+                                                    <div class="iconAppPre" style="
+                                                            grid-area: 1 / 4;
+                                                            background: url('originData/iconPacks/exquisite_icons/com.android.settings.png')
+                                                                no-repeat center center/var(--icon-bg-size);
+                                                        ">
+                                                        <label>settings</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="settingsItem brTop">
+                                            <div class="sortByY">
+                                                <div class="settingsText marginLeft">Icon size:</div>
+                                                <input class="inputInSettings" type="range" max="1" min="0.75" value="0.9" step="0.05" id="inputRangeIconSize">
+                                            </div>
+                                        </div>
+                                        <div class="settingsItem">
+                                            <div class="sortByY">
+                                                <div class="settingsText marginLeft">Rounded corner:</div>
+                                                <input class="inputInSettings" type="range" max="23" min="14" value="17" step="1" id="inputRangeIconBRadius">
+                                            </div>
+                                        </div>
+                                        <div class="settingsItem">
+                                            <div class="sortByY">
+                                                <div class="settingsText marginLeft">App name:</div>
+                                                <input class="inputInSettings" type="range" max="1.2" min="0.8" value="0.85" step="0.05" id="scaleIconName">
+                                            </div>
+                                        </div>
+                                        <div class="settingsItem brBottom">
+                                            <div class="settingsText marginLeft">Don't show text</div>
+                                            <div class="toggleBtn" id="toggle_hideIconText"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--end of appTheme-->
+                        </div>
+
+                        <div class="appInApp" id="app_SettingsAppDisplayAndBrightness">
+                            <div class="backBtnForAppInApp">Display &amp; brightness</div>
+                            <div class="scrollYSettings">
+                                <div class="scrollContent">
+                                    <div class="settingsItem brTop">
+                                        <div class="sortByY">
+                                            <div class="settingsText marginLeft">Brightness</div>
+                                            <input class="inputInSettings" type="range" max="100" min="20" value="100" step="1" id="inputRangeBrightness">
+                                        </div>
+                                    </div>
+
+                                    <div class="settingsItem">
+                                        <div class="settingsText marginLeft">Dark mode</div>
+                                        <div class="toggleBtn active" id="toggleDarkMode"></div>
+                                    </div>
+
+                                    <div class="settingsItem brBottom">
+                                        <div class="settingsText marginLeft">Fullscreen mode</div>
+                                        <div class="toggleBtn" id="toggleFullScreenMode"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appInApp" id="app_SettingsAppSystemManagement">
+                            <div class="backBtnForAppInApp">System management &amp; upgrade</div>
+                            <div class="scrollYSettings">
+                                <div class="scrollContent">
+                                    <div class="settingsItem brTop" data-openappid="app_SettingsAppActionBtn">
+                                        <div class="settingsText magrinL5">Action button</div>
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div class="settingsItem displayN_im">
+                                        <div class="settingsText magrinL5">Controls center</div>
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div class="settingsItem brBottom" data-openappid="app_SettingsAppSysNav">
+                                        <div class="settingsText magrinL5">System navigation</div>
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div class="settingsItem brTop brBottom" data-openappid="app_SettingsAppLiquidGlass">
+                                        <div class="settingsText magrinL5">Liquid glass</div>
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div class="settingsItem brTop brBottom" data-openappid="app_SettingsAppPasswordAndSecurity">
+                                        <div class="settingsText magrinL5">Password and security</div>
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div class="settingsItem brTop brBottom" data-openappid="app_SettingsDev" data-hiddenbydev="1">
+                                        <div class="settingsText magrinL5">Developer options</div>
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                            <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsDev">
+                                <link rel="stylesheet" href="css/sysNav.css">
+                                <div class="backBtnForAppInApp">Developer options</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop" name="heightPhoneEdit">
+                                            <div class="sortByY">
+                                                <div class="settingsText magrinL5">Height phone</div>
+                                                <div class="settingsTextSmall value"></div>
+                                            </div>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                            </svg>
+                                        </div>
+
+                                        <div class="settingsItem" name="widthPhoneEdit">
+                                            <div class="sortByY">
+                                                <div class="settingsText magrinL5">Width phone</div>
+                                                <div class="settingsTextSmall value"></div>
+                                            </div>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                            </svg>
+                                        </div>
+
+                                        <div class="settingsItem brBottom" name="borderRadiusPhoneEdit">
+                                            <div class="sortByY">
+                                                <div class="settingsText magrinL5">Border radius phone</div>
+                                                <div class="settingsTextSmall value"></div>
+                                            </div>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                            </svg>
+                                        </div>
+
+                                        <div class="settingsItem brTop brBottom">
+                                            <div class="settingsText marginLeft">HarmonyOS controls center</div>
+                                            <div class="toggleBtn" id="toggle_HarmonyOSControlsCenterStyles"></div>
+                                        </div>
+                                        <div class="settingsItem brBottom brTop" style="display: none">
+                                            <div class="settingsText marginLeft">Disable blur</div>
+                                            <div class="toggleBtn" id="toggle_disableAllBlur"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppSysNav">
+                                <link rel="stylesheet" href="css/sysNav.css">
+                                <div class="backBtnForAppInApp">System navigation</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop noActiveAnim">
+                                            <div class="preview">
+                                                <div class="st" data-nav="swipe">
+                                                    <div class="phonePreview small"><div class="nav"></div></div>
+                                                </div>
+                                                <div class="st" data-nav="buttonStyle">
+                                                    <div class="phonePreview small">
+                                                        <div class="buttonStyle">
+                                                            <button>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                                    <path d="M74-184v-136h812v136H74Zm0-228v-136h812v136H74Zm0-229v-136h812v136H74Z" />
+                                                                </svg>
+                                                            </button>
+                                                            <button>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                                    <path d="M210-74q-57.12 0-96.56-39.44Q74-152.88 74-210v-540q0-57.13 39.44-96.56Q152.88-886 210-886h540q57.13 0 96.56 39.44Q886-807.13 886-750v540q0 57.12-39.44 96.56Q807.13-74 750-74H210Zm0-136h540v-540H210v540Zm0 0v-540 540Z" />
+                                                                </svg>
+                                                            </button>
+                                                            <button>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                                    <path d="M436-39-6-480l442-442 109 110-332 332 332 332L436-39Z" />
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="settingsItem brBottom notWork">
+                                            <div class="settingsText marginLeft">
+                                                Hidden system navigation background
+                                            </div>
+                                            <div class="toggleBtn" id="toggle_hiddenNav"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="appInApp" data-requestpassword="1" id="app_SettingsAppPasswordAndSecurity">
+                                <link rel="stylesheet" href="appData/app_settings/css/app_SettingsAppPasswordAndSecurity.css">
+                                <div class="backBtnForAppInApp">Password and security</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop">
+                                            <div class="settingsText marginLeft">Fingerprint</div>
+                                            <div class="toggleBtn" id="toggle_fingerprint"></div>
+                                        </div>
+                                        <div class="settingsItem brBottom noActiveAnim">
+                                            <div class="sortByY">
+                                                <div class="sortByX">
+                                                    <div class="settingsText marginLeft" style="width: calc(100% - 110px)">
+                                                        Fingerprint animation
+                                                    </div>
+
+                                                    <div class="select left" name="fingerprintAnimation">
+                                                        <div class="selectTrigger">
+                                                            <span class="currentValue">Default</span>
+                                                        </div>
+
+                                                        <div class="selectBoxs">
+                                                            <div class="itemChild" data-valuea="begonia" data-valueb="enter11/normal">
+                                                                Default
+                                                            </div>
+                                                            <div class="itemChild" data-valuea="duckweed" data-valueb="enter12/normal">
+                                                                Duckweed
+                                                            </div>
+                                                            <div class="itemChild" data-valuea="coloros_1" data-valueb="coloros_1">
+                                                                ColorOS 1
+                                                            </div>
+                                                            <div class="itemChild" data-valuea="coloros_2" data-valueb="coloros_2">
+                                                                ColorOS 2
+                                                            </div>
+                                                            <div class="itemChild" data-valuea="fountain" data-valueb="enter11/normal">
+                                                                Fountain
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="centerInline">
+                                                    <div class="ani_fingerprint2 x2_5" id="ani_fingerprint2" style="pointer-events: none"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="settingsItem brTop">
+                                            <div class="settingsText marginLeft">lock screen password</div>
+                                            <div class="toggleBtn" id="toggle_lockScreenPassword"></div>
+                                        </div>
+                                        <div class="settingsItem brBottom notWork" notworkby="toggle_lockScreenPassword" name="changePwBtn">
+                                            <div class="settingsText marginLeft">Change password</div>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M320-39 210-148l332-332-332-332 110-110 441 442L320-39Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppActionBtn">
+                                <link rel="stylesheet" href="appData/app_settings/css/app_SettingsAppActionBtn.css">
+                                <div class="backBtnForAppInApp">Action button</div>
+                                <div class="box">
+                                    <div class="borderPhonePre">
+                                        <div class="buttonPreview">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                                <path d="M479.65-258q76.24 0 128.3-51.67Q660-361.33 660-437.2q0-76.03-52.17-128.41Q555.66-618 479.75-618q-76.58 0-128.17 52.33Q300-513.34 300-437.2q0 76.03 51.65 127.62 51.64 51.58 128 51.58Zm.1-90q-38.42 0-64.08-25.62Q390-399.24 390-437.46q0-38.87 25.72-65.04 25.71-26.17 64.16-26.17 37.79 0 64.29 25.83 26.5 25.83 26.5 65 0 38.51-26.19 64.17Q518.29-348 479.75-348ZM156.67-90.67q-43.83 0-74.92-31.08-31.08-31.09-31.08-74.92v-482q0-43.85 31.08-75.26 31.09-31.4 74.92-31.4H272L357-870h246.67l85.66 84.67h114q43.86 0 75.27 31.4 31.4 31.41 31.4 75.26v482q0 43.83-31.4 74.92-31.41 31.08-75.27 31.08H156.67Z" />
+                                            </svg>
+                                        </div>
+                                        <div class="screen"></div>
+                                    </div>
+                                </div>
+
+                                <div class="horizontalScroll notoSans">
+                                    <div class="itemChild padding5_9 liquid" data-appforcamerabtn="app_camera" data-path="M479.65-258q76.24 0 128.3-51.67Q660-361.33 660-437.2q0-76.03-52.17-128.41Q555.66-618 479.75-618q-76.58 0-128.17 52.33Q300-513.34 300-437.2q0 76.03 51.65 127.62 51.64 51.58 128 51.58Zm.1-90q-38.42 0-64.08-25.62Q390-399.24 390-437.46q0-38.87 25.72-65.04 25.71-26.17 64.16-26.17 37.79 0 64.29 25.83 26.5 25.83 26.5 65 0 38.51-26.19 64.17Q518.29-348 479.75-348ZM156.67-90.67q-43.83 0-74.92-31.08-31.08-31.09-31.08-74.92v-482q0-43.85 31.08-75.26 31.09-31.4 74.92-31.4H272L357-870h246.67l85.66 84.67h114q43.86 0 75.27 31.4 31.4 31.41 31.4 75.26v482q0 43.83-31.4 74.92-31.41 31.08-75.27 31.08H156.67Z">
+                                        camera
+                                    </div>
+                                    <div class="itemChild padding5_9 liquid" data-appforcamerabtn="app_calculator" data-path="M320.67-236.33h54V-322h85.66v-54h-85.66v-85.67h-54V-376H235v54h85.67v85.67Zm200.66-33.34H723V-324H521.33v54.33Zm0-105H723v-54H521.33v54Zm-273-226h198.34v-54H248.33v54Zm-51.66 510q-43.83 0-74.92-31.08-31.08-31.09-31.08-74.92v-566.66q0-44.1 31.08-75.39Q152.84-870 196.67-870h566.66q44.1 0 75.39 31.28Q870-807.43 870-763.33v566.66q0 43.83-31.28 74.92-31.29 31.08-75.39 31.08H196.67ZM561-524l58.83-59.33L680-524l38-38.67L658.33-623 718-682.67l-38-38L620.33-661 561-720.67l-39 38L581.67-623 522-562.67 561-524Z">
+                                        calculator
+                                    </div>
+                                    <div class="itemChild padding5_9 liquid" data-appforcamerabtn="app_dialer" data-path="M161.67-90.67q-29.34 0-50-20.33Q91-131.33 91-161.67v-152q0-31.33 17-51.66 17-20.34 48.33-29.67L262-419.33q26-6 47.5.33t39.17 24.67l102 100q30.33-17 60.66-40.34Q541.67-358 573-390.33q28.67-28.67 53.83-58.84Q652-479.33 671-511.67l-104-94q-17-14-22.5-35.5T542-690l27-114q6.67-32 27.83-49Q618-870 651-870h148.33q30.34 0 50.5 20.67 20.17 20.66 20.17 51 0 124.66-58.5 252.66T646.67-312.33Q541-207 414.5-148.83 288-90.67 161.67-90.67Z">
+                                        dialer
+                                    </div>
+                                    <div class="itemChild padding5_9 liquid" data-appforcamerabtn="" data-path="M479.92-50.67q-88.56 0-167.23-33.35-78.68-33.35-137-92.17-58.32-58.82-91.67-137.54Q50.67-392.44 50.67-482q0-86.61 33.86-165.96 33.86-79.35 91.43-137.49 57.57-58.14 136.94-91.34Q392.27-910 479.95-910q87.69 0 167.08 33.21 79.39 33.2 136.98 91.34 57.58 58.14 91.79 137.49Q910-568.61 910-482q0 89.56-33.69 168.27-33.68 78.72-92 137.54-58.32 58.82-137.08 92.17-78.76 33.35-167.31 33.35Zm.08-106q52.34 0 101-15 48.67-15 89-47.66l-452.67-451q-30 40.66-45.33 88.94-15.33 48.28-15.33 99.39 0 136.25 94.04 230.79 94.04 94.54 229.29 94.54ZM743-293q27-40.67 43.67-88.83 16.66-48.16 16.66-100.17 0-133.72-94.04-227.53-94.04-93.8-229.29-93.8-51.78 0-99.22 14.66Q333.33-774 292-744.33L743-293ZM480-482Z">
+                                        none
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="appInApp" id="app_SettingsAppLiquidGlass">
+                                <link rel="stylesheet" href="appData/app_settings/css/app_SettingsAppLiquidGlass.css">
+                                <div class="backBtnForAppInApp">Liquid glass</div>
+                                <div class="scrollYSettings">
+                                    <div class="scrollContent">
+                                        <div class="settingsItem brTop">
+                                            <div class="settingsText marginLeft">Liquid glass</div>
+                                            <div class="toggleBtn active" id="toggle_turnLiquidOff"></div>
+                                        </div>
+
+                                        <div class="settingsItem brBottom noActiveAnim" notworkby="toggle_turnLiquidOff">
+                                            <div class="sortByY">
+                                                <div class="settingsText marginLeft">Opacity</div>
+                                                <input type="range" max="20" min="0" value="0" step="0.1" id="inputRangeLiquidOpacity">
+                                                <div class="centerInline">
+                                                    <div class="liquidPreview notoSans fontBold padding5_9" style="
+                                                            background: url('originData/wallpaper/wallpaper_1.png')
+                                                                no-repeat center center/cover;
+                                                            border-radius: 0;
+                                                            height: 100px;
+                                                            width: 130px;
+                                                        ">
+                                                        <div class="liquidPreview liquid notoSans fontBold padding5_9 positionA" style="scale: 1" onclick="addNotification(&quot;/OriginWEB/originData/iconPacks/exquisite_icons/com.android.settings.png&quot;, &quot;OriginWEB&quot;, &quot;Preview&quot;, &quot;app_settings&quot;)">
+                                                            Click
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appInApp darkMode fullScr" id="app_SettingsAppLockEditor">
+                            <div class="backBtnForAppInApp">Lock screen</div>
+                            <div class="resetBtn liquid" style="
+                                    position: absolute;
+                                    right: 15px;
+                                    display: flex;
+                                    top: 50px;
+                                    fill: var(--bg-color);
+                                    padding: 5px;
+                                    border-radius: 50%;
+                                " onclick="document.documentElement.style.setProperty(
+                &quot;--bg-lockClockTranslate&quot;,
+                `0px 0px`
+            );
+            localStorage.removeItem(&quot;lockClockPosition&quot;);
+            document.querySelector(&quot;.lockContent.preview&quot;).style.translate=&quot;&quot;;
+            lockContent.dataset.posclock = &quot;center&quot;;
+            const el= document.querySelector(&quot;.lockContent.preview&quot;)
+                el.dataset.posclock = &quot;center&quot;;
+                el._startX=el._startY=el._currentX=el._currentY=0;
+                localStorage.setItem(&quot;posClock&quot;, &quot;center&quot;);">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewbox="0 -960 960 960" width="20px" fill="currentColor">
+                                    <path d="M480.21-25Q396-25 321.53-57.1q-74.48-32.1-129.57-87.05-55.09-54.94-87.03-128.9Q73-347 73-431h136q0 112.99 78.8 191.49Q366.6-161 480-161q112.99 0 191.49-78.8Q750-318.6 750-432q0-112.99-78.8-191.49Q592.4-702 479-702h-5l54 53-74 77-198-198 198-197 74 77-53 52h4q84.11 0 158.31 32.02 74.2 32.01 129.93 87.24 55.73 55.23 87.74 129.13Q887-515.71 887-431.94q0 83.77-32.02 158.11-32.01 74.34-87.24 129.57-55.23 55.23-129.36 87.24Q564.25-25 480.21-25Z" />
+                                </svg>
+                            </div>
+                            <div class="phonePreview transformScale80 transformOriginCenter positionA boderSolid1pxGray lockEditor-phonePre">
+                                <div class="wallpaper">
+                                    <div class="imageForWallpaperLock preview"></div>
+                                </div>
+                                <div data-posclock="center" class="lockContent preview" data-classtoadd="lockClockEditor active" data-idneedadd="app_SettingsAppLockEditor">
+                                    <div class="dateMain dateText"></div>
+                                    <div class="clockMain lockClock"></div>
+                                </div>
+                            </div>
+
+                            <bottom>
+                                <button class="settingsItem settingsUnset" data-openappid="app_SettingsAppWallpaper">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="M212-76q-57.12 0-96.56-39.44Q76-154.88 76-212v-536q0-57.13 39.44-96.56Q154.88-884 212-884h536q57.13 0 96.56 39.44Q884-805.13 884-748v536q0 57.12-39.44 96.56Q805.13-76 748-76H212Zm4-186h528L571-502 450-341l-91-121-143 200Z" />
+                                    </svg>
+                                </button>
+                                <div class="divider"></div>
+                                <button class="settingsItem settingsUnset" data-classtoadd="wallpaperStyleEditor active" data-idneedadd="app_SettingsAppLockEditor">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                        <path d="m170-74-96-96 298-297-187-46 230-143-20-270 207 174 252-102-102 251 174 208-270-20-143 230-46-185L170-74Zm22-535L74-727l119-119 118 118-119 119ZM728-73 609-192l118-118 119 118L728-73Z" />
+                                    </svg>
+                                </button>
+                            </bottom>
+
+                            <div class="positionA backgroundItem bottom borderRadiusPhone lockEditor-controls lockClockEditor boderSolid1pxGray">
+                                <nav>
+                                    <div class="closeBtn" data-classtoremove="lockClockEditor active" data-idneedremove="app_SettingsAppLockEditor"></div>
+                                </nav>
+
+                                <div class="horizontalScroll">
+                                    <div class="colorCircle" id="colorMediumWallpaperButton"></div>
+                                    <div class="space"></div>
+                                    <div class="colorCircle" style="background-color: #d43a3a"></div>
+                                    <div class="colorCircle" style="background-color: #d48c3a"></div>
+                                    <div class="colorCircle" style="background-color: #d4bd3a"></div>
+                                    <div class="colorCircle" style="background-color: #a6d43a"></div>
+                                    <div class="colorCircle" style="background-color: #3ad461"></div>
+                                    <div class="colorCircle" style="background-color: #3ad4a6"></div>
+                                    <div class="colorCircle" style="background-color: #3aa8d4"></div>
+                                    <div class="colorCircle" style="background-color: #3a56d4"></div>
+                                    <div class="colorCircle" style="background-color: #703ad4"></div>
+                                    <div class="colorCircle" style="background-color: #963ad4"></div>
+                                    <div class="colorCircle" style="background-color: #b03ad4"></div>
+                                    <div class="colorCircle" style="background-color: #141414; border: solid 1px white"></div>
+                                    <div class="colorCircle" style="background-color: #fafafa; border: solid 1px #000"></div>
+                                </div>
+                                <div class="space"></div>
+                                <div class="horizontalScroll">
+                                    <div class="fontCircle" style="font-family: 'gf_Roboto_Flex variant0', sans-serif">
+                                        12
+                                    </div>
+                                    <div class="fontCircle" style="font-family: 'Gloock', serif">12</div>
+                                    <div class="fontCircle" style="font-family: 'noto sans', sans-serif">12</div>
+                                    <div class="fontCircle" style="font-family: 'Leckerli One', cursive">12</div>
+                                    <div class="fontCircle" style="font-family: 'Fredoka', sans-serif">12</div>
+                                    <div class="fontCircle" style="font-family: 'Bitcount Single', system-ui">12</div>
+                                </div>
+
+                                <div class="slider-container">
+                                    <label for="scaleLockClockSlider">Scale:</label>
+                                    <div class="sortByX">
+                                        <input type="range" id="scaleLockClockSlider" min="0.6" max="1.4" step="0.05" value="1">
+                                        <span id="scaleLockClockValue">1</span>
+                                    </div>
+                                </div>
+
+                                <div class="slider-container">
+                                    <label for="fontClockWeightSlider">font weight:</label>
+                                    <div class="sortByX">
+                                        <input type="range" id="fontClockWeightSlider" min="300" max="800" step="0.05" value="500">
+                                        <span id="fontClockWeightValue">500</span>
+                                    </div>
+                                </div>
+
+                                <div class="slider-container">
+                                    <label for="opacityLockClockSlider">transparent:</label>
+                                    <div class="sortByX">
+                                        <input type="range" id="opacityLockClockSlider" min="0" max="80" step="0.05" value="30">
+                                        <span id="opacityLockClockValue">30%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="positionA backgroundItem bottom borderRadiusPhone lockEditor-controls wallpaperStyleEditor boderSolid1pxGray">
+                                <nav>
+                                    <div class="closeBtn" data-classtoremove="wallpaperStyleEditor active" data-idneedremove="app_SettingsAppLockEditor"></div>
+                                </nav>
+                                <div class="horizontalScroll" name="allWallpaperOnStyle">
+                                    <div class="itemChild activeBorder phonePreview smaller4x3" style="background-color: #1f1f1f; background-position: top" data-allwallpaperonstyle="2">
+                                        <div class="centerBlock" style="pointer-events: none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" height="42px" viewbox="0 -960 960 960" width="42px" fill="gray">
+                                                <path d="M479.92-34q-92.56 0-173.9-35.02t-141.66-95.84q-60.32-60.82-95.34-142.54Q34-389.11 34-482q0-91.28 35.19-172.96 35.2-81.68 95.1-141.82 59.91-60.14 141.94-94.68Q388.27-926 479.95-926q91.69 0 173.75 34.54t141.97 94.68q59.92 60.14 95.13 141.82Q926-573.28 926-482q0 92.89-35.02 174.6-35.02 81.72-95.34 142.54-60.32 60.82-141.74 95.84Q572.47-34 479.92-34Zm.08-136q45 0 88-12t80-38L218-649q-24 38-36 80.5T170-482q0 130 90.5 221T480-170Zm263-145q23-38 35-80.5t12-86.5q0-128.14-90.5-218.07T480-790q-44 0-86 11t-80 34l429 430ZM480-482Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div data-allwallpaperonstyle="1" class="itemChild activeBorder active phonePreview smaller4x3" style="
+                                            background-image: url('appData/app_settings/colorful_photos/style_2_colorful_photos.png');
+                                            background-color: #1f1f1f;
+                                            background-position: top;
+                                        "></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--end of appDisplay-->
+                    </div>
+                </div>
+                <div class="app" id="app_gallery">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_camera">
+                    <div class="appDisplay" style="
+                            background: url('appData/app_camera/Screenshot_20211026_124308-465x1024.jpg')
+                                no-repeat 100% center / contain #000;
+                            background-position: center;
+                        "></div>
+                </div>
+                <div class="app" id="app_clock">
+                    <div class="appDisplay"></div>
+                </div>
+                <div class="app" id="app_browser">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_compass">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_dialer">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_calendar">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_magisk">
+                    <div class="appDisplay">
+                        <div style="
+                                position: absolute;
+                                top: 20%;
+                                width: calc(100% - 40px);
+                                max-width: 700px;
+                                font-family: monospace;
+                                background: var(--bg-itemBackground);
+                                border-radius: 12px;
+                                padding: 10px;
+                                color: var(--bg-color);
+                            ">
+                            <div style="display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px">
+                                <button onclick="runCmd()" style="
+                                        padding: 6px 14px;
+                                        background: #00ff88;
+                                        border: none;
+                                        border-radius: 6px;
+                                        font-weight: bold;
+                                        cursor: pointer;
+                                        color: #000;
+                                    ">
+                                    Run
+                                </button>
+
+                                <label style="
+                                        padding: 6px 14px;
+                                        background: var(--bg-appbackground);
+                                        color: rgb(0, 196, 0);
+                                        border-radius: 6px;
+                                        cursor: pointer;
+                                        user-select: none;
+                                    ">
+                                    Import .js file
+                                    <input type="file" accept=".js" hidden onchange="runCmdFromFile(this.files[0])">
+                                </label>
+                            </div>
+
+                            <input id="cmdInput" type="text" placeholder="Type JavaScript" style="
+                                    width: calc(100% - 25px);
+                                    border: none;
+                                    padding: 10px 12px;
+                                    font-size: 14px;
+                                    border-radius: 6px;
+                                    background: var(--bg-appbackground);
+                                    color: currentColor;
+                                    outline: none;
+                                " onkeydown="if(event.key==='Enter') runCmd()">
+                        </div>
+                    </div>
+                </div>
+                <div class="app" id="app_health">
+                    <div class="appDisplay">none</div>
+                </div>
+                <div class="app" id="app_smart_remote">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_sound_recorder">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_hapic">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_message">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none13">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none14">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none15">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none16">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none17">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none18">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none19">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none20">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none21">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none22">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none23">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+                <div class="app" id="app_none24">
+                    <div class="appDisplay">
+                        <div class="centerText">none</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="nav" class="swipe">
+                <div class="buttonStyle">
+                    <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M74-184v-136h812v136H74Zm0-228v-136h812v136H74Zm0-229v-136h812v136H74Z" />
+                        </svg>
+                    </button>
+                    <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M210-74q-57.12 0-96.56-39.44Q74-152.88 74-210v-540q0-57.13 39.44-96.56Q152.88-886 210-886h540q57.13 0 96.56 39.44Q886-807.13 886-750v540q0 57.12-39.44 96.56Q807.13-74 750-74H210Zm0-136h540v-540H210v540Zm0 0v-540 540Z" />
+                        </svg>
+                    </button>
+                    <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M436-39-6-480l442-442 109 110-332 332 332 332L436-39Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!--on top element-->
+            <div id="lockScreen">
+                <!--lock screen ==> -->
+                <div class="wallpaper" id="wallpaperLock"><div id="imageForWallpaperLock"></div></div>
+
+                <div id="scaleForOff">
+                    <link rel="stylesheet" href="css/lockScreen.css">
+
+                    <div class="lockContent" id="lockContent" data-posclock="center">
+                        <div style="transition: none">
+                            <div class="dateMain dateText">thứ bảy, 6 tháng 9</div>
+                            <div class="clockMain lockClock">10:00</div>
+                        </div>
+                    </div>
+
+                    <!-- <button class="notifBtn liquid2">1 notification</button> -->
+                    <div class="stackWrapper">
+                        <div class="stackContainer"></div>
+                    </div>
+
+                    <div class="bottomBtn">
+                        <div class="circle">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M194-755v-171h572v171H194Zm285.94 415q22.06 0 37.56-15.44 15.5-15.44 15.5-37.5Q533-415 517.56-431q-15.44-16-37.5-16-22.06 0-37.56 16.12-15.5 16.12-15.5 38.17 0 22.06 15.44 37.39Q457.88-340 479.94-340ZM275-34v-461l-81-120v-50h572v50l-81 120v461H275Z" />
+                            </svg>
+                        </div>
+
+                        <div class="circle">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M479.53-250q79.03 0 134.75-55.25T670-439.53q0-79.03-55.72-134.75T479.53-630q-79.03 0-134.28 55.72T290-439.53q0 79.03 55.25 134.28T479.53-250Zm.22-116Q448-366 427-387.05t-21-52.5q0-31.45 21.05-52.95 21.05-21.5 52.5-21.5t52.95 21.25q21.5 21.26 21.5 53Q554-408 532.75-387q-21.26 21-53 21ZM170-74q-57.12 0-96.56-39.44Q34-152.88 34-210v-460q0-57.13 39.44-96.56Q112.88-806 170-806h94l91-80h250l91 80h94q57.13 0 96.56 39.44Q926-727.13 926-670v460q0 57.12-39.44 96.56Q847.13-74 790-74H170Z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="overlayTurnOff"></div>
+
+                <div class="fingerBtn displayN" id="fingerBtn"></div>
+            </div>
+            <!-- <== lock screen-->
+
+            <div class="sys controlCenter OriginOS">
+                <link rel="stylesheet" href="css/controlsCenter.css">
+                <div class="edit">
+                    <div class="item liquid settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="m332-34-19-141q-3-2-6.5-4t-6.5-4l-133 56L19-388l112-85q0-2 .5-4t.5-4q0-2-.5-3.5t-.5-3.5L19-573l148-258 133 54q4-1 7.5-3t6.5-4l18-143h296l18 143 8 4 8 4 131-55 148 258-114 85v8q0 2-.5 4t-.5 4l114 84-150 261-132-56q-3 1-6 3.5t-5 3.5L628-34H332Zm146-296q63 0 107-44t44-106.5q0-62.5-44-107T478-632q-63 0-107 44.5t-44 107q0 62.5 44 106.5t107 44Z" />
+                        </svg>
+                    </div>
+                    <div class="item liquid editBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path class="editorBtn" d="M96-96v-223l518-518.5q13-13.5 29.25-20t34.25-6.5q17 0 34 6.75t32 19.75l95 92.5q13 13.5 19.75 30.75T865-678.5q0 18-6.75 35t-19.75 30L321-96H96Zm584.5-531 52.5-51.5-53.5-54.5-53.5 52.5 54.5 53.5Z" />
+                            <path class="doneBtn" d="M383-214 130-467l86.5-86.5L383-387l360.5-360.5L830-661 383-214Z" />
+                        </svg>
+                    </div>
+
+                    <div class="addItemBtn item liquid" data-toggleclassforname="itemControlsCenterStore">+</div>
+                </div>
+
+                <div class="itemStorage darkMode" name="itemControlsCenterStore" data-classtoggle="open">
+                    <nav>
+                        <div class="label">Select items</div>
+                        <div class="closeBtn"></div>
+                    </nav>
+                    <div class="grid-cc">
+                        <div class="item liquid cc style2x1_1 nonActive" name="wifi" data-size="2x1">
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="m290-273-86-88q54-57 125.5-88T480-480q79 0 150.5 31T757-361l-86 88q-38-40-87-61.5T480-356q-54 0-103.5 22T290-273ZM43-528l-90-92Q58-728 194-787t286-59q151 0 287 58.5T1007-620l-90 92q-86-90-199-139t-238-49q-125 0-238 49T43-528Zm126 130-91-91q80-84 184-129t219-45q115 0 218.5 45T882-490l-90 92q-61-65-141.5-100.5T481-534q-89 0-170 35.5T169-398Zm245 255.5Q387-170 387-208q0-39 27-66t66-27q39 0 66 27t27 65.5q0 38.5-27 66T480-115q-39 0-66-27.5Z" />
+                            </svg>
+                            <label>Wifi</label>
+                        </div>
+                        <div class="item liquid cc style2x1_1 nonActive" name="bluetooth" data-size="2x1">
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M438.09-77.37V-379.7L256-197.37 197.37-256l224-224-224-224L256-762.63 438.09-580.3v-302.33H480L710.63-652l-172 172 172 172L480-77.37h-41.91Zm83.82-502.93 71.46-71.7-71.46-69.7v141.4Zm0 342 71.46-69.7-71.46-71.7v141.4Z" />
+                            </svg>
+                            <label>Bluetooth</label>
+                        </div>
+                        <div class="item liquid cc style2x1_1 nonActive" name="mobileData" data-size="2x1">
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M320-561h80v287l62-62 58 56-160 160-160-160 58-56 62 62v-287Zm320 160h-80v-287l-64 64-56-56 160-160 160 160-56 56-64-64v287Z" />
+                            </svg>
+                            <label>Mobile data</label>
+                        </div>
+                        <div class="item liquid cc style2x1_1 nonActive" name="share" data-size="2x1">
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M204-150q-57-55-90.5-129.5T80-440q0-83 31.5-156T197-723q54-54 127-85.5T480-840q83 0 156 31.5T763-723q54 54 85.5 127T880-440q0 86-33.5 161T756-150l-56-56q46-44 73-104.5T800-440q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 69 27 129t74 104l-57 57Zm113-113q-35-33-56-78.5T240-440q0-100 70-170t170-70q100 0 170 70t70 170q0 53-21 99t-56 78l-57-57q25-23 39.5-54t14.5-66q0-66-47-113t-113-47q-66 0-113 47t-47 113q0 36 14.5 66.5T374-320l-57 57Zm106.5-120.5Q400-407 400-440t23.5-56.5Q447-520 480-520t56.5 23.5Q560-473 560-440t-23.5 56.5Q513-360 480-360t-56.5-23.5Z" />
+                            </svg>
+                            <label>Share</label>
+                        </div>
+                        <div class="item liquid cc style2x1_1 nonActive" name="soundMode" data-size="2x1">
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M 342 -72 q -24.75 0 -42.37 -17.63 Q 282 -107.25 282 -132 v -696 q 0 -24.75 17.63 -42.38 Q 317.25 -888 342 -888 h 276 q 24.75 0 42.38 17.62 Q 678 -852.75 678 -828 v 696 q 0 24.75 -17.62 42.37 Q 642.75 -72 618 -72 H 342 Z Z M 76 -386 v -238 h 28 v 288 H 76 Z m 108 80 v -448 h 28 v 547 h -28 Z m 672 -80 v -238 h 28 v 288 h -28 Z m -108 80 v -448 h 28 v 548 h -28 Z" />
+                            </svg>
+                            <label>Sound mode</label>
+                        </div>
+                        <div class="item liquid cc style2x1_1 nonActive" name="dcDiming" data-size="2x1">
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M106-386q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm0-160q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm105.5 334.5Q200-223 200-240t11.5-28.5Q223-280 240-280t28.5 11.5Q280-257 280-240t-11.5 28.5Q257-200 240-200t-28.5-11.5Zm0-160Q200-383 200-400t11.5-28.5Q223-440 240-440t28.5 11.5Q280-417 280-400t-11.5 28.5Q257-360 240-360t-28.5-11.5Zm0-160Q200-543 200-560t11.5-28.5Q223-600 240-600t28.5 11.5Q280-577 280-560t-11.5 28.5Q257-520 240-520t-28.5-11.5Zm0-160Q200-703 200-720t11.5-28.5Q223-760 240-760t28.5 11.5Q280-737 280-720t-11.5 28.5Q257-680 240-680t-28.5-11.5Zm146 334Q340-375 340-400t17.5-42.5Q375-460 400-460t42.5 17.5Q460-425 460-400t-17.5 42.5Q425-340 400-340t-42.5-17.5Zm0-160Q340-535 340-560t17.5-42.5Q375-620 400-620t42.5 17.5Q460-585 460-560t-17.5 42.5Q425-500 400-500t-42.5-17.5Zm14 306Q360-223 360-240t11.5-28.5Q383-280 400-280t28.5 11.5Q440-257 440-240t-11.5 28.5Q417-200 400-200t-28.5-11.5Zm0-480Q360-703 360-720t11.5-28.5Q383-760 400-760t28.5 11.5Q440-737 440-720t-11.5 28.5Q417-680 400-680t-28.5-11.5ZM386-106q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm0-720q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm131.5 468.5Q500-375 500-400t17.5-42.5Q535-460 560-460t42.5 17.5Q620-425 620-400t-17.5 42.5Q585-340 560-340t-42.5-17.5Zm0-160Q500-535 500-560t17.5-42.5Q535-620 560-620t42.5 17.5Q620-585 620-560t-17.5 42.5Q585-500 560-500t-42.5-17.5Zm14 306Q520-223 520-240t11.5-28.5Q543-280 560-280t28.5 11.5Q600-257 600-240t-11.5 28.5Q577-200 560-200t-28.5-11.5Zm0-480Q520-703 520-720t11.5-28.5Q543-760 560-760t28.5 11.5Q600-737 600-720t-11.5 28.5Q577-680 560-680t-28.5-11.5ZM546-106q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm0-720q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm145.5 614.5Q680-223 680-240t11.5-28.5Q703-280 720-280t28.5 11.5Q760-257 760-240t-11.5 28.5Q737-200 720-200t-28.5-11.5Zm0-160Q680-383 680-400t11.5-28.5Q703-440 720-440t28.5 11.5Q760-417 760-400t-11.5 28.5Q737-360 720-360t-28.5-11.5Zm0-160Q680-543 680-560t11.5-28.5Q703-600 720-600t28.5 11.5Q760-577 760-560t-11.5 28.5Q737-520 720-520t-28.5-11.5Zm0-160Q680-703 680-720t11.5-28.5Q703-760 720-760t28.5 11.5Q760-737 760-720t-11.5 28.5Q737-680 720-680t-28.5-11.5ZM826-386q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm0-160q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Z" />
+                            </svg>
+                            <label>DC dimming</label>
+                        </div>
+
+                        <div class="item liquid cc wifi nonActive" name="groupConnect" data-size="2x2">
+                            <div class="iitem wifi active" style="grid-area: 1 / 1 / 2 / 3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="-100 -1050 1100 1100">
+                                    <path d="m290-273-86-88q54-57 125.5-88T480-480q79 0 150.5 31T757-361l-86 88q-38-40-87-61.5T480-356q-54 0-103.5 22T290-273ZM43-528l-90-92Q58-728 194-787t286-59q151 0 287 58.5T1007-620l-90 92q-86-90-199-139t-238-49q-125 0-238 49T43-528Zm126 130-91-91q80-84 184-129t219-45q115 0 218.5 45T882-490l-90 92q-61-65-141.5-100.5T481-534q-89 0-170 35.5T169-398Zm245 255.5Q387-170 387-208q0-39 27-66t66-27q39 0 66 27t27 65.5q0 38.5-27 66T480-115q-39 0-66-27.5Z" />
+                                </svg>
+                                <label>Quan</label>
+                            </div>
+                            <div class="iitem data active" style="grid-area: 2 / 1">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                    <path d="M286-436v-230l-76 76-96-95 240-241 240 241-96 95-76-76v230H286ZM606-34 366-275l96-95 76 76v-230h136v230l76-76 96 95L606-34Z" />
+                                </svg>
+                            </div>
+                            <div class="iitem apm" style="grid-area: 2 / 2">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                    <path d="M280-80v-100l120-84v-144L80-280v-120l320-224v-176q0-33 23.5-56.5T480-880q33 0 56.5 23.5T560-800v176l320 224v120L560-408v144l120 84v100l-200-60-200 60Z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="item liquid cc music nonActive" name="music" data-size="2x2">
+                            <div class="iitem trackImg nonActive" style="grid-area: 1 / 1 / 2 / 3"></div>
+                            <div class="iitem trackShare nonActive" style="grid-area: 1 / 3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                    <path d="M420 12v-393.45q-24-14.55-40-40.7-16-26.16-16-57.32 0-48.28 34.36-82.4 34.37-34.13 82-34.13Q528-596 562-561.72q34 34.27 34 81.79 0 31.54-15.5 57.74Q565-396 540-382V12H420ZM158-144Q89.92-207.82 51.96-293.97 14-380.12 14-480.25 14-577 50.45-661.56q36.44-84.57 100-148Q214-873 298.73-909.5T480.18-946q96.73 0 181.37 36.37t148.13 99.79q63.49 63.42 99.91 148.08Q946-577.09 946-480.1 946-380 908-294T802-144l-85-85q49.6-47.95 79.3-111.87Q826-404.8 826-480.02 826-624 725-725T480-826q-144 0-245 101T134-480.16q0 75.16 28.91 139.51Q191.81-276.29 242-228l-84 84Zm124-124q-44-39-68.5-93.72-24.5-54.71-24.5-118.2 0-121.25 84.88-206.16 84.88-84.92 206-84.92T686-686.12q85 84.88 85 206.07Q771-416 746.5-362T678-268l-84-84q26-24 41-57t15-70.52q0-70.78-49.65-120.63-49.66-49.85-120-49.85Q410-650 360-600.29q-50 49.72-50 120.15Q310-442 325-409t41 57l-84 84Z" />
+                                </svg>
+                            </div>
+                            <div class="iitem trackName nonActive" style="grid-area: 2 / 1 / 3 / 4">Not playing</div>
+
+                            <button class="iitem nonActive">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                    <path d="M142-162v-636h136v636H142Zm676 0L340-480l478-318v636Z" />
+                                </svg>
+                            </button>
+                            <button class="iitem nonActive">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                    <path d="M540-128v-705h272v705H540Zm-392 0v-705h272v705H148Z" />
+                                </svg>
+                            </button>
+                            <button class="iitem nonActive">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                    <path d="M682-162v-636h136v636H682Zm-540 0v-636l478 318-478 318Z" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="item liquid cc ringMode nonActive" name="ringMode" data-size="2x1">
+                            <svg class="iitem active" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M 342 -72 q -24.75 0 -42.37 -17.63 Q 282 -107.25 282 -132 v -696 q 0 -24.75 17.63 -42.38 Q 317.25 -888 342 -888 h 276 q 24.75 0 42.38 17.62 Q 678 -852.75 678 -828 v 696 q 0 24.75 -17.62 42.37 Q 642.75 -72 618 -72 H 342 Z Z M 76 -386 v -238 h 28 v 288 H 76 Z m 108 80 v -448 h 28 v 547 h -28 Z m 672 -80 v -238 h 28 v 288 h -28 Z m -108 80 v -448 h 28 v 548 h -28 Z" />
+                            </svg>
+
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M119-165v-136h69v-238q0-48 14-94t43-85l-11 179h43L15-801l74-73L888-75 814-1 648-165H119Zm654-160L316-784q19-11 37.5-20t38.5-13v-21q0-37 25.5-62.5T480-926q37 0 62.5 25.5T568-838v21q94 22 149.5 101T773-539v214ZM481-25q-40 0-68-28t-28-67h192q0 39-28 67t-68 28Z" />
+                            </svg>
+                        </div>
+                        <div class="item liquid cc slider sound noActiveAnim notEvent nonActive" style="grid-area: 3 / 3 / 5 / 4" name="soundSlider" data-size="1x2">
+                            <div class="cn"><div class="sliderIN notEvent" style="height: 50%"></div></div>
+                            <svg class="notEvent" xmlns="http://www.w3.org/2000/svg" style="fill: #4b9afa" viewbox="0 -960 960 960">
+                                <path d="M585-130.5v-94q84-28 136.5-98t52.5-158q0-88-52.5-158t-136.5-98v-94q122.5 29 200.75 126.75T864-480.5q0 125.5-78.25 223.25T585-130.5ZM96-332v-296h175l239-239v774L271-332H96Zm489 20v-337q50.5 24 83.75 68.25T702-480q0 56-33.25 100.5T585-312Z" />
+                            </svg>
+                        </div>
+                        <div class="item liquid cc slider brightness noActiveAnim notEvent nonActive" style="grid-area: 3 / 4 / 5 / 5" name="brightnessSlider" data-size="1x2">
+                            <div class="cn"><div class="sliderIN notEvent" style="height: 100%"></div></div>
+                            <svg class="notEvent" xmlns="http://www.w3.org/2000/svg" style="fill: #ee9300" viewbox="0 -960 960 960">
+                                <path d="M419.5-781v-162h121v162h-121Zm0 763v-162h121v162h-121Zm361-402v-121h162v121h-162Zm-763 0v-121h162v121h-162Zm730-242-86-86 101-102 87 87-102 101Zm-550 551-87-87 102-101 86 86-101 102Zm565 0-101-102 86-86 102 101-87 87Zm-550-551-102-101 87-87 101 102-86 86Zm102.75 346.25Q247.5-383.5 247.5-480.5t67.75-164.75Q383-713 480-713t164.75 67.75Q712.5-577.5 712.5-480.5t-67.75 164.75Q577-248 480-248t-164.75-67.75Z" />
+                            </svg>
+                        </div>
+                        <div class="item liquid cc style2x1_1 nonActive" name="focus" data-size="2x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M483-159q-133.33 0-227.17-93.83Q162-346.67 162-480q0-118 75.5-206.5T425-796q-5 0-7-.5t0-.5q-13 37-11.5 68.5T408-683q0 106.67 78.17 192.33Q564.33-405 689-405q30 0 54.5-2.5T798-417v2-7q-20 112-108.5 187.5T483-159Z" />
+                            </svg>
+                            <label>Focus</label>
+                        </div>
+
+                        <div class="item liquid cc" name="bluetooth" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" name="bluetooth" viewbox="0 -960 960 960">
+                                <path d="M438.09-77.37V-379.7L256-197.37 197.37-256l224-224-224-224L256-762.63 438.09-580.3v-302.33H480L710.63-652l-172 172 172 172L480-77.37h-41.91Zm83.82-502.93 71.46-71.7-71.46-69.7v141.4Zm0 342 71.46-69.7-71.46-71.7v141.4Z" />
+                            </svg>
+                            <label>Bluetooth</label>
+                        </div>
+                        <div class="item liquid cc" name="flashlight" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="2 -28 20 30">
+                                <path d="M 6 -21 l 2.472 4.944 c 0.347 0.695 0.528 1.46 0.528 2.236 l 0 12.013 c 0.221 0.958 1.558 1.807 3.085 1.807 c 1.472 0 2.686 -0.812 2.915 -1.807 l 0 -12.013 c 0 -0.775 0.149 -1.541 0.497 -2.235 c 1.752 -3.449 2.503 -4.945 2.503 -4.945 l -8 0 z m 7 10 c 0 1 0 2 -1 2 s -1 -1 -1 -2 s 0 -2 1 -2 s 1 1 1 1 z m -7 -14 l 12 0 l 0 2 l -12 0 l 0 -2 z" />
+                            </svg>
+                            <label>Flashlight</label>
+                        </div>
+                        <div class="item liquid cc" name="location" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                                <path d="M 8 16 s 6 -5.686 6 -10 A 6 6 0 0 0 2 6 c 0 4.314 6 10 6 10 m 0 -8 a 2 2 0 1 1 0 -5 a 2 2 0 0 1 0 5" />
+                            </svg>
+                            <label>Location</label>
+                        </div>
+                        <div class="item liquid cc nonActive" name="devices" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                                <path d="M 6.5 14.5 v -3.505 c 0 -0.245 0.25 -0.495 0.5 -0.495 h 2 c 0.25 0 0.5 0.25 0.5 0.5 v 3.5 a 0.5 0.5 0 0 0 0.5 0.5 h 4 a 0.5 0.5 0 0 0 0.5 -0.5 v -7 a 0.5 0.5 0 0 0 -0.146 -0.354 L 8.354 1.146 a 0.5 0.5 0 0 0 -0.708 0 l -6 6 A 0.5 0.5 0 0 0 1.5 7.5 v 7 a 0.5 0.5 0 0 0 0.5 0.5 h 4 a 0.5 0.5 0 0 0 0.5 -0.5" />
+                            </svg>
+                            <label>Devices</label>
+                        </div>
+
+                        <div class="item liquid activeCOrange cc" name="gameMode" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 28 28">
+                                <path d="M17.622 3c-1.913 0-2.558 1.382-5.623 1.382-3.009 0-3.746-1.382-5.623-1.382-5.209 0-6.376 10.375-6.376 14.348 0 2.145.817 3.652 2.469 3.652 3.458 0 2.926-5 6.915-5h5.23c3.989 0 3.457 5 6.915 5 1.652 0 2.471-1.506 2.471-3.651 0-3.973-1.169-14.349-6.378-14.349zm-10.622 10c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zm10-6c.552 0 1 .447 1 1 0 .553-.448 1-1 1s-1-.447-1-1c0-.553.448-1 1-1zm-2 4c-.552 0-1-.447-1-1 0-.553.448-1 1-1s1 .447 1 1c0 .553-.448 1-1 1zm2 2c-.552 0-1-.447-1-1 0-.553.448-1 1-1s1 .447 1 1c0 .553-.448 1-1 1zm2-2c-.552 0-1-.447-1-1 0-.553.448-1 1-1s1 .447 1 1c0 .553-.448 1-1 1zm-10.25-1c0 .965-.785 1.75-1.75 1.75s-1.75-.785-1.75-1.75.785-1.75 1.75-1.75 1.75.785 1.75 1.75z" />
+                            </svg>
+                            <label>Game mode</label>
+                        </div>
+                        <div class="item liquid cc" name="nfc" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="-8 -8 140 140">
+                                <path d="M23.37,0h34.82c21.99,0,25.86,9.23,28.18,31.51c0.61,5.86,0.61,11.4,0.61,17.27h-0.02v0.64 c0,0.14,0.01,0.27,0.01,0.4l-0.63,42.41L54.16,60.28c-2.18-2.16-5.7-2.15-7.86,0.02c-2.16,2.18-2.15,5.7,0.02,7.86l41.45,41.16l0,0 c0.99,0.98,2.35,1.6,3.85,1.62c3.07,0.04,5.58-2.42,5.62-5.49l0.83-55.46c0.02-0.19,0.03-0.38,0.03-0.57v-0.64h-0.02 c0-6.23,0-12.12-0.65-18.4C96.76,23.9,94.9,17.3,92.5,11.28C90.87,7.19,88.98,3.35,87.04,0h12.47c12.85,0,23.37,10.52,23.37,23.37 v76.14c0,12.85-10.52,23.37-23.37,23.37H61.83c-18.56,0-23.54-14.79-25.29-31.6c-0.61-5.86-0.61-11.4-0.61-17.27h0.02v-0.64V31.42 l32.84,31.96c2.2,2.14,5.72,2.09,7.86-0.11c2.14-2.2,2.09-5.72-0.11-7.86L34.55,14.55c-1.02-1.15-2.51-1.88-4.17-1.88 c-3.08,0-5.57,2.5-5.57,5.57v55.13v0.64h0.02c0,6.23,0,12.12,0.65,18.4c0.66,6.31,2.6,12.73,5.08,18.61 c1.83,4.32,3.96,8.37,6.09,11.86H23.37C10.52,122.88,0,112.36,0,99.51V23.37C0,10.52,10.52,0,23.37,0L23.37,0z" />
+                            </svg>
+                            <label>Nfc</label>
+                        </div>
+                        <div class="item liquid activeCOrange cc" name="speedUp" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                                <path d="M10.175 1.991c.81 1.312 1.583 3.43 1.778 6.819l1.5 1.83A2.5 2.5 0 0 1 14 12.202V15.5a.5.5 0 0 1-.9.3l-1.125-1.5c-.166-.222-.42-.4-.752-.57-.214-.108-.414-.192-.627-.282l-.196-.083C9.7 13.793 8.85 14 8 14s-1.7-.207-2.4-.635q-.101.044-.198.084c-.211.089-.411.173-.625.281-.332.17-.586.348-.752.57L2.9 15.8a.5.5 0 0 1-.9-.3v-3.298a2.5 2.5 0 0 1 .548-1.562l.004-.005L4.049 8.81c.197-3.323.969-5.434 1.774-6.756.466-.767.94-1.262 1.31-1.57a3.7 3.7 0 0 1 .601-.41A.55.55 0 0 1 8 0c.101 0 .17.027.25.064q.056.025.145.075c.118.066.277.167.463.315.373.297.85.779 1.317 1.537M9.5 6c0-1.105-.672-2-1.5-2s-1.5.895-1.5 2S7.172 8 8 8s1.5-.895 1.5-2" />
+                                <path d="M8 14.5c.5 0 .999-.046 1.479-.139L8.4 15.8a.5.5 0 0 1-.8 0l-1.079-1.439c.48.093.98.139 1.479.139" />
+                            </svg>
+                            <label>Speed up</label>
+                        </div>
+                        <div class="item liquid cc" name="eyeProtection" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                                <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
+                            </svg>
+                            <label>Eye protection</label>
+                        </div>
+
+                        <div class="item liquid activeCOrange cc" name="boostMode" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M476.5-338q27.5-1 41.5-20l224-300-304 222q-20 14-21.5 39.5T432-354q17 17 44.5 16Zm3.32-434q58.18 0 106.68 14.5Q635-743 681-715l-47 36q-36-20-72.5-29.5t-81.07-9.5Q349-718 254.5-624.5T160-398q0 44 11 82t31 74h556q20-36 31-75.5t11-84.5q0-33-9-76t-30-78l37-45q32 54 44.5 101.5T854-402q-1 53-12.5 98.5T804-210q-4 10-15.83 16T762-188H198q-13.34 0-24.67-6.5Q162-201 156-214q-19-34-34.5-79.5T106-398.22q0-75.78 28.98-144.08 28.98-68.31 78.91-119.42 49.93-51.11 118.52-80.69Q401-772 479.82-772ZM490-490Z" />
+                            </svg>
+                            <label>Boost mode</label>
+                        </div>
+                        <div class="item liquid cc nonActive" name="calculator" data-size="1x1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M322-241h66v-81h81v-66h-81v-81h-66v81h-81v66h81v81Zm190-30h207v-67H512v67Zm0-101h207v-66H512v66ZM251-590h207v-66H251v66ZM212-76q-57.12 0-96.56-39.44Q76-154.88 76-212v-536q0-57.13 39.44-96.56Q154.88-884 212-884h536q57.13 0 96.56 39.44Q884-805.13 884-748v536q0 57.12-39.44 96.56Q805.13-76 748-76H212Zm347-436 55.5-56 57.5 56 46-46-57-59 57-57-46-46-57 57-56-57-47 46 57 57-57 59 47 46Z" />
+                            </svg>
+                            <label>Calculator</label>
+                        </div>
+                        <div class="item liquid cc nonActive" name="airplaneMode" data-size="1x1">
+                            <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M280-80v-100l120-84v-144L80-280v-120l320-224v-176q0-33 23.5-56.5T480-880q33 0 56.5 23.5T560-800v176l320 224v120L560-408v144l120 84v100l-200-60-200 60Z" />
+                            </svg>
+                            <label>Airplane mode</label>
+                        </div>
+                    </div>
+                </div>
+
+                <template id="cc-default-layout">
+                    <div class="item liquid cc wifi nonActive" name="groupConnect" style="grid-area: 1 / 1 / 3 / 3" data-size="2x2">
+                        <div class="iitem wifi active" style="grid-area: 1 / 1 / 2 / 3">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="-100 -1050 1100 1100">
+                                <path d="m290-273-86-88q54-57 125.5-88T480-480q79 0 150.5 31T757-361l-86 88q-38-40-87-61.5T480-356q-54 0-103.5 22T290-273ZM43-528l-90-92Q58-728 194-787t286-59q151 0 287 58.5T1007-620l-90 92q-86-90-199-139t-238-49q-125 0-238 49T43-528Zm126 130-91-91q80-84 184-129t219-45q115 0 218.5 45T882-490l-90 92q-61-65-141.5-100.5T481-534q-89 0-170 35.5T169-398Zm245 255.5Q387-170 387-208q0-39 27-66t66-27q39 0 66 27t27 65.5q0 38.5-27 66T480-115q-39 0-66-27.5Z" />
+                            </svg>
+                            <label>Quan</label>
+                        </div>
+                        <div class="iitem data active" style="grid-area: 2 / 1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M286-436v-230l-76 76-96-95 240-241 240 241-96 95-76-76v230H286ZM606-34 366-275l96-95 76 76v-230h136v230l76-76 96 95L606-34Z" />
+                            </svg>
+                        </div>
+                        <div class="iitem apm" style="grid-area: 2 / 2">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M280-80v-100l120-84v-144L80-280v-120l320-224v-176q0-33 23.5-56.5T480-880q33 0 56.5 23.5T560-800v176l320 224v120L560-408v144l120 84v100l-200-60-200 60Z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="item liquid cc music nonActive" name="music" style="grid-area: 1 / 3 / 3 / 5" data-size="2x2">
+                        <div class="iitem trackImg nonActive" style="grid-area: 1 / 1 / 2 / 3"></div>
+                        <div class="iitem trackShare nonActive" style="grid-area: 1 / 3">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M420 12v-393.45q-24-14.55-40-40.7-16-26.16-16-57.32 0-48.28 34.36-82.4 34.37-34.13 82-34.13Q528-596 562-561.72q34 34.27 34 81.79 0 31.54-15.5 57.74Q565-396 540-382V12H420ZM158-144Q89.92-207.82 51.96-293.97 14-380.12 14-480.25 14-577 50.45-661.56q36.44-84.57 100-148Q214-873 298.73-909.5T480.18-946q96.73 0 181.37 36.37t148.13 99.79q63.49 63.42 99.91 148.08Q946-577.09 946-480.1 946-380 908-294T802-144l-85-85q49.6-47.95 79.3-111.87Q826-404.8 826-480.02 826-624 725-725T480-826q-144 0-245 101T134-480.16q0 75.16 28.91 139.51Q191.81-276.29 242-228l-84 84Zm124-124q-44-39-68.5-93.72-24.5-54.71-24.5-118.2 0-121.25 84.88-206.16 84.88-84.92 206-84.92T686-686.12q85 84.88 85 206.07Q771-416 746.5-362T678-268l-84-84q26-24 41-57t15-70.52q0-70.78-49.65-120.63-49.66-49.85-120-49.85Q410-650 360-600.29q-50 49.72-50 120.15Q310-442 325-409t41 57l-84 84Z" />
+                            </svg>
+                        </div>
+                        <div class="iitem trackName nonActive" style="grid-area: 2 / 1 / 3 / 4">Not playing</div>
+
+                        <button class="iitem nonActive">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M142-162v-636h136v636H142Zm676 0L340-480l478-318v636Z" />
+                            </svg>
+                        </button>
+                        <button class="iitem nonActive">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M540-128v-705h272v705H540Zm-392 0v-705h272v705H148Z" />
+                            </svg>
+                        </button>
+                        <button class="iitem nonActive">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="M682-162v-636h136v636H682Zm-540 0v-636l478 318-478 318Z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="item liquid cc ringMode nonActive" name="ringMode" style="grid-area: 3 / 1 / 4 / 3" data-size="2x1">
+                        <svg class="iitem active" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M 342 -72 q -24.75 0 -42.37 -17.63 Q 282 -107.25 282 -132 v -696 q 0 -24.75 17.63 -42.38 Q 317.25 -888 342 -888 h 276 q 24.75 0 42.38 17.62 Q 678 -852.75 678 -828 v 696 q 0 24.75 -17.62 42.37 Q 642.75 -72 618 -72 H 342 Z Z M 76 -386 v -238 h 28 v 288 H 76 Z m 108 80 v -448 h 28 v 547 h -28 Z m 672 -80 v -238 h 28 v 288 h -28 Z m -108 80 v -448 h 28 v 548 h -28 Z" />
+                        </svg>
+
+                        <svg class="iitem" xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M119-165v-136h69v-238q0-48 14-94t43-85l-11 179h43L15-801l74-73L888-75 814-1 648-165H119Zm654-160L316-784q19-11 37.5-20t38.5-13v-21q0-37 25.5-62.5T480-926q37 0 62.5 25.5T568-838v21q94 22 149.5 101T773-539v214ZM481-25q-40 0-68-28t-28-67h192q0 39-28 67t-68 28Z" />
+                        </svg>
+                    </div>
+                    <div class="item liquid cc slider sound noActiveAnim notEvent nonActive" name="soundSlider" style="grid-area: 3 / 3 / 5 / 4" data-size="1x2">
+                        <div class="cn"><div class="sliderIN notEvent" style="height: 100%"></div></div>
+                        <svg class="notEvent" xmlns="http://www.w3.org/2000/svg" style="fill: #4b9afa" viewbox="0 -960 960 960">
+                            <path d="M585-130.5v-94q84-28 136.5-98t52.5-158q0-88-52.5-158t-136.5-98v-94q122.5 29 200.75 126.75T864-480.5q0 125.5-78.25 223.25T585-130.5ZM96-332v-296h175l239-239v774L271-332H96Zm489 20v-337q50.5 24 83.75 68.25T702-480q0 56-33.25 100.5T585-312Z" />
+                        </svg>
+                    </div>
+                    <div class="item liquid cc slider brightness noActiveAnim notEvent nonActive" name="brightnessSlider" style="grid-area: 3 / 4 / 5 / 5" data-size="1x2">
+                        <div class="cn"><div class="sliderIN notEvent" style="height: 100%"></div></div>
+                        <svg class="notEvent" xmlns="http://www.w3.org/2000/svg" style="fill: #ee9300" viewbox="0 -960 960 960">
+                            <path d="M419.5-781v-162h121v162h-121Zm0 763v-162h121v162h-121Zm361-402v-121h162v121h-162Zm-763 0v-121h162v121h-162Zm730-242-86-86 101-102 87 87-102 101Zm-550 551-87-87 102-101 86 86-101 102Zm565 0-101-102 86-86 102 101-87 87Zm-550-551-102-101 87-87 101 102-86 86Zm102.75 346.25Q247.5-383.5 247.5-480.5t67.75-164.75Q383-713 480-713t164.75 67.75Q712.5-577.5 712.5-480.5t-67.75 164.75Q577-248 480-248t-164.75-67.75Z" />
+                        </svg>
+                    </div>
+                    <div class="item liquid cc style2x1_1 nonActive" name="focus" style="grid-area: 4 / 1 / 5 / 3" data-size="2x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M483-159q-133.33 0-227.17-93.83Q162-346.67 162-480q0-118 75.5-206.5T425-796q-5 0-7-.5t0-.5q-13 37-11.5 68.5T408-683q0 106.67 78.17 192.33Q564.33-405 689-405q30 0 54.5-2.5T798-417v2-7q-20 112-108.5 187.5T483-159Z" />
+                        </svg>
+                        <label>Focus</label>
+                    </div>
+
+                    <div class="item liquid cc" name="bluetooth" style="grid-area: 5 / 1" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M438.09-77.37V-379.7L256-197.37 197.37-256l224-224-224-224L256-762.63 438.09-580.3v-302.33H480L710.63-652l-172 172 172 172L480-77.37h-41.91Zm83.82-502.93 71.46-71.7-71.46-69.7v141.4Zm0 342 71.46-69.7-71.46-71.7v141.4Z" />
+                        </svg>
+                        <label>Bluetooth</label>
+                    </div>
+                    <div class="item liquid cc" name="flashlight" style="grid-area: 5 / 2" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="2 -28 20 30">
+                            <path d="M 6 -21 l 2.472 4.944 c 0.347 0.695 0.528 1.46 0.528 2.236 l 0 12.013 c 0.221 0.958 1.558 1.807 3.085 1.807 c 1.472 0 2.686 -0.812 2.915 -1.807 l 0 -12.013 c 0 -0.775 0.149 -1.541 0.497 -2.235 c 1.752 -3.449 2.503 -4.945 2.503 -4.945 l -8 0 z m 7 10 c 0 1 0 2 -1 2 s -1 -1 -1 -2 s 0 -2 1 -2 s 1 1 1 1 z m -7 -14 l 12 0 l 0 2 l -12 0 l 0 -2 z" />
+                        </svg>
+                        <label>Flashlight</label>
+                    </div>
+                    <div class="item liquid cc" name="location" style="grid-area: 5 / 3" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                            <path d="M 8 16 s 6 -5.686 6 -10 A 6 6 0 0 0 2 6 c 0 4.314 6 10 6 10 m 0 -8 a 2 2 0 1 1 0 -5 a 2 2 0 0 1 0 5" />
+                        </svg>
+                        <label>Location</label>
+                    </div>
+                    <div class="item liquid cc nonActive" name="devices" style="grid-area: 5 / 4" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                            <path d="M 6.5 14.5 v -3.505 c 0 -0.245 0.25 -0.495 0.5 -0.495 h 2 c 0.25 0 0.5 0.25 0.5 0.5 v 3.5 a 0.5 0.5 0 0 0 0.5 0.5 h 4 a 0.5 0.5 0 0 0 0.5 -0.5 v -7 a 0.5 0.5 0 0 0 -0.146 -0.354 L 8.354 1.146 a 0.5 0.5 0 0 0 -0.708 0 l -6 6 A 0.5 0.5 0 0 0 1.5 7.5 v 7 a 0.5 0.5 0 0 0 0.5 0.5 h 4 a 0.5 0.5 0 0 0 0.5 -0.5" />
+                        </svg>
+                        <label>Devices</label>
+                    </div>
+
+                    <div class="item liquid activeCOrange cc" name="gameMode" style="grid-area: 6 / 1" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 28 28">
+                            <path d="M17.622 3c-1.913 0-2.558 1.382-5.623 1.382-3.009 0-3.746-1.382-5.623-1.382-5.209 0-6.376 10.375-6.376 14.348 0 2.145.817 3.652 2.469 3.652 3.458 0 2.926-5 6.915-5h5.23c3.989 0 3.457 5 6.915 5 1.652 0 2.471-1.506 2.471-3.651 0-3.973-1.169-14.349-6.378-14.349zm-10.622 10c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zm10-6c.552 0 1 .447 1 1 0 .553-.448 1-1 1s-1-.447-1-1c0-.553.448-1 1-1zm-2 4c-.552 0-1-.447-1-1 0-.553.448-1 1-1s1 .447 1 1c0 .553-.448 1-1 1zm2 2c-.552 0-1-.447-1-1 0-.553.448-1 1-1s1 .447 1 1c0 .553-.448 1-1 1zm2-2c-.552 0-1-.447-1-1 0-.553.448-1 1-1s1 .447 1 1c0 .553-.448 1-1 1zm-10.25-1c0 .965-.785 1.75-1.75 1.75s-1.75-.785-1.75-1.75.785-1.75 1.75-1.75 1.75.785 1.75 1.75z" />
+                        </svg>
+                        <label>Game mode</label>
+                    </div>
+                    <div class="item liquid cc" name="nfc" style="grid-area: 6 / 2" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="-8 -8 140 140">
+                            <path d="M23.37,0h34.82c21.99,0,25.86,9.23,28.18,31.51c0.61,5.86,0.61,11.4,0.61,17.27h-0.02v0.64 c0,0.14,0.01,0.27,0.01,0.4l-0.63,42.41L54.16,60.28c-2.18-2.16-5.7-2.15-7.86,0.02c-2.16,2.18-2.15,5.7,0.02,7.86l41.45,41.16l0,0 c0.99,0.98,2.35,1.6,3.85,1.62c3.07,0.04,5.58-2.42,5.62-5.49l0.83-55.46c0.02-0.19,0.03-0.38,0.03-0.57v-0.64h-0.02 c0-6.23,0-12.12-0.65-18.4C96.76,23.9,94.9,17.3,92.5,11.28C90.87,7.19,88.98,3.35,87.04,0h12.47c12.85,0,23.37,10.52,23.37,23.37 v76.14c0,12.85-10.52,23.37-23.37,23.37H61.83c-18.56,0-23.54-14.79-25.29-31.6c-0.61-5.86-0.61-11.4-0.61-17.27h0.02v-0.64V31.42 l32.84,31.96c2.2,2.14,5.72,2.09,7.86-0.11c2.14-2.2,2.09-5.72-0.11-7.86L34.55,14.55c-1.02-1.15-2.51-1.88-4.17-1.88 c-3.08,0-5.57,2.5-5.57,5.57v55.13v0.64h0.02c0,6.23,0,12.12,0.65,18.4c0.66,6.31,2.6,12.73,5.08,18.61 c1.83,4.32,3.96,8.37,6.09,11.86H23.37C10.52,122.88,0,112.36,0,99.51V23.37C0,10.52,10.52,0,23.37,0L23.37,0z" />
+                        </svg>
+                        <label>Nfc</label>
+                    </div>
+                    <div class="item liquid activeCOrange cc" name="speedUp" style="grid-area: 6 / 3" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                            <path d="M10.175 1.991c.81 1.312 1.583 3.43 1.778 6.819l1.5 1.83A2.5 2.5 0 0 1 14 12.202V15.5a.5.5 0 0 1-.9.3l-1.125-1.5c-.166-.222-.42-.4-.752-.57-.214-.108-.414-.192-.627-.282l-.196-.083C9.7 13.793 8.85 14 8 14s-1.7-.207-2.4-.635q-.101.044-.198.084c-.211.089-.411.173-.625.281-.332.17-.586.348-.752.57L2.9 15.8a.5.5 0 0 1-.9-.3v-3.298a2.5 2.5 0 0 1 .548-1.562l.004-.005L4.049 8.81c.197-3.323.969-5.434 1.774-6.756.466-.767.94-1.262 1.31-1.57a3.7 3.7 0 0 1 .601-.41A.55.55 0 0 1 8 0c.101 0 .17.027.25.064q.056.025.145.075c.118.066.277.167.463.315.373.297.85.779 1.317 1.537M9.5 6c0-1.105-.672-2-1.5-2s-1.5.895-1.5 2S7.172 8 8 8s1.5-.895 1.5-2" />
+                            <path d="M8 14.5c.5 0 .999-.046 1.479-.139L8.4 15.8a.5.5 0 0 1-.8 0l-1.079-1.439c.48.093.98.139 1.479.139" />
+                        </svg>
+                        <label>Speed up</label>
+                    </div>
+                    <div class="item liquid cc" name="eyeProtection" style="grid-area: 6 / 4" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="-2 -2 20 20">
+                            <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
+                        </svg>
+                        <label>Eye protection</label>
+                    </div>
+
+                    <div class="item liquid activeCOrange cc" name="boostMode" style="grid-area: 7 / 1" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M476.5-338q27.5-1 41.5-20l224-300-304 222q-20 14-21.5 39.5T432-354q17 17 44.5 16Zm3.32-434q58.18 0 106.68 14.5Q635-743 681-715l-47 36q-36-20-72.5-29.5t-81.07-9.5Q349-718 254.5-624.5T160-398q0 44 11 82t31 74h556q20-36 31-75.5t11-84.5q0-33-9-76t-30-78l37-45q32 54 44.5 101.5T854-402q-1 53-12.5 98.5T804-210q-4 10-15.83 16T762-188H198q-13.34 0-24.67-6.5Q162-201 156-214q-19-34-34.5-79.5T106-398.22q0-75.78 28.98-144.08 28.98-68.31 78.91-119.42 49.93-51.11 118.52-80.69Q401-772 479.82-772ZM490-490Z" />
+                        </svg>
+                        <label>Boost mode</label>
+                    </div>
+                    <div class="item liquid cc nonActive" name="calculator" style="grid-area: 7 / 2" data-size="1x1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M322-241h66v-81h81v-66h-81v-81h-66v81h-81v66h81v81Zm190-30h207v-67H512v67Zm0-101h207v-66H512v66ZM251-590h207v-66H251v66ZM212-76q-57.12 0-96.56-39.44Q76-154.88 76-212v-536q0-57.13 39.44-96.56Q154.88-884 212-884h536q57.13 0 96.56 39.44Q884-805.13 884-748v536q0 57.12-39.44 96.56Q805.13-76 748-76H212Zm347-436 55.5-56 57.5 56 46-46-57-59 57-57-46-46-57 57-56-57-47 46 57 57-57 59 47 46Z" />
+                        </svg>
+                        <label>Calculator</label>
+                    </div>
+                </template>
+
+                <div class="grid-cc main"></div>
+            </div>
+
+            <div id="statusBar">
+                <link rel="stylesheet" href="css/statusBar.css">
+
+                <div class="left">
+                    <div class="itemStatus" id="itemStatusLeft">
+                        <div class="clockMain" id="statusClock">10:00</div>
+                        <div id="networkName">No SIM</div>
+                    </div>
+                </div>
+
+                <div class="right" id="statusBarRight">
+                    <div class="itemStatus" id="itemStatusRight">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -990 990 990" id="status_sim">
+                            <path style="display: none" d="M 14 -114 v -250 q 88 0 176 0 v 250 H 14 Z m 252 0 v -410 h 176 v 410 H 266 Z m 252 0 v -570 h 176 v 570 H 518 Z m 252 0 v -730 h 176 v 730 H 770 Z" />
+                            <path d="M250-34q-55.73 0-95.86-39.44Q114-112.88 114-170v-489l267-267h329q55.72 0 95.86 39.44Q846-847.13 846-790v620q0 57.12-40.14 96.56Q765.72-34 710-34H250Zm230.5-220q24.88 0 41.19-16.4T538-312.09q0-25.29-16.37-41.6Q505.25-370 480-370q-24.37 0-41.19 16.4Q422-337.2 422-311.91q0 25.28 16.81 41.6Q455.63-254 480.5-254ZM427-429h106v-228H427v228Z" />
+                        </svg>
+                        <div id="networkName2">No SIM</div>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="-45 -827 1040 733">
+                            <path d="M 479.89 -94 Q 437 -94 408 -123.11 q -29 -29.12 -29 -71 Q 379 -237 408.11 -266 q 29.12 -29 72 -29 Q 523 -295 552 -265.89 q 29 29.12 29 72 Q 581 -152 551.89 -123 q -29.12 29 -72 29 Z M 273 -305 A 1 1 0 0 1 158 -420 q 61 -62 143.5 -99.5 T 480 -557 q 96 0 178.5 37 T 802 -421 A 1 1 0 0 1 687 -305 q -44.55 -40.94 -95.28 -62.97 Q 541 -390 480 -390 t -111.73 22.03 Q 317.55 -345.94 273 -305 Z M 81 -497 A 1 1 0 0 1 -35 -613 q 99 -99 230.5 -156.5 T 480 -827 q 153 0 284.5 57.5 T 995 -613 A 1 1 0 0 1 879 -497 q -81 -77 -180.5 -120.5 T 480 -661 q -119 0 -218.5 43.5 T 81 -497 Z" />
+                        </svg>
+
+                        <div class="status-battery" id="battery">
+                            <div class="batterySmall"></div>
+                            <div class="containerBattery">
+                                <div class="batteryLevel"></div>
+                            </div>
+                            <div class="batteryNum">100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <== id="statusBar"-->
+
+            <div class="passwordScreen lightMode" id="passwordScreen">
+                <link rel="stylesheet" href="css/passwordScreen.css">
+                <div class="textScreen" id="textScreen_pw"></div>
+                <div class="dots" id="displayPasswordScreen">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="keypad" id="keypad">
+                    <button data-key="1">1</button>
+                    <button data-key="2">2</button>
+                    <button data-key="3">3</button>
+                    <button data-key="4">4</button>
+                    <button data-key="5">5</button>
+                    <button data-key="6">6</button>
+                    <button data-key="7">7</button>
+                    <button data-key="8">8</button>
+                    <button data-key="9">9</button>
+                    <button data-key="clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="m488-326 75-74 74 74 80-80-75-74 75-74-80-80-74 74-75-74-79 80 74 74-74 74 79 80ZM372-114q-32 0-61-14.5T262-169L34-480l228-311q20-26 49-40.5t61-14.5h418q57 0 96.5 39.5T926-710v460q0 57-39.5 96.5T790-114H372Z" />
+                        </svg>
+                    </button>
+                    <button data-key="0">0</button>
+                    <button data-key="enter">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                            <path d="M382-200 113-469l97-97 172 173 369-369 97 96-466 466Z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="fingerBtn displayN" id="fingerBtn2" style="pointer-events: all"></div>
+
+                <div class="bottomBtn liquid padding5_9 notoSans displayN">4 PIN</div>
+                <script src="otherJS/password.js"></script>
+            </div>
+
+            <div class="notificationStacked"></div>
+
+            <div class="fingerBtn ani_fingerprint displayN" id="ani_fingerprint" style="z-index: 1001; pointer-events: none">
+                <script src="otherJS/animationFingerprint.js"></script>
+            </div>
+            <div id="systemToast" class="system-toast liquid"></div>
+            <island data-main="main" data-small="small">
+                <div class="island main">
+                    <div class="image"></div>
+                    <div class="text"></div>
+
+                    <div class="buttons clock">
+                        <button style="background-color: gray" class="btn1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path d="m254-159-94-95 225-226-225-226 94-96 226 226 226-226 94 96-225 226 225 226-94 95-226-226-226 226Z" />
+                            </svg>
+                        </button>
+                        <button style="background-color: orange" class="btn2" data-btn="pause">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 -960 960 960">
+                                <path class="resume" d="M685-124 124-480l561-356v712Z" />
+                                <path class="pause" d="M198-198v-564h564v564H198Z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="buttons music">
+                        <button class="btn1"></button>
+                        <button class="btn2"></button>
+                        <button class="btn3"></button>
+                    </div>
+                </div>
+                <div class="island small">
+                    <div class="image"></div>
+                    <div class="text" style="display: none"></div>
+                </div>
+                <script src="otherJS/island.js"></script>
+                <script></script>
+
+                <div class="camera"></div>
+            </island>
+
+            <!--<div class="ai">
+                <div class="ai-box"></div>
+                <link rel="stylesheet" href="/OriginWEB/css/AI.css" />
+            </div>-->
+
+            <div class="setUpScreen">
+                <link rel="stylesheet" href="css/setUpScreen.css">
+                <div class="new__bg">
+                    <div class="hello__div">
+                        <svg class="hello__svg" viewbox="0 0 1230.94 414.57">
+                            <path d="M-293.58-104.62S-103.61-205.49-60-366.25c9.13-32.45,9-58.31,0-74-10.72-18.82-49.69-33.21-75.55,31.94-27.82,70.11-52.22,377.24-44.11,322.48s34-176.24,99.89-183.19c37.66-4,49.55,23.58,52.83,47.92a117.06,117.06,0,0,1-3,45.32c-7.17,27.28-20.47,97.67,33.51,96.86,66.93-1,131.91-53.89,159.55-84.49,31.1-36.17,31.1-70.64,19.27-90.25-16.74-29.92-69.47-33-92.79,16.73C62.78-179.86,98.7-93.8,159-81.63S302.7-99.55,393.3-269.92c29.86-58.16,52.85-114.71,46.14-150.08-7.44-39.21-59.74-54.5-92.87-8.7-47,65-61.78,266.62-34.74,308.53S416.62-58,481.52-130.31s133.2-188.56,146.54-256.23c14-71.15-56.94-94.64-88.4-47.32C500.53-375,467.58-229.49,503.3-127a73.73,73.73,0,0,0,23.43,33.67c25.49,20.23,55.1,16,77.46,6.32a111.25,111.25,0,0,0,30.44-19.87c37.73-34.23,29-36.71,64.58-127.53C724-284.3,785-298.63,821-259.13a71,71,0,0,1,13.69,22.56c17.68,46,6.81,80-6.81,107.89-12,24.62-34.56,42.72-61.45,47.91-23.06,4.45-48.37-.35-66.48-24.27a78.88,78.88,0,0,1-12.66-25.8c-14.75-51,4.14-88.76,11-101.41,6.18-11.39,37.26-69.61,103.42-42.24,55.71,23.05,100.66-23.31,100.66-23.31" transform="translate(311.08 476.02)" style="
+                                    fill: none;
+                                    stroke: #fff;
+                                    stroke-linecap: round;
+                                    stroke-miterlimit: 10;
+                                    stroke-width: 35px;
+                                " />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="volumeCTN">
+                <link rel="stylesheet" href="css/volume.css">
+
+                <div class="volumeMain slider">
+                    <div class="ov"><div class="sliderIN" style="height: 100%"></div></div>
+                    <svg class="notEvent" xmlns="http://www.w3.org/2000/svg" style="fill: gray" viewbox="0 -960 960 960">
+                        <path d="M585-130.5v-94q84-28 136.5-98t52.5-158q0-88-52.5-158t-136.5-98v-94q122.5 29 200.75 126.75T864-480.5q0 125.5-78.25 223.25T585-130.5ZM96-332v-296h175l239-239v774L271-332H96Zm489 20v-337q50.5 24 83.75 68.25T702-480q0 56-33.25 100.5T585-312Z" />
+                    </svg>
+                </div>
+
+                <div class="RingMode">
+                    <svg class="iitem active" xmlns="http://www.w3.org/2000/svg" style="fill: #654701" viewbox="0 -960 960 960">
+                        <path d="M 342 -72 q -24.75 0 -42.37 -17.63 Q 282 -107.25 282 -132 v -696 q 0 -24.75 17.63 -42.38 Q 317.25 -888 342 -888 h 276 q 24.75 0 42.38 17.62 Q 678 -852.75 678 -828 v 696 q 0 24.75 -17.62 42.37 Q 642.75 -72 618 -72 H 342 Z Z M 76 -386 v -238 h 28 v 288 H 76 Z m 108 80 v -448 h 28 v 547 h -28 Z m 672 -80 v -238 h 28 v 288 h -28 Z m -108 80 v -448 h 28 v 548 h -28 Z" />
+                    </svg>
+                </div>
+                <script src="otherJS/volume.js"></script>
+            </div>
+        </div>
+
+        <div id="in4">
+            <div id="passwordIn4"></div>
+            <button id="2ndScreenBtn" style="display: none">Click to fold!</button>
+        </div>
+        <div id="versionText" version-text>OriginWEB V</div>
+
+        <div id="allBtnForDebug" class="displayN">
+            <button onclick="removeScript(`/OriginWEB/appData/${currentOpeningElApp.id}/js/open/open.js`);
+                 runScript(`/OriginWEB/appData/${currentOpeningElApp.id}/js/close/close.js`);">
+                close app script
+            </button>
+            <button onclick="document.getElementById(&quot;horizontalScrollAppScreen&quot;).scrollBy({ left: 10, behavior: &quot;smooth&quot; });updateCurrentAppScreen();">
+                test scroll
+            </button>
+            <button onclick="if(currentOpeningElApp &amp;&amp; currentOpeningElApp.id == 'app_music')openAppByID('app_settings'); else openAppByID('app_music')">
+                openTest
+            </button>
+            <button onclick="closeApp()">close app</button>
+            <button onclick="addApps(`none`, `app_none`, `gray`, 1, true, {image1x1: '1', image1x2: '1', image2x1: '1', image2x2: '1'})">
+                create app
+            </button>
+            <button onclick="addNotification(&quot;/OriginWEB/originData/iconPacks/exquisite_icons/com.android.settings.png&quot;, &quot;hi&quot;, &quot;welcome to OriginWEB&quot;, &quot;app_settings&quot;)">
+                create notification
+            </button>
+            <button onclick="localStorage.clear();window.location.reload();" style="color: red">clear all data</button>
+        </div>
+
+        <script src="otherJS/scrollBounceAnim.js"></script>
+        <script src="otherJS/runSriptViaFunction.js"></script>
+        <script src="otherJS/classListAdd.js"></script>
+        <script src="otherJS/controlsCenter.js"></script>
+
+        <script src="loading.js"></script>
+
+        <script src="appScreen.js"></script>
+        <script src="animation.js"></script>
+
+        <link rel="stylesheet" href="css/notif.css">
+        <script src="otherJS/notif.js"></script>
+        <script src="animationLockUnlock/lock.js"></script>
+
+        <!--other js-->
+        <script src="otherJS/timeAndDate.js"></script>
+        <script src="otherJS/systemToast_popupAlert.js"></script>
+        <script src="otherJS/colorFunction.js"></script>
+
+        <script src="otherJS/editFunction.js"></script>
+
+        <script src="otherJS/addIframe.js"></script>
+        <script src="../_external/cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
+        <script type="module">
+            import {animate} from "https://esm.sh/animejs";
+        </script>
+        <script src="otherJS/animateLib.js"></script>
+    </body>
+</html>

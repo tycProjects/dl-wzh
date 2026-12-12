@@ -1,0 +1,12 @@
+Website To ZIP website export
+Source: https://quandz24-ui.github.io/OriginWEB/
+Created: 2026-12-12 20:40:03 GMT+06:00
+Pages downloaded: 1
+Files downloaded: 102
+Bytes downloaded: 27869267
+Local links rewritten: discovered page, CSS, and static module references where available.
+Discovery: robots.txt, sitemap.xml, sitemap indexes, navigation links, UI images, srcset, lazy-load attributes, CSS imports/URLs, and JavaScript module imports.
+Access handling: current Android WebView User-Agent, language headers, same-host WebView cookies, safe redirect handling, and public sitemap fallback when the requested landing route returns HTTP 403.
+Performance guard: a maximum of 250 pages and 2500 files is used to avoid infinite navigation traps; assets are fetched with up to 4 concurrent workers.
+
+Only publicly reachable client-side files are included. Server-side source code, databases, private files, authenticated content, and dynamically generated data are not extracted.
