@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TYPH AI</string>
+    <string name="a11y_desc">TYPH AI — пиксельный помощник. Видит экран, нажимает, печатает и рисует по вашей просьбе. Работает только когда вы сами даёте задание.</string>
+</resources>
