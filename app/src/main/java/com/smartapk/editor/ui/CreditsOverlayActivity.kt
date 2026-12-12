@@ -23,7 +23,7 @@ class CreditsOverlayActivity : AppCompatActivity() {
             val outDir = File(filesDir, "projects").apply { mkdirs() }
             val signed = File(outDir, "credits_apk_${System.currentTimeMillis()}.apk")
 
-            val json = '{"developer":"أبي المقداد الخوخي","co_dev":"زيكو الأسطورة","text":"' + binding.etCreditsText.text + '"}'
+            val json = """{"developer":"أبي المقداد الخوخي","co_dev":"زيكو الأسطورة","text":"${binding.etCreditsText.text}"}"""
             ApkProcessor.rebuildApk(src, unsigned, emptyMap(), null, mapOf("assets/developer_credits.json" to json.toByteArray()))
             ApkSignerHelper.signApkWithDebugKey(this, unsigned, signed)
             unsigned.delete()
