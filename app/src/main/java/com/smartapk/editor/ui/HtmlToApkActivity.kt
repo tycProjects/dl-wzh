@@ -78,7 +78,7 @@ class HtmlToApkActivity : AppCompatActivity() {
                         if (pkgName.isNotEmpty() && pkgName != meta.packageName) reps[meta.packageName] = pkgName
                         if (verName.isNotEmpty() && verName != meta.versionName) reps[meta.versionName] = verName
 
-                        val cfgJson = ('{"appColor":"' + colorHex + '","bottomNav":' + bottomNav + ',"developer":"أبي المقداد الخوخي"}').toByteArray()
+                        val cfgJson = """{"appColor":"$colorHex","bottomNav":$bottomNav,"developer":"أبي المقداد الخوخي"}""".toByteArray()
                         val unsigned = File(cacheDir, "html_u_${System.currentTimeMillis()}.apk")
                         val outDir = File(filesDir, "projects").apply { mkdirs() }
                         val signed = File(outDir, "html_app_${System.currentTimeMillis()}.apk")
