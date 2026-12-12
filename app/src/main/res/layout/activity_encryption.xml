@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="قسم تشفير التطبيقات والملفات" android:textSize="20sp" android:textStyle="bold" />
+        <EditText android:id="@+id/etEncInput" android:layout_width="match_parent" android:layout_height="90dp" android:layout_marginTop="10dp" android:gravity="top" android:hint="أدخل النص أو المفتاح..." />
+        <EditText android:id="@+id/etEncPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="كلمة المرور للتشفير القوي (AES-256)" />
+        <Button android:id="@+id/btnEncNormal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="تشفير عادي (Base64)" />
+        <Button android:id="@+id/btnEncStrong" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="تشفير قوي (AES-256-GCM)" />
+        <Button android:id="@+id/btnEncFile" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="تشفير تطبيق APK / ملف وحفظه بالهاتف" />
+        <TextView android:id="@+id/tvEncOutput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:name=".SmartApkApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SmartApkEditor">
+
+        <activity
+            android:name=".ui.HumanVerifyActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.MainActivity" android:exported="false" />
+        <activity android:name=".ui.ApkEditorActivity" android:exported="false" />
+        <activity android:name=".ui.InstalledAppsActivity" android:exported="false" />
+        <activity android:name=".ui.FullScreenInstalledAppsActivity" android:exported="false" />
+        <activity android:name=".ui.ProjectsActivity" android:exported="false" />
+        <activity android:name=".ui.EditedAppsActivity" android:exported="false" />
+        <activity android:name=".ui.SplitExtractorActivity" android:exported="false" />
+        <activity android:name=".ui.ApkConverterActivity" android:exported="false" />
+        <activity android:name=".ui.HtmlToApkActivity" android:exported="false" />
+        <activity android:name=".ui.JsZipToApkActivity" android:exported="false" />
+        <activity android:name=".ui.SignApkActivity" android:exported="false" />
+        <activity android:name=".ui.VerifySignatureActivity" android:exported="false" />
+        <activity android:name=".ui.OdexPatcherActivity" android:exported="false" />
+        <activity android:name=".ui.ArscEditorActivity" android:exported="false" />
+        <activity android:name=".ui.ColorConverterActivity" android:exported="false" />
+        <activity android:name=".ui.TextConverterActivity" android:exported="false" />
+        <activity android:name=".ui.CurrentActivityToolActivity" android:exported="false" />
+        <activity android:name=".ui.FloatingMenuActivity" android:exported="false" />
+        <activity android:name=".ui.DatabaseViewerActivity" android:exported="false" />
+        <activity android:name=".ui.GetSignatureActivity" android:exported="false" />
+        <activity android:name=".ui.SettingsActivity" android:exported="false" />
+        <activity android:name=".ui.HelpActivity" android:exported="false" />
+        <activity android:name=".ui.DialogBuilderActivity" android:exported="false" />
+        <activity android:name=".ui.EncryptionToolActivity" android:exported="false" />
+        <activity android:name=".ui.CreditsOverlayActivity" android:exported="false" />
+        <activity android:name=".ui.DeveloperSectionActivity" android:exported="false" />
+        <activity android:name=".ui.AiChatActivity" android:exported="false" />
+        <activity android:name=".ui.StoragePermissionsActivity" android:exported="false" />
+        <activity android:name=".ui.TelegramBotActivity" android:exported="false" />
+        <activity android:name=".ui.FullScreenApkPickerActivity" android:exported="false" />
+
+        <service android:name=".service.FloatingMenuService" android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

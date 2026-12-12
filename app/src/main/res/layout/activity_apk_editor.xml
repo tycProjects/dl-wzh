@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/tvHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="محرر التطبيق الشامل" android:textSize="20sp" android:textStyle="bold" android:paddingBottom="10dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="10dp">
+        <ImageView android:id="@+id/ivAppIcon" android:layout_width="60dp" android:layout_height="60dp" android:src="@mipmap/ic_launcher" />
+        <Button android:id="@+id/btnChangeIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="تغيير الأيقونة" />
+        <Button android:id="@+id/btnSaveToPhone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="حفظ في الهاتف" />
+    </LinearLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="اسم التطبيق">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAppName" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="اسم الحزمة (Package Name)">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPackageName" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="اسم الإصدار">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etVersionName" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:hint="رقم الإصدار (Code)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etVersionCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+    <EditText android:id="@+id/etFilterFiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="بحث في ملفات APK (مثل classes.dex, classes1.dex, res/)..." />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvApkFiles" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="4dp" android:layout_weight="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+        <Button android:id="@+id/btnBuildAndSign" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="تجميع وتوقيع APK" />
+        <Button android:id="@+id/btnInstallApk" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:enabled="false" android:text="تثبيت التطبيق" />
+    </LinearLayout>
+</LinearLayout>

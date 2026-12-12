@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="حقن حقوق المطور أبي المقداد الخوخي" android:textSize="20sp" android:textStyle="bold" />
+        <EditText android:id="@+id/etCreditsText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="نص الحقوق" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="الشفافية:" />
+        <SeekBar android:id="@+id/sbCreditsAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="75" />
+        <EditText android:id="@+id/etCreditsMinutes" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:inputType="number" android:hint="مدة الظهور بالدقائق" android:text="1" />
+        <Button android:id="@+id/btnSaveCredits" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="حفظ إعدادات حقوق الدخول" />
+        <Button android:id="@+id/btnInjectIntoApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="رفع APK وحقن ملف الحقوق وحفظه بالهاتف" />
+    </LinearLayout>
+</ScrollView>

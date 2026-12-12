@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ربط التطبيق ببوت تلجرام" android:textSize="20sp" android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etTgChatId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="حقل ايدي (Chat ID)" />
+
+        <EditText
+            android:id="@+id/etTgBotToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="حقل توكن البوت (Bot Token)" />
+
+        <Button
+            android:id="@+id/btnTestAndLinkTg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="ربط البوت وإرسال إشعار لتلجرام" />
+
+        <Button
+            android:id="@+id/btnSaveTgIntoApk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="تضمين إعدادات البوت في مشروع APK وحفظه" />
+
+        <TextView
+            android:id="@+id/tvTgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>

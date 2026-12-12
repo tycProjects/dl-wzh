@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">محرر APK الذكي</string>
+    <string name="btn_select_apk_file">حدد ملف APK (ملء الشاشة)</string>
+    <string name="btn_select_apk_app">حدد APK من التطبيق (ملء الشاشة)</string>
+    <string name="btn_projects">المشاريع</string>
+    <string name="btn_edited_apps">التطبيقات المحررة المحفوظة</string>
+    <string name="btn_split_extractor">Split Extractor</string>
+    <string name="btn_apk_converter">محول APK</string>
+    <string name="btn_html_to_apk">تحويل HTML إلى APK</string>
+    <string name="btn_js_zip_to_apk">تحويل Java / JS مضغوط إلى APK</string>
+    <string name="btn_sign_apk">Sign APK</string>
+    <string name="btn_verify_signature">Verify Signature</string>
+    <string name="btn_odex_patcher">أوديكيس باتشر</string>
+    <string name="btn_arsc_editor">محرر أرسك</string>
+    <string name="btn_color_converter">محول الألوان</string>
+    <string name="btn_text_converter">Text Converter</string>
+    <string name="btn_show_current_activity">إظهار النشاط الحالي</string>
+    <string name="btn_floating_menu">عرض القائمة المتحركة</string>
+    <string name="btn_database">قاعدة البيانات</string>
+    <string name="btn_get_signature">احصل على التوقيع</string>
+    <string name="btn_dialog_builder">إضافة دلوجه (1000+ تأثير)</string>
+    <string name="btn_encryption_tool">قسم تشفير التطبيقات</string>
+    <string name="btn_credits_injector">حقن حقوق المطور</string>
+    <string name="btn_telegram_bot">ربط التطبيق ببوت تلجرام</string>
+    <string name="btn_storage_permissions">أذونات الوصول لكافة الملفات</string>
+    <string name="btn_ai_chat">دردشة الذكاء الاصطناعي (واتساب)</string>
+    <string name="btn_developer_section">قسم المطور</string>
+    <string name="btn_settings">إعدادات</string>
+    <string name="btn_help">يساعد</string>
+    <string name="btn_exit">مخرج</string>
+</resources>
