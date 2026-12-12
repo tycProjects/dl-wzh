@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="منشئ وتصدير حزمة الدلوجه (ZIP)" android:textSize="20sp" android:textStyle="bold" />
+
+        <EditText android:id="@+id/etSearchTemplate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="ابحث في 1200+ قالب دلوجه..." />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvTemplates" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="6dp" />
+
+        <EditText android:id="@+id/etDialogTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="عنوان الدلوجه" android:text="أهلاً بك في التطبيق" />
+        <EditText android:id="@+id/etDialogMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="نص الدلوجه" android:text="تطوير أبي المقداد الخوخي" />
+        <EditText android:id="@+id/etDialogBgColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="لون خلفية الدلوجه (HEX)" android:text="#1E1E2E" />
+        <EditText android:id="@+id/etDialogTextColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="لون نص الدلوجه (HEX)" android:text="#FFFFFF" />
+        <EditText android:id="@+id/etDialogTg" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="رابط التليجرام" android:text="https://t.me/W_78_22" />
+        <EditText android:id="@+id/etDialogWa" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="رابط الواتساب" android:text="https://whatsapp.com/channel/0029VbDPwPz3GJP3uEUAOf17" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <ImageView android:id="@+id/ivDialogPreview" android:layout_width="64dp" android:layout_height="64dp" android:src="@mipmap/ic_launcher" />
+            <Button android:id="@+id/btnPickDialogImg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="صورة من الهاتف" />
+            <Button android:id="@+id/btnImportDialogZip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="رفع حزمة ZIP" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="حجم الصورة:" />
+        <SeekBar android:id="@+id/sbImageScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="عرض / تقصير وتطويل الدلوجه:" />
+        <SeekBar android:id="@+id/sbDialogSize" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="85" />
+
+        <TextView
+            android:id="@+id/tvDialogMethodPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#EFEFEF"
+            android:padding="8dp"
+            android:text="كود الاستدعاء: com.smalihelper.ModDialog.prepare(this)"
+            android:textColor="#212121"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+
+        <Button android:id="@+id/btnPreviewDialog" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="معاينة الدلوجه الفخم بالتأثير" />
+        <Button android:id="@+id/btnExportDialogZip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="تنزيل حزمة الدلوجه كملف مضغوط (ZIP)" />
+    </LinearLayout>
+</ScrollView>
