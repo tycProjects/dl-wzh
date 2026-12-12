@@ -30,7 +30,7 @@ class TelegramBotActivity : AppCompatActivity() {
             val unsigned = File(cacheDir, "tg_u_${System.currentTimeMillis()}.apk")
             val outDir = File(filesDir, "projects").apply { mkdirs() }
             val signed = File(outDir, "tg_linked_${System.currentTimeMillis()}.apk")
-            val cfg = ('{"chatId":"' + chatId + '","botToken":"' + token + '","developer":"أبي المقداد الخوخي"}').toByteArray()
+            val cfg = """{"chatId":"$chatId","botToken":"$token","developer":"أبي المقداد الخوخي"}""".toByteArray()
             ApkProcessor.rebuildApk(src, unsigned, emptyMap(), null, mapOf("assets/telegram_config.json" to cfg))
             ApkSignerHelper.signApkWithDebugKey(this, unsigned, signed)
             unsigned.delete()
