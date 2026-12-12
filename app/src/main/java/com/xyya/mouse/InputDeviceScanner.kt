@@ -6,7 +6,7 @@ data class InputDeviceInfo(val id: Int, val name: String, val descriptor: String
 
 object InputDeviceScanner {
     fun scan(): List<InputDeviceInfo> =
-        InputDevice.getDeviceIds().mapNotNull { id ->
+        InputDevice.getDeviceIds().toList().mapNotNull { id ->
             InputDevice.getDevice(id)?.let {
                 InputDeviceInfo(it.id, it.name, it.descriptor, it.sources)
             }
