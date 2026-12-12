@@ -88,7 +88,7 @@ class JsZipToApkActivity : AppCompatActivity() {
                         if (pkgName.isNotEmpty() && pkgName != meta.packageName) reps[meta.packageName] = pkgName
                         if (verName.isNotEmpty() && verName != meta.versionName) reps[meta.versionName] = verName
 
-                        val cfg = ('{"appColor":"' + colorHex + '","developer":"أبي المقداد الخوخي"}').toByteArray()
+                        val cfg = """{"appColor":"$colorHex","developer":"أبي المقداد الخوخي"}""".toByteArray()
                         val assetsMap = extractedAssets.toMutableMap()
                         assetsMap["assets/js_app_config.json"] = cfg
 
