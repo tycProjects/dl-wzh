@@ -1,0 +1,51 @@
+/* REVOX V57: restrained glass surfaces and lightweight companion reactions. */
+:root { --rx57-cyan:#67e8f9; --rx57-violet:#9b8cff; --rx57-glass:rgba(20,25,43,.82); }
+button, [role="button"] { -webkit-tap-highlight-color:transparent; }
+button:not(:disabled) { transition:transform .16s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+button:not(:disabled):active, [role="button"]:active { transform:scale(.975); }
+button:focus-visible, [role="button"]:focus-visible { outline:2px solid var(--rx57-cyan); outline-offset:3px; }
+.primary, .ghost, .action, .iconbtn, .quick, .worktile, .aurora-theme, .module .arrow, .bottomnav button {
+  border-color:rgba(174,190,255,.18);
+}
+.primary, .action, .quick, .worktile, .aurora-theme, .module .arrow {
+  background-image:linear-gradient(145deg,rgba(111,221,255,.075),rgba(155,124,255,.045));
+}
+.primary:not(:disabled):active, .action:not(:disabled):active, .quick:not(:disabled):active, .worktile:not(:disabled):active, .aurora-theme:not(:disabled):active, .module .arrow:not(:disabled):active {
+  box-shadow:inset 0 0 0 1px rgba(103,232,249,.28),0 0 18px rgba(103,180,249,.12);
+}
+.module[data-module="cyber"] { --rx57-accent:#5eead4; }
+.module[data-module="apk"] { --rx57-accent:#60a5fa; }
+.module[data-module="games"], .module[data-module="arcade"] { --rx57-accent:#f0abfc; }
+.module[data-module="code"], .module[data-module="terminal"] { --rx57-accent:#a5b4fc; }
+.module[data-module="ai"] { --rx57-accent:#67e8f9; }
+.module .arrow { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rx57-accent,#9b8cff) 28%,transparent); }
+
+.rx57-companion { position:fixed; z-index:1200; left:max(12px,env(safe-area-inset-left)); bottom:calc(82px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:flex-start; gap:8px; pointer-events:none; direction:rtl; }
+.rx57-avatar { pointer-events:auto; width:58px; height:58px; padding:0; border:1px solid rgba(157,188,255,.34); border-radius:20px; background:linear-gradient(145deg,rgba(23,32,56,.96),rgba(15,18,35,.92)); box-shadow:0 8px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.13); position:relative; overflow:visible; }
+.rx57-avatar svg { width:100%; height:100%; display:block; animation:rx57-float 4.8s ease-in-out infinite; }
+.rx57-status { position:absolute; width:10px; height:10px; right:-2px; top:-2px; border-radius:50%; background:#5eead4; border:2px solid #10182a; box-shadow:0 0 10px rgba(94,234,212,.65); }
+.rx57-bubble { pointer-events:auto; width:min(260px,calc(100vw - 88px)); padding:12px 14px; border:1px solid rgba(155,174,255,.24); border-radius:16px 16px 16px 5px; background:var(--rx57-glass); color:#eef3ff; box-shadow:0 12px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.rx57-bubble[hidden] { display:none; }
+.rx57-bubble b { display:block; color:var(--rx57-cyan); font-size:9px; letter-spacing:1.7px; margin-bottom:5px; }
+.rx57-bubble span { display:block; font-size:12px; line-height:1.55; }
+.rx57-eyes { transform-origin:center; }
+.rx57-mouth { transition:d .18s ease; }
+.rx57-companion[data-mood="happy"] .rx57-mouth { d:path("M26 44Q36 56 46 44"); }
+.rx57-companion[data-mood="focus"] .rx57-eyes { transform:translateY(2px) scaleY(.72); }
+.rx57-companion[data-mood="focus"] .rx57-status { background:#60a5fa; }
+.rx57-companion[data-mood="happy"] .rx57-status { background:#a78bfa; }
+.rx57-companion[data-mood="focus"] .rx57-avatar svg { animation:rx57-focus .42s ease-out 1; }
+.rx57-companion[data-mood="happy"] .rx57-avatar svg { animation:rx57-pop .42s ease-out 1; }
+@keyframes rx57-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+@keyframes rx57-focus { 0%{transform:rotate(0)} 35%{transform:rotate(-5deg) scale(1.04)} 100%{transform:rotate(0)} }
+@keyframes rx57-pop { 0%{transform:scale(1)} 45%{transform:scale(1.09) rotate(4deg)} 100%{transform:scale(1)} }
+@media(max-width:760px) {
+  .rx57-bubble { backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(18,24,42,.97); }
+  .rx57-avatar { width:52px; height:52px; border-radius:18px; }
+  .rx57-avatar svg { animation:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rx57-avatar svg,.rx57-companion[data-mood] .rx57-avatar svg { animation:none !important; }
+  button:not(:disabled),[role="button"] { transition:none !important; }
+}
+html.rx-page-hidden .rx57-avatar svg { animation-play-state:paused !important; }

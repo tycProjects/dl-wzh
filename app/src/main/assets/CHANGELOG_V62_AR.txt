@@ -1,0 +1,14 @@
+REVOX STUDIOS V62 — ULTIMATE EVOLUTION
+
+1) إضافة طبقة تصميم V62 مستقلة دون استبدال CSS القديم.
+2) إضافة Command Deck بأربعة اختصارات مرتبطة بوحدات موجودة فعلياً: Project Hub وDesign Lab و3D Scene Lab وSystem Center.
+3) تحسين بصري للواجهة الرئيسية والبطاقات والأقسام والتنقل والشاشات الصغيرة.
+4) مراعاة prefers-reduced-motion وحالات focus المرئية.
+5) تحديث عنوان التطبيق والإصدار الظاهر وPWA cache إلى V62.
+6) تحديث Android versionName إلى 62.0 وversionCode إلى 62.
+7) مزامنة ملفات الويب والأيقونات والرسومات مع Android assets.
+
+حدود التحقق: اختبارات صياغة JS وJSON ومراجع الأصول وتطابق Android assets وفحص ZIP. لا ندّعي اختباراً بصرياً فعلياً أو بناء APK إذا لم يتوفر Android SDK/اتصال Gradle.
+
+
+V62.1 HOTFIX: إصلاح توجيه بطاقات الاختصار الأربع إلى وحدات موجودة فعلياً، وتحديث إصدار Android ومفتاح التخزين المؤقت.

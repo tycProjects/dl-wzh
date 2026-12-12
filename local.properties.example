@@ -1,0 +1,5 @@
+# Android Studio creates local.properties automatically on your computer.
+# Do not copy a placeholder sdk.dir value into local.properties.
+# If building locally, set sdk.dir to the real Android SDK path on your machine.
+# Example (Windows): sdk.dir=C\\:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
+# Example (Linux):   sdk.dir=/home/YOUR_USER/Android/Sdk

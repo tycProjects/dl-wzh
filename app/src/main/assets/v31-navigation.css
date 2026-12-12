@@ -1,0 +1,44 @@
+/* REVOX STUDIOS V31 — REVOX navigation dock */
+:root{--nx31-nav-bg:rgba(8,13,29,.86);--nx31-nav-line:rgba(127,163,255,.2);--nx31-nav-accent:#76e8ff}
+.bottomnav.nx31-nav{
+  position:fixed;z-index:30;left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);width:min(560px,calc(100% - 24px));height:68px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:5px;
+  padding:7px 9px;border:1px solid var(--nx31-nav-line);border-radius:23px;
+  background:var(--nx31-nav-bg);box-shadow:0 12px 38px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  direction:rtl;isolation:isolate
+}
+.bottomnav.nx31-nav button{
+  position:relative;isolation:isolate;min-width:0;min-height:52px;width:100%;padding:5px 2px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+  border:1px solid transparent;border-radius:16px;background:transparent;color:#8c98b8;
+  font:inherit;font-size:19px;line-height:1.1;cursor:pointer;
+  transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease
+}
+.bottomnav.nx31-nav button::before{content:"";position:absolute;inset:3px;border-radius:13px;background:linear-gradient(135deg,rgba(83,180,255,.16),rgba(155,112,255,.12));opacity:0;transform:scale(.88);transition:opacity .22s ease,transform .22s ease;z-index:-1}
+.bottomnav.nx31-nav button.active{color:var(--nx31-nav-accent);border-color:rgba(118,232,255,.2);text-shadow:0 0 14px rgba(118,232,255,.28)}
+.bottomnav.nx31-nav button.active::before{opacity:1;transform:scale(1)}
+.bottomnav.nx31-nav .nx31-nav-icon{font-size:21px;line-height:1.05;display:block;transition:transform .22s ease}
+.bottomnav.nx31-nav button.active .nx31-nav-icon{transform:translateY(-1px) scale(1.08)}
+.bottomnav.nx31-nav small{display:block;font-family:inherit;font-size:10px;font-weight:700;white-space:nowrap;opacity:.92}
+.bottomnav.nx31-nav button:active{transform:scale(.94)}
+.bottomnav.nx31-nav button:focus-visible{outline:2px solid var(--nx31-nav-accent);outline-offset:2px}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+main#top{scroll-margin-top:12px}
+#workspace,#modules,#activity{scroll-margin-top:calc(18px + env(safe-area-inset-top,0px))}
+.light .bottomnav.nx31-nav{background:rgba(247,249,255,.88);border-color:rgba(80,106,170,.22);box-shadow:0 12px 35px rgba(30,43,80,.2),inset 0 1px #fff}
+.light .bottomnav.nx31-nav button{color:#66718e}
+.light .bottomnav.nx31-nav button.active{color:#286a9a}
+@media(min-width:760px){
+ .bottomnav.nx31-nav{bottom:18px}
+}
+@media(max-width:360px){
+ .bottomnav.nx31-nav{height:63px;gap:2px;padding:5px 6px;border-radius:20px}
+ .bottomnav.nx31-nav button{min-height:49px}
+ .bottomnav.nx31-nav .nx31-nav-icon{font-size:19px}
+ .bottomnav.nx31-nav small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .bottomnav.nx31-nav button,.bottomnav.nx31-nav button::before,.bottomnav.nx31-nav .nx31-nav-icon{transition:none!important}
+}

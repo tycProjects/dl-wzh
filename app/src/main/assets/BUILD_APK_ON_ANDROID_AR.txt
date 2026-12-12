@@ -1,0 +1,29 @@
+REVOX STUDIOS V62 — طريقة الحصول على APK
+
+مهم: هذا الملف ZIP يحتوي على المشروع ومصدر Android، وليس APK جاهزاً للتثبيت.
+لا يمكن إنشاء APK محلياً في بيئة لا تحتوي على Android SDK.
+
+الطريقة الأسهل من الهاتف عبر GitHub Actions:
+1) فك ضغط REVOX_STUDIOS_V62_ULTIMATE.zip.
+2) أنشئ مستودعاً جديداً على GitHub.
+3) ارفع محتويات مجلد المشروع إلى جذر المستودع، بحيث يظهر android-phone و .github مباشرة في الجذر.
+4) افتح تبويب Actions في المستودع.
+5) اختر Build REVOX Android APK ثم Run workflow.
+6) انتظر حتى تنتهي المهمة بنجاح (علامة خضراء).
+7) افتح نتيجة التشغيل وانزل إلى Artifacts.
+8) نزّل revox-studios-debug-apk ثم فك ضغطه.
+9) ستجد app-debug.apk. نزّله إلى الهاتف وثبّته بعد السماح بالتثبيت من مصدر الملف الذي استخدمته.
+
+إذا فشل البناء:
+- افتح مهمة Build REVOX Android APK.
+- افتح الخطوة الحمراء وانسخ رسالة الخطأ كاملة.
+- لا تغيّر ملفات Gradle عشوائياً؛ أرسل سجل الخطأ لتحديد السبب.
+
+البناء المحلي عبر Android Studio:
+- افتح مجلد android-phone كمشروع Android.
+- ثبّت Android SDK Platform 35 وBuild Tools 35.0.0 وJDK 17.
+- اترك Android Studio ينشئ local.properties تلقائياً.
+- نفّذ Build > Build APK(s).
+- الناتج المتوقع: android-phone/app/build/outputs/apk/debug/app-debug.apk
+
+ملاحظة: نسخة Debug مخصصة للاختبار. لم يتم إنشاء APK داخل بيئة إعداد هذه الحزمة، لذلك لا تعتبرها APK جاهزة قبل نجاح مهمة البناء.

@@ -1,0 +1,13 @@
+/* REVOX STUDIOS V64 — Figma-derived refinement layer.
+   Source: Figma file "REVOX STUDIOS — UI Redesign V64" (variable collection "REVOX Tokens").
+   Targets the runtime UI built by JS (nx17 shell, rx-sp-chip, rx-tile, rx62-deck-card, rx-homebar, bottomnav).
+   Additive only: no selectors, IDs or JS contracts are changed. */
+:root{--rx64-text-secondary:#B4BCD6;--rx64-cyan:#59E6ED;--rx64-target:44px}
+/* Touch targets: header buttons were 42x42; Figma "Icon button" is 44x44 */
+.rx-menu,.nx17-avatar{min-width:var(--rx64-target);min-height:var(--rx64-target)}
+/* Readability: 10px captions -> 11px and secondary text lifted to the token colour */
+.rx62-deck-card small{font-size:11px;color:var(--rx64-text-secondary)}
+.rx-homebar small{color:var(--rx64-text-secondary)}
+/* Keyboard focus on the main interactive surfaces */
+.rx-tile:focus-visible,.rx-sp-chip:focus-visible,.rx62-deck-card:focus-visible,.rx-homebar:focus-visible,.bottomnav button:focus-visible,.rx-menu:focus-visible,.nx17-avatar:focus-visible{outline:3px solid var(--rx64-cyan);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

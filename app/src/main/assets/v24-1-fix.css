@@ -1,0 +1,12 @@
+/* REVOX STUDIOS V24.1 — layout fixes for phones */
+.nx17-content{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+.nx17-logo,.logo{display:inline-flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;white-space:nowrap!important;letter-spacing:0!important;overflow:hidden}
+.nx17-logo span,.logo span{display:inline!important}
+.mode-note,.worktile small,.quick small,.nx17-workbench-shortcuts button{unicode-bidi:plaintext;text-align:start}
+.mode-note{line-height:1.8}
+.nx17-workbench-shortcuts{display:flex;flex-wrap:wrap;gap:10px}
+.quick-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px}
+.worktile,.quick,.module,.arrow,.nx17-mobile-nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.quick.nx241-hint{border-color:rgba(89,229,242,.55);box-shadow:0 0 0 1px rgba(89,229,242,.18) inset}
+.nx17-mobile-nav{z-index:90}
+.nx17-mobile-nav button small{font-size:10px}

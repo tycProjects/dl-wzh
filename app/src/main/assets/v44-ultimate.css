@@ -1,0 +1,107 @@
+/* REVOX STUDIOS V44 Ultimate — luxury polish, smoother motion, better cards & feedback */
+:root {
+  --rx-glow: 0 0 24px rgba(89, 230, 237, 0.18);
+  --rx-card-bg: linear-gradient(145deg, rgba(22, 28, 52, 0.92), rgba(14, 18, 36, 0.96));
+  --rx-radius: 18px;
+  --rx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smoother global transitions */
+.module, .nx32-card, .toolbox, .dashbox, .action, .primary, .ghost, .iconbtn {
+  transition: transform 0.28s var(--rx-ease), box-shadow 0.28s var(--rx-ease), border-color 0.25s ease, background 0.25s ease;
+}
+
+/* Luxury cards */
+.module, .nx32-card {
+  background: var(--rx-card-bg) !important;
+  border: 1px solid rgba(157, 174, 255, 0.12) !important;
+  border-radius: var(--rx-radius) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+.module:hover, .nx32-card:hover,
+.module:focus-visible, .nx32-card:focus-visible {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: var(--rx-glow), 0 12px 32px rgba(0, 0, 0, 0.45);
+  border-color: rgba(89, 230, 237, 0.35) !important;
+}
+
+/* Primary buttons */
+.primary, button.action.primary {
+  background: linear-gradient(135deg, #59e6ed, #7b5cff) !important;
+  color: #080b16 !important;
+  font-weight: 700;
+  border: none !important;
+  box-shadow: 0 4px 18px rgba(89, 230, 237, 0.25);
+}
+.primary:hover, .primary:active {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Modal polish */
+.modal {
+  border-radius: 22px !important;
+  border: 1px solid rgba(157, 174, 255, 0.15) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px rgba(89, 230, 237, 0.08);
+  backdrop-filter: blur(16px);
+}
+.modal-backdrop.show {
+  backdrop-filter: blur(6px);
+  background: rgba(4, 6, 14, 0.72) !important;
+}
+
+/* Success / error feedback helpers */
+.rx-toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, #1a2238, #12182c);
+  border: 1px solid rgba(89, 230, 237, 0.3);
+  color: #f4f6ff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--rx-ease), transform 0.35s var(--rx-ease);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+}
+.rx-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.rx-toast.error {
+  border-color: rgba(255, 110, 180, 0.45);
+}
+.rx-toast.success {
+  border-color: rgba(102, 230, 172, 0.45);
+}
+
+/* Dock / bottom nav refinement */
+.bottomnav, .nx31-nav, [class*="nav"] {
+  backdrop-filter: blur(18px);
+  background: rgba(9, 13, 27, 0.88) !important;
+  border-top: 1px solid rgba(157, 174, 255, 0.1);
+}
+
+/* Hero orb subtle enhancement */
+.orb-core {
+  box-shadow: 0 0 30px rgba(89, 230, 237, 0.35), inset 0 0 12px rgba(123, 92, 255, 0.3);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .module, .nx32-card, .primary, .action, .rx-toast {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Better focus visibility for accessibility */
+button:focus-visible, .module:focus-visible, a:focus-visible {
+  outline: 2px solid #59e6ed;
+  outline-offset: 3px;
+}
