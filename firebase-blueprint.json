@@ -1,0 +1,256 @@
+{
+  "entities": {
+    "NovaProject": {
+      "title": "NovaProject",
+      "description": "User-authored AI web application project with analysis, architecture, source files, chat history, and version snapshots.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project display name."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short project summary."
+        },
+        "category": {
+          "type": "string",
+          "description": "Application category."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Original natural-language prompt."
+        },
+        "analysisJson": {
+          "type": "string",
+          "description": "Serialized JSON of structured requirement analysis."
+        },
+        "architectureJson": {
+          "type": "string",
+          "description": "Serialized JSON of architecture plan and folder tree."
+        },
+        "filesJson": {
+          "type": "string",
+          "description": "Serialized JSON array of project source files."
+        },
+        "chatJson": {
+          "type": "string",
+          "description": "Serialized JSON array of per-project AI assistant messages."
+        },
+        "versionsJson": {
+          "type": "string",
+          "description": "Serialized JSON array of saved project version snapshots."
+        },
+        "activeModel": {
+          "type": "string",
+          "description": "Model ID used for the project."
+        },
+        "generationStage": {
+          "type": "string",
+          "description": "Latest workflow stage label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "description",
+        "category",
+        "prompt",
+        "analysisJson",
+        "architectureJson",
+        "filesJson",
+        "chatJson",
+        "versionsJson",
+        "activeModel",
+        "generationStage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedPrompt": {
+      "title": "SavedPrompt",
+      "description": "Saved user prompt snippet for quick reuse in the App Builder.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Prompt title."
+        },
+        "promptText": {
+          "type": "string",
+          "description": "Full prompt text."
+        },
+        "templateCategory": {
+          "type": "string",
+          "description": "Category tag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "promptText",
+        "templateCategory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NovaErrorLog": {
+      "title": "NovaErrorLog",
+      "description": "Captured operational error log entry for the Error Center.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short error headline."
+        },
+        "category": {
+          "type": "string",
+          "description": "Error category."
+        },
+        "stage": {
+          "type": "string",
+          "description": "Workflow stage where the error occurred."
+        },
+        "httpStatus": {
+          "type": "integer",
+          "description": "HTTP status code or 0 if unavailable."
+        },
+        "modelName": {
+          "type": "string",
+          "description": "Model name associated with the request."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Human-readable explanation."
+        },
+        "technicalDetails": {
+          "type": "string",
+          "description": "Raw technical details and stack trace."
+        },
+        "suggestedResolution": {
+          "type": "string",
+          "description": "Actionable resolution guidance."
+        },
+        "timestampLabel": {
+          "type": "string",
+          "description": "Formatted timestamp string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "stage",
+        "httpStatus",
+        "modelName",
+        "explanation",
+        "technicalDetails",
+        "suggestedResolution",
+        "timestampLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserMetrics": {
+      "title": "UserMetrics",
+      "description": "Aggregate AI request and generation outcome counters per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "aiRequests": {
+          "type": "integer",
+          "description": "Total AI requests initiated."
+        },
+        "successfulGenerations": {
+          "type": "integer",
+          "description": "Count of successful AI generations."
+        },
+        "failedGenerations": {
+          "type": "integer",
+          "description": "Count of failed AI generations."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "aiRequests",
+        "successfulGenerations",
+        "failedGenerations",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/NovaProject" },
+      "description": "User-scoped generated app projects."
+    },
+    "/users/{userId}/savedPrompts/{promptId}": {
+      "schema": { "$ref": "#/entities/SavedPrompt" },
+      "description": "User-scoped saved prompts."
+    },
+    "/users/{userId}/errorLogs/{errorId}": {
+      "schema": { "$ref": "#/entities/NovaErrorLog" },
+      "description": "User-scoped captured error logs."
+    },
+    "/users/{userId}/metrics/{metricId}": {
+      "schema": { "$ref": "#/entities/UserMetrics" },
+      "description": "User-scoped aggregate generation counters."
+    }
+  }
+}

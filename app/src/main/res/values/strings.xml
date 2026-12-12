@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Nova Builder</string>
+    <string name="app_subtitle">Autonomous AI App Studio — Ultimate Edition</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="prompt_placeholder">Describe the application you want NOVA to build...</string>
+    <string name="analyze_and_generate">Analyze &amp; Generate App</string>
+    <string name="error_copied">Copied to clipboard</string>
+    <string name="nav_menu_description">Open navigation drawer</string>
+    <string name="hero_banner_description">Nova Builder neural studio banner</string>
+</resources>
