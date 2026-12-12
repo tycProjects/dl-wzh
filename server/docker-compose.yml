@@ -1,0 +1,27 @@
+services:
+  kokboru-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kokboru-elite-server
+    restart: unless-stopped
+    ports:
+      - "${PORT:-2567}:2567"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 2567
+      FIREBASE_PROJECT_ID: "${FIREBASE_PROJECT_ID:-gen-lang-client-0485794776}"
+      FIRESTORE_DATABASE_ID: "${FIRESTORE_DATABASE_ID:-ai-studio-android-kokborue-d96bd207-9324-40ed-942c-942ca7ba18eb}"
+      FIREBASE_STORAGE_BUCKET: "${FIREBASE_STORAGE_BUCKET:-gen-lang-client-0485794776.firebasestorage.app}"
+      ADMIN_OWNER_EMAIL: "${ADMIN_OWNER_EMAIL:-nursultanbaibolotov335@gmail.com}"
+      ASSET_STORAGE_DIR: /app/storage/assets
+      RECOMMENDED_CHUNK_BYTES: "${RECOMMENDED_CHUNK_BYTES:-4194304}"
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-*}"
+    volumes:
+      - kokboru_assets:/app/storage/assets
+      # Mount your Firebase service account JSON read-only when running on a VPS outside GCP:
+      # - ./service-account.json:/app/service-account.json:ro
+
+volumes:
+  kokboru_assets:

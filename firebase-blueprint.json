@@ -1,0 +1,335 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated player account, progression stats, and equipped loadouts. Authoritative economic fields (coins, tulpars, rating, match counters, blocked) are server-managed.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "rankTier": { "type": "string" },
+        "rating": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "tulpars": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "matchesWon": { "type": "integer" },
+        "goalsScored": { "type": "integer" },
+        "tackles": { "type": "integer" },
+        "selectedHorseId": { "type": "string" },
+        "selectedSkinId": { "type": "string" },
+        "selectedKitId": { "type": "string" },
+        "enemyKitId": { "type": "string" },
+        "headgear": { "type": "string", "enum": ["helmet", "helmet_braid", "kalpak", "braid"] },
+        "riderNumber": { "type": "integer" },
+        "riderTag": { "type": "string" },
+        "blocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "nickname",
+        "rankTier",
+        "rating",
+        "coins",
+        "tulpars",
+        "matchesPlayed",
+        "matchesWon",
+        "goalsScored",
+        "tackles",
+        "selectedHorseId",
+        "selectedSkinId",
+        "selectedKitId",
+        "enemyKitId",
+        "headgear",
+        "riderNumber",
+        "riderTag",
+        "blocked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for email, push tokens, and device platform.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "fcmToken": { "type": "string" },
+        "platform": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "PlayerPublicCard": {
+      "title": "PlayerPublicCard",
+      "description": "PII-free public player directory entry used for friend search and leaderboards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "nicknameLower": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "rankTier": { "type": "string" },
+        "rating": { "type": "integer" },
+        "matchesWon": { "type": "integer" },
+        "goalsScored": { "type": "integer" },
+        "searchable": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nickname", "nicknameLower", "rankTier", "rating", "searchable", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Server-verified owned horses, skins, uniforms, gear, and starter unlocks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["horse", "horse_skin", "kit", "gear", "bundle"] },
+        "source": { "type": "string" },
+        "acquiredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "source", "acquiredAt"]
+    },
+    "CustomLoadout": {
+      "title": "CustomLoadout",
+      "description": "Per-rider / per-teammate outfit customization and HUD presets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "slotIndex": { "type": "integer" },
+        "slotName": { "type": "string" },
+        "kitId": { "type": "string" },
+        "headgear": { "type": "string", "enum": ["helmet", "helmet_braid", "kalpak", "braid"] },
+        "primaryColor": { "type": "string" },
+        "secondaryColor": { "type": "string" },
+        "vestColor": { "type": "string" },
+        "pantsColor": { "type": "string" },
+        "bootsColor": { "type": "string" },
+        "glovesColor": { "type": "string" },
+        "riderNumber": { "type": "integer" },
+        "riderTag": { "type": "string" },
+        "armorEnabled": { "type": "boolean" },
+        "ornamentEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "slotIndex", "slotName", "headgear", "riderNumber", "riderTag", "createdAt", "updatedAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Server-authored economic and IAP ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "txType": { "type": "string", "enum": ["iap_google", "iap_pc", "shop_spend", "match_reward", "refund", "admin_grant"] },
+        "currency": { "type": "string", "enum": ["coins", "tulpars", "fiat"] },
+        "amount": { "type": "integer" },
+        "itemId": { "type": "string" },
+        "externalToken": { "type": "string" },
+        "status": { "type": "string", "enum": ["completed", "pending", "refunded", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "txType", "currency", "amount", "status", "createdAt"]
+    },
+    "FriendLink": {
+      "title": "FriendLink",
+      "description": "Accepted or pending friend entry in user's friend list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "friendUid": { "type": "string" },
+        "friendNickname": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "friendUid", "friendNickname", "status", "createdAt", "updatedAt"]
+    },
+    "MatchInvite": {
+      "title": "MatchInvite",
+      "description": "Real-time multiplayer or friend invite.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "fromNickname": { "type": "string" },
+        "toUid": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "mode": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "expired"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromNickname", "toUid", "roomId", "mode", "status", "createdAt", "updatedAt"]
+    },
+    "CatalogItem": {
+      "title": "CatalogItem",
+      "description": "Store item, horse, coat/mane/tail skin, gear, or honest Limited Edition drop.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string" },
+        "category": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["realistic", "rare", "premium", "exclusive", "seasonal", "limited"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coinPrice": { "type": "integer" },
+        "tulparPrice": { "type": "integer" },
+        "iapSku": { "type": "string" },
+        "active": { "type": "boolean" },
+        "limitedTotalStock": { "type": "integer" },
+        "limitedRemainingStock": { "type": "integer" },
+        "releaseStartAt": { "type": "string", "format": "date-time" },
+        "releaseEndAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "category", "rarity", "title", "coinPrice", "tulparPrice", "active", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Online multiplayer match room synchronized with authoritative Colyseus server.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string" },
+        "code": { "type": "string" },
+        "mode": { "type": "string", "enum": ["quick", "friends", "private", "team", "ranked", "tournament"] },
+        "format": { "type": "string", "enum": ["1v1", "3v3", "4v4"] },
+        "stadiumId": { "type": "string" },
+        "weatherId": { "type": "string" },
+        "privateRoom": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["waiting", "starting", "active", "finished", "cancelled"] },
+        "maxPlayers": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUid", "code", "mode", "format", "stadiumId", "weatherId", "privateRoom", "status", "maxPlayers", "memberUids", "createdAt", "updatedAt"]
+    },
+    "MatchHistory": {
+      "title": "MatchHistory",
+      "description": "Authoritative finished match summary written by the multiplayer server.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "mode": { "type": "string" },
+        "stadiumId": { "type": "string" },
+        "scoreBlue": { "type": "integer" },
+        "scoreRed": { "type": "integer" },
+        "winnerTeam": { "type": "string", "enum": ["blue", "red", "draw"] },
+        "participantUids": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "finishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "mode", "stadiumId", "scoreBlue", "scoreRed", "winnerTeam", "participantUids", "finishedAt"]
+    },
+    "AssetPack": {
+      "title": "AssetPack",
+      "description": "Large 3D/texture/audio/map/build resource pack metadata stored separately from binary chunks, with SHA-256 verification and no artificial size ceiling.",
+      "type": "object",
+      "properties": {
+        "packId": { "type": "string" },
+        "packType": { "type": "string", "enum": ["models_hq", "textures_pbr", "audio", "maps", "android_apk", "android_aab", "pc_build", "patch"] },
+        "platform": { "type": "string", "enum": ["all", "android", "pc"] },
+        "version": { "type": "string" },
+        "sha256": { "type": "string" },
+        "totalBytes": { "type": "integer" },
+        "chunkSizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "cdnUrl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["packId", "packType", "platform", "version", "sha256", "totalBytes", "chunkSizeBytes", "chunkCount", "published", "updatedAt"]
+    },
+    "AssetChunk": {
+      "title": "AssetChunk",
+      "description": "Individual resumable chunk entry belonging to an AssetPack.",
+      "type": "object",
+      "properties": {
+        "packId": { "type": "string" },
+        "chunkIndex": { "type": "integer" },
+        "byteOffset": { "type": "integer" },
+        "byteLength": { "type": "integer" },
+        "sha256": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "cdnUrl": { "type": "string" }
+      },
+      "required": ["packId", "chunkIndex", "byteOffset", "byteLength", "sha256"]
+    },
+    "AdminRoleDoc": {
+      "title": "AdminRoleDoc",
+      "description": "Trusted server-verified administrator role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin", "moderator"] },
+        "email": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Per-user account and equipment profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strict owner-only PII document."
+    },
+    "/players_public/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerPublicCard" },
+      "description": "PII-free searchable public player card for friend search & rankings."
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Server-authored owned horses, skins, uniforms, and gear."
+    },
+    "/users/{userId}/custom_loadouts/{loadoutId}": {
+      "schema": { "$ref": "#/entities/CustomLoadout" },
+      "description": "Per-teammate customizable Kok-Boru uniform loadouts."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "Authoritative purchase and reward ledger."
+    },
+    "/users/{userId}/friends/{friendUid}": {
+      "schema": { "$ref": "#/entities/FriendLink" },
+      "description": "Player friend connections."
+    },
+    "/users/{userId}/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/MatchInvite" },
+      "description": "Incoming online match & friend invitations."
+    },
+    "/catalog_items/{itemId}": {
+      "schema": { "$ref": "#/entities/CatalogItem" },
+      "description": "Storefront catalog, horses, skins, and Limited Edition releases."
+    },
+    "/match_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Online multiplayer match rooms."
+    },
+    "/match_history/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchHistory" },
+      "description": "Authoritative settled multiplayer match history."
+    },
+    "/asset_packs/{packId}": {
+      "schema": { "$ref": "#/entities/AssetPack" },
+      "description": "Versioned resource pack manifests without arbitrary byte size caps."
+    },
+    "/asset_packs/{packId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/AssetChunk" },
+      "description": "Resumable byte-range chunk metadata for large assets & builds."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRoleDoc" },
+      "description": "Trusted RBAC administrator roster."
+    }
+  }
+}

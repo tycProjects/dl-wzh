@@ -1,0 +1,10 @@
+{
+  "name": "kokboru-elite-mobile",
+  "version": "1.0.0",
+  "description": "KOKBORU ELITE MOBILE - 3D Kyrgyz National Sport Game",
+  "main": "src/main.js",
+  "private": true,
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}

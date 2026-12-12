@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>KOKBORU ELITE</title>
+  <link rel="icon" href="textures/emblem.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <!-- MAIN MENU ROOT -->
+  <div id="menu-root" class="menu-root hidden">
+    <header class="menu-topbar">
+      <div class="brand-badge">
+        <img src="textures/emblem.jpg" alt="Kokboru Emblem" class="brand-emblem" />
+        <div>
+          <div class="brand-name">KOKBORU ELITE</div>
+          <div id="menu-wins" class="brand-stats">0 побед • 0 голов</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="coin-pill user-pill" id="menu-player-badge">Чабандес</div>
+        <div class="coin-pill" title="Сомы">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v10M9.5 10.5h5a1.5 1.5 0 0 1 0 3h-5"/>
+          </svg>
+          <span id="menu-coins">1800</span>
+        </div>
+        <div class="coin-pill tulpar-pill" title="Тулпары (премиум-валюта)">
+          <span>✦</span>
+          <span id="menu-tulpars">25</span>
+        </div>
+      </div>
+    </header>
+
+    <nav id="hub-nav-strip" class="hub-nav-strip">
+      <button class="hub-nav-btn active" data-nav-panel="home">Главная</button>
+      <button class="hub-nav-btn" data-nav-panel="online">Онлайн</button>
+      <button class="hub-nav-btn" data-nav-panel="stable">Конюшня</button>
+      <button class="hub-nav-btn" data-nav-panel="equipment">Экипировка</button>
+      <button class="hub-nav-btn" data-nav-panel="shop">Магазин</button>
+      <button class="hub-nav-btn" data-nav-panel="inventory">Инвентарь</button>
+      <button class="hub-nav-btn" data-nav-panel="friends">Друзья</button>
+      <button class="hub-nav-btn" data-nav-panel="arenas">Арены</button>
+      <button class="hub-nav-btn" data-nav-panel="profile">Профиль</button>
+      <button class="hub-nav-btn" data-nav-panel="guide">Правила</button>
+      <button class="hub-nav-btn" data-nav-panel="settings">Настройки</button>
+    </nav>
+
+    <!-- HOME PANEL -->
+    <section id="panel-home" class="menu-panel home-panel">
+      <div class="hero-card">
+        <div class="hero-tag">КЫРГЫЗСТАН • НАЦИОНАЛЬНЫЙ СПОРТ</div>
+        <h1 class="hero-title">КӨК-БӨРҮ ELITE</h1>
+        <p class="hero-desc">
+          Реалистичный 3D-симулятор кок-бору с физикой столкновений, онлайном, тактикой команд и национальной экипировкой.
+        </p>
+
+        <div class="section-label">БЫСТРЫЙ ВЫБОР АРЕНЫ</div>
+        <div id="home-map-strip" class="home-map-strip"></div>
+
+        <div class="summary-specs">
+          <div class="spec-item">
+            <span class="spec-k">АРЕНА И ПОГОДА</span>
+            <b id="home-arena-label">Ак-Кула • Ясно</b>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">СКАКУН И ФОРМА</span>
+            <b id="home-horse-label">Аргымак Гнедой</b>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button id="btn-play-now" class="btn-primary-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6,4 20,12 6,20"/>
+            </svg>
+            <span>ИГРАТЬ 3D МАТЧ</span>
+          </button>
+          <button id="btn-practice-now" class="btn-practice-cta" title="Свободная тренировка без соперников">
+            <span>ТРЕНИРОВКА</span>
+          </button>
+        </div>
+
+        <div class="menu-grid">
+          <button id="btn-open-online" class="btn-menu accent-brass">Онлайн-мультиплеер</button>
+          <button id="btn-open-equipment" class="btn-menu accent-brass">Экипировка и отряд</button>
+          <button id="btn-open-stable" class="btn-menu">Конюшня (6 пород)</button>
+          <button id="btn-open-shop" class="btn-menu">Магазин и Limited</button>
+          <button id="btn-open-friends" class="btn-menu">Друзья и приглашения</button>
+          <button id="btn-open-arenas" class="btn-menu">Арены и ИИ</button>
+          <button id="btn-open-profile" class="btn-menu">Профиль и история</button>
+          <button id="btn-open-guide" class="btn-menu">Правила Көк-Бөрү</button>
+          <button id="btn-open-settings" class="btn-menu full-span">Настройки, HUD и менеджер ресурсов</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPMENT & KYRGYZSTAN GEAR PANEL -->
+    <section id="panel-equipment" class="menu-panel sub-panel hidden">
+      <div class="panel-card compact-side wide-side">
+        <div class="panel-header">
+          <h2>ЭКИПИРОВКА И ОТРЯД (4 ВСАДНИКА)</h2>
+          <div class="header-actions">
+            <button id="btn-eq-cam-flip" class="chip-btn">Ракурс 180°</button>
+            <button class="btn-panel-back">Назад</button>
+          </div>
+        </div>
+
+        <div class="opt-group" style="margin-bottom: 8px;" id="eq-slot-tabs">
+          <span class="opt-label">Боец:</span>
+          <button class="chip-btn active" data-squad-slot="0">1. Капитан (Вы)</button>
+          <button class="chip-btn" data-squad-slot="1">2. Нападающий</button>
+          <button class="chip-btn" data-squad-slot="2">3. Крайний</button>
+          <button class="chip-btn" data-squad-slot="3">4. Защитник</button>
+        </div>
+
+        <div class="eq-tabs">
+          <button class="chip-btn active" data-kit-cat="national">Национальные</button>
+          <button class="chip-btn" data-kit-cat="club">Клубные</button>
+          <button class="chip-btn" data-kit-cat="historical">Исторические</button>
+          <button class="chip-btn" data-kit-cat="custom">Свой дизайн</button>
+        </div>
+
+        <div class="eq-identity-row">
+          <label class="inline-field">
+            <span>Номер:</span>
+            <input id="inp-rider-num" type="number" min="1" max="99" value="7" class="mini-input" />
+          </label>
+          <label class="inline-field">
+            <span>Надпись:</span>
+            <input id="inp-rider-tag" type="text" maxlength="10" value="КЫРГЫЗ" class="mini-input wide" />
+          </label>
+          <label class="inline-field">
+            <span>Соперник:</span>
+            <select id="sel-enemy-kit" class="mini-select"></select>
+          </label>
+        </div>
+
+        <div class="opt-group eq-headgear-row">
+          <span class="opt-label">Головной убор:</span>
+          <button class="chip-btn active" data-headgear="helmet">Каска</button>
+          <button class="chip-btn" data-headgear="helmet_braid">Каска + коса</button>
+          <button class="chip-btn" data-headgear="kalpak">Ак-Калпак</button>
+          <button class="chip-btn" data-headgear="braid">Коса (айдар)</button>
+        </div>
+
+        <div id="kit-catalog-list" class="kit-grid"></div>
+
+        <div id="kit-custom-editor" class="custom-editor hidden">
+          <div class="custom-row">
+            <label>Основной цвет <input id="cust-primary" type="color" value="#1d4ed8" /></label>
+            <label>Отделка/Узор <input id="cust-secondary" type="color" value="#facc15" /></label>
+            <label>Жилет/Защита <input id="cust-vest" type="color" value="#111827" /></label>
+          </div>
+          <div class="custom-row">
+            <label>Сапоги <input id="cust-boots" type="color" value="#2b180c" /></label>
+            <label>Перчатки <input id="cust-gloves" type="color" value="#111827" /></label>
+            <label>Штаны <input id="cust-pants" type="color" value="#1e293b" /></label>
+          </div>
+          <div class="custom-checks">
+            <label><input id="cust-armor" type="checkbox" checked /> Наплечники и щиток</label>
+            <label><input id="cust-ornament" type="checkbox" checked /> Орнамент оюу</label>
+          </div>
+        </div>
+
+        <div class="field-row" style="margin-top:8px; margin-bottom:0;">
+          <button id="btn-sync-squad-cloud" class="kit-btn" style="flex:1;">Сохранить экипировку отряда в облако</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STABLE & HORSES PANEL -->
+    <section id="panel-stable" class="menu-panel sub-panel hidden">
+      <div class="panel-card wide-side">
+        <div class="panel-header">
+          <h2>КОНЮШНЯ • СКАКУНЫ И МАСТИ</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+
+        <div class="section-label">ВЫБЕРИТЕ ПОРОДУ (6 ХАРАКТЕРИСТИК)</div>
+        <div id="stable-horse-list" class="horse-grid"></div>
+
+        <div class="compare-box">
+          <div class="field-row" style="margin-bottom:5px;">
+            <b style="color:var(--brass-bright);">Сравнение характеристик:</b>
+            <select id="sel-compare-horse" class="mini-select" style="width:auto; flex:1;"></select>
+          </div>
+          <div id="stable-compare-body" class="mini-stats-grid"></div>
+        </div>
+
+        <div class="section-label">ОКРАС И СБРУЯ ЛОШАДИ (3D ПРИМЕРКА)</div>
+        <div id="stable-skin-list" class="horse-grid" style="max-height:22vh;"></div>
+
+        <div class="section-label">ПОДГОТОВКА АКТИВНОГО СКАКУНА</div>
+        <div class="upgrade-list">
+          <div class="upgrade-row">
+            <div class="upgrade-info">
+              <div class="upgrade-head"><b>Скорость галопа</b><span id="lvl-speed">1/5</span></div>
+              <div class="stat-track"><div id="stat-bar-speed" class="stat-fill"></div></div>
+            </div>
+            <button id="up-speed" class="btn-up">Улучшить</button>
+          </div>
+          <div class="upgrade-row">
+            <div class="upgrade-info">
+              <div class="upgrade-head"><b>Выносливость</b><span id="lvl-stamina">1/5</span></div>
+              <div class="stat-track"><div id="stat-bar-stamina" class="stat-fill"></div></div>
+            </div>
+            <button id="up-stamina" class="btn-up">Улучшить</button>
+          </div>
+          <div class="upgrade-row">
+            <div class="upgrade-info">
+              <div class="upgrade-head"><b>Мощь тарана</b><span id="lvl-strength">1/5</span></div>
+              <div class="stat-track"><div id="stat-bar-strength" class="stat-fill"></div></div>
+            </div>
+            <button id="up-strength" class="btn-up">Улучшить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP & LIMITED EDITION PANEL -->
+    <section id="panel-shop" class="menu-panel sub-panel hidden">
+      <div class="panel-card wide-side">
+        <div class="panel-header">
+          <h2>МАГАЗИН И LIMITED EDITION</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+        <div class="opt-group" style="margin-bottom:8px;">
+          <button class="chip-btn active" data-shop-filter="all">Все</button>
+          <button class="chip-btn" data-shop-filter="horse">Скакуны</button>
+          <button class="chip-btn" data-shop-filter="horse_skin">Окрасы</button>
+          <button class="chip-btn" data-shop-filter="kit">Экипировка</button>
+          <button class="chip-btn" data-shop-filter="limited">Limited Edition</button>
+        </div>
+        <div id="shop-status-note" class="status-note hidden"></div>
+        <div id="shop-catalog-list" class="shop-grid"></div>
+        <div class="cloud-box" style="margin-bottom:0;">
+          <div class="field-row" style="margin-bottom:6px;">
+            <b>Google Play Billing / Пополнение Тулпаров</b>
+            <button id="btn-query-iap" class="chip-btn">Проверить товары Play Store</button>
+          </div>
+          <div id="shop-iap-list" class="data-list" style="max-height:14vh;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY PANEL -->
+    <section id="panel-inventory" class="menu-panel sub-panel hidden">
+      <div class="panel-card wide-side">
+        <div class="panel-header">
+          <h2>ИНВЕНТАРЬ И КОЛЛЕКЦИЯ</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+        <div id="inventory-list" class="shop-grid" style="max-height:54vh;"></div>
+      </div>
+    </section>
+
+    <!-- FRIENDS & INVITES PANEL -->
+    <section id="panel-friends" class="menu-panel sub-panel hidden">
+      <div class="panel-card wide-side">
+        <div class="panel-header">
+          <h2>ДРУЗЬЯ И ПРИГЛАШЕНИЯ</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+        <div class="field-row">
+          <input id="inp-friend-search" type="text" class="text-input" placeholder="Поиск игрока по нику..." />
+          <button id="btn-friend-search" class="chip-btn active">Найти</button>
+        </div>
+        <div id="friend-search-results" class="data-list" style="margin-bottom:8px; max-height:14vh;"></div>
+
+        <div class="section-label">ВХОДЯЩИЕ ПРИГЛАШЕНИЯ В МАТЧ</div>
+        <div id="match-invites-list" class="data-list" style="margin-bottom:8px; max-height:14vh;"></div>
+
+        <div class="section-label">СПИСОК ДРУЗЕЙ</div>
+        <div id="friends-list" class="data-list" style="max-height:22vh;"></div>
+      </div>
+    </section>
+
+    <!-- ONLINE MULTIPLAYER PANEL -->
+    <section id="panel-online" class="menu-panel sub-panel hidden">
+      <div class="panel-card wide-side">
+        <div class="panel-header">
+          <h2>ОНЛАЙН-МУЛЬТИПЛЕЕР (COLYSEUS)</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+        <div class="field-row">
+          <input id="inp-server-url" type="text" class="text-input" placeholder="https://kokboru-server.example.com" />
+          <button id="btn-test-server" class="chip-btn active">Проверить сервер</button>
+        </div>
+        <div id="online-server-status" class="status-note">Сервер ещё не проверен. Введите URL облачного сервера или локальный адрес.</div>
+
+        <div class="opt-group" style="margin-bottom:8px;">
+          <span class="opt-label">Режим:</span>
+          <button class="chip-btn active" data-online-mode="quick">Быстрый матч</button>
+          <button class="chip-btn" data-online-mode="friends">С друзьями</button>
+          <button class="chip-btn" data-online-mode="team">Командный 4x4</button>
+          <button class="chip-btn" data-online-mode="ranked">Рейтинг</button>
+          <button class="chip-btn" data-online-mode="tournament">Турнир</button>
+        </div>
+
+        <div class="field-row">
+          <button id="btn-online-quick" class="btn-primary-cta" style="flex:1; margin:0;">Быстрый поиск</button>
+          <button id="btn-online-create" class="btn-practice-cta" style="flex:1;">Создать комнату</button>
+        </div>
+        <div class="field-row">
+          <input id="inp-room-code" type="text" maxlength="8" class="text-input" placeholder="Код комнаты (6 символов)" />
+          <button id="btn-online-join-code" class="chip-btn active">Войти по коду</button>
+        </div>
+        <div id="online-room-box" class="cloud-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE & HISTORY PANEL -->
+    <section id="panel-profile" class="menu-panel sub-panel hidden">
+      <div class="panel-card wide-side">
+        <div class="panel-header">
+          <h2>ПРОФИЛЬ И ИСТОРИЯ МАТЧЕЙ</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+        <div id="profile-summary-box" class="cloud-box"></div>
+        <div class="section-label">ПОСЛЕДНИЕ МАТЧИ (FIRESTORE)</div>
+        <div id="profile-matches-list" class="data-list" style="margin-bottom:10px;"></div>
+        <div class="field-row" style="margin-bottom:0;">
+          <button id="btn-signout-google" class="btn-menu danger full-w">Выйти из Google-аккаунта</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARENAS, WEATHER & AI DIFFICULTY PANEL -->
+    <section id="panel-arenas" class="menu-panel sub-panel hidden">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>СТАДИОНЫ, ПОГОДА И РЕЖИМ</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+        <div id="arena-list" class="arena-grid"></div>
+        <div class="sub-options">
+          <div class="opt-group">
+            <span class="opt-label">Погода:</span>
+            <button class="chip-btn" data-weather="clear">Ясно</button>
+            <button class="chip-btn" data-weather="sunset">Закат</button>
+            <button class="chip-btn" data-weather="overcast">Облачно</button>
+            <button class="chip-btn" data-weather="night">Ночь</button>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">Сложность ИИ:</span>
+            <button class="chip-btn" data-diff="easy">Лёгкая</button>
+            <button class="chip-btn" data-diff="medium">Средняя</button>
+            <button class="chip-btn" data-diff="hard">Сложная</button>
+            <button class="chip-btn" data-diff="pro">Профи</button>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">Состав:</span>
+            <button class="chip-btn" data-format="4v4">4 на 4</button>
+            <button class="chip-btn" data-format="3v3">3 на 3</button>
+            <button class="chip-btn" data-format="1v1">1 на 1</button>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">Тайм:</span>
+            <button class="chip-btn" data-period="60">60 сек</button>
+            <button class="chip-btn" data-period="90">90 сек</button>
+            <button class="chip-btn" data-period="120">120 сек</button>
+          </div>
+        </div>
+        <button id="btn-arena-play" class="btn-primary-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6,4 20,12 6,20"/>
+          </svg>
+          <span>ЗАПУСТИТЬ МАТЧ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- BILINGUAL GUIDE PANEL (RU / KY) -->
+    <section id="panel-guide" class="menu-panel sub-panel hidden">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>ПРАВИЛА КӨК-БӨРҮ</h2>
+          <div class="header-actions">
+            <button class="chip-btn active" data-guide-lang="ru">Русский</button>
+            <button class="chip-btn" data-guide-lang="ky">Кыргызча</button>
+            <button class="btn-panel-back">Назад</button>
+          </div>
+        </div>
+        <div id="guide-ru" class="guide-body">
+          <p><b>1. Посадка и управление:</b> Левый джойстик (или WASD/стрелки на ПК) задаёт направление и аллюр. Свайп по центру вращает камеру на 360°. Лошадь наклоняется в поворотах и не крутится на месте.</p>
+          <p><b>2. Подбор улака:</b> Подскачите к улаку в центре поля и нажмите <b>ПОДНЯТЬ</b> (или E на ПК) — всадник наклоняется с седла в зоне 5.4 м.</p>
+          <p><b>3. Гол в Тай-казан:</b> Ворвитесь с улаком в красный Тай-казан соперника или нажмите <b>В КАЗАН</b> рядом с целью — после гола доступен замедленный повтор.</p>
+          <p><b>4. Силовая борьба и судья:</b> Используйте <b>ТАРАН</b> (Пробел на ПК), чтобы выбить улак у соперника, и <b>ПАС</b> (Q на ПК) для передачи партнёру. Судья Калыс следит за грубыми толчками вдали от улака.</p>
+        </div>
+        <div id="guide-ky" class="guide-body hidden">
+          <p><b>1. Башкаруу:</b> Сол жактагы джойстик аттын багытын жана жүрүшүн (басуу, таскак, чабыш) жөндөйт. Ортодогу свайп камераны 360° айлантат.</p>
+          <p><b>2. Улак көтөрүү:</b> Жердеги улакка жакындап <b>ПОДНЯТЬ</b> баскычын басыңыз (чабандес ээрден эңкейип алат).</p>
+          <p><b>3. Тай-казанга таштоо:</b> Улак менен атаандаштын кызыл Тай-казанына кириңиз же жанынан <b>В КАЗАН</b> баскычын басыңыз.</p>
+          <p><b>4. Күрөш жана калыс:</b> Атаандаштан улакты тартып алуу үчүн <b>ТАРАН</b>, өнөктөшкө берүү үчүн <b>ПАС</b> колдонулат. Калыс оюн эрежесин көзөмөлдөйт.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS & RESOURCE MANAGER PANEL -->
+    <section id="panel-settings" class="menu-panel sub-panel hidden">
+      <div class="panel-card wide-side">
+        <div class="panel-header">
+          <h2>НАСТРОЙКИ, HUD И РЕСУРСЫ</h2>
+          <button class="btn-panel-back">Назад</button>
+        </div>
+        <div class="opt-group" style="margin-bottom: 10px;">
+          <span class="opt-label">Графика:</span>
+          <button class="chip-btn" data-gfx="AUTO">Авто</button>
+          <button class="chip-btn" data-gfx="LOW">Низкая</button>
+          <button class="chip-btn" data-gfx="MEDIUM">Средняя</button>
+          <button class="chip-btn" data-gfx="HIGH">Высокая</button>
+          <button class="chip-btn" data-gfx="ULTRA">Ультра</button>
+        </div>
+        <label class="toggle-row">
+          <span>Динамические тени (PCF)</span>
+          <input id="chk-shadows" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Пыль из-под копыт и следы</span>
+          <input id="chk-effects" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Звук (копыта, ржание, свисток, трибуны)</span>
+          <input id="chk-sound" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Мелодия комуза в меню</span>
+          <input id="chk-music" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Вибрация при столкновениях</span>
+          <input id="chk-vibe" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Показывать счётчик FPS</span>
+          <input id="chk-fps" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Расширенная телеметрия (FPS · мс · Физика · Память)</span>
+          <input id="chk-telemetry" type="checkbox" />
+        </label>
+
+        <div class="opt-group" style="margin: 8px 0;">
+          <span class="opt-label">Раскладка HUD:</span>
+          <button class="chip-btn" data-hud-preset="standard">Стандарт</button>
+          <button class="chip-btn" data-hud-preset="compact">Компакт</button>
+          <button class="chip-btn" data-hud-preset="ergonomic">Эрго</button>
+          <button class="chip-btn" data-hud-preset="esports">Киберспорт</button>
+        </div>
+
+        <div class="slider-row">
+          <span>Размер кнопок HUD</span>
+          <input id="rng-hud-scale" type="range" min="0.8" max="1.25" step="0.05" value="1.0" />
+          <b id="lbl-hud-scale">100%</b>
+        </div>
+        <div class="slider-row">
+          <span>Прозрачность HUD</span>
+          <input id="rng-hud-opacity" type="range" min="0.3" max="1.0" step="0.05" value="0.88" />
+          <b id="lbl-hud-opacity">88%</b>
+        </div>
+        <div class="slider-row">
+          <span>Чувствительность камеры</span>
+          <input id="rng-cam-sens" type="range" min="0.5" max="1.8" step="0.1" value="1.0" />
+          <b id="lbl-cam-sens">1.0x</b>
+        </div>
+        <div style="display:flex; gap:8px; margin:8px 0 12px 0;">
+          <button id="btn-edit-hud-layout" class="btn-menu full-w">Перетащить кнопки HUD вручную</button>
+        </div>
+
+        <div class="cloud-box" style="margin-bottom:0;">
+          <div class="field-row" style="margin-bottom:6px;">
+            <b>Ресурсы игры (без лимитов MB/GB)</b>
+            <button id="btn-check-assets" class="chip-btn active">Проверить обновления</button>
+            <button id="btn-check-limits" class="chip-btn">Лимиты платформы</button>
+          </div>
+          <div id="asset-manager-status" class="status-note">Поддерживается докачка (HTTP Range), SHA-256 проверка и дифф-обновление без повторного скачивания неизменённых пакетов.</div>
+          <div id="asset-packs-list" class="data-list" style="max-height:18vh;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HUD LAYOUT CUSTOMIZER OVERLAY -->
+  <div id="hud-layout-modal" class="modal-overlay hidden">
+    <div class="hud-layout-bar">
+      <span>Перетащите джойстик и блок кнопок в удобное место</span>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-hud-layout-reset" class="chip-btn">Сброс</button>
+        <button id="btn-hud-layout-done" class="chip-btn active">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-GAME HUD -->
+  <div id="hud-root" class="hud-root hidden">
+    <div id="cam-swipe-zone" class="cam-swipe-zone"></div>
+
+    <header class="hud-top">
+      <div class="hud-left-bar">
+        <button id="btn-hud-pause" class="hud-icon-btn" aria-label="Пауза">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"/>
+            <rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </button>
+        <button id="btn-hud-cam" class="hud-cam-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span id="btn-hud-cam-label">Стандарт</span>
+        </button>
+        <span id="hud-fps" class="hud-fps hidden">60 FPS</span>
+      </div>
+
+      <div class="scoreboard">
+        <div class="team-badge blue"><span>КӨК</span> <b id="score-blue">0</b></div>
+        <div class="match-clock">
+          <div id="match-period">1/3</div>
+          <div id="match-timer">1:30</div>
+        </div>
+        <div class="team-badge red"><b id="score-red">0</b> <span>ҚЫЗЫЛ</span></div>
+      </div>
+
+      <canvas id="minimap-canvas" width="84" height="118" class="minimap"></canvas>
+    </header>
+
+    <div id="hud-hint" class="hud-hint">Подберите улак в центре поля</div>
+
+    <div id="replay-overlay" class="replay-overlay hidden">
+      <span class="replay-dot">●</span>
+      <span>ПОВТОР ГОЛА</span>
+      <button id="btn-skip-replay" class="chip-btn">Пропустить</button>
+    </div>
+
+    <div id="match-banner" class="match-banner hidden">
+      <div id="banner-title" class="banner-title">ТАЙМ 1</div>
+      <div id="banner-sub" class="banner-sub">Приготовьтесь</div>
+    </div>
+
+    <!-- Left Virtual Joystick -->
+    <div id="joy-zone" class="joy-zone">
+      <div id="joy-base" class="joy-base">
+        <div class="joy-crosshair"></div>
+        <div id="joy-knob" class="joy-knob"></div>
+      </div>
+    </div>
+
+    <!-- Right Ergonomic Thumb-Arc Action Cluster -->
+    <div id="action-cluster" class="action-cluster">
+      <div class="stamina-wrap">
+        <div class="stamina-head">
+          <span id="hud-gait">Стоит</span>
+          <b id="hud-speed">0 км/ч</b>
+        </div>
+        <div class="stamina-bar"><div id="hud-stamina-fill" class="stamina-fill"></div></div>
+      </div>
+
+      <div class="action-arc">
+        <button id="btn-act-pass" class="act-btn act-pass">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M7 17L17 7"/>
+            <polyline points="8 7 17 7 17 16"/>
+          </svg>
+          <span class="act-label">ПАС</span>
+        </button>
+
+        <button id="btn-act-tackle" class="act-btn act-tackle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/>
+          </svg>
+          <span class="act-label">ТАРАН</span>
+        </button>
+
+        <button id="btn-act-sprint" class="act-btn act-sprint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="13 17 18 12 13 7"/>
+            <polyline points="6 17 11 12 6 7"/>
+          </svg>
+          <span class="act-label">ГАЛОП</span>
+        </button>
+
+        <button id="btn-act-primary" class="act-btn act-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="8"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span id="btn-act-primary-label" class="act-label">ПОДНЯТЬ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="pause-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>ПАУЗА</h2>
+      <div class="pause-map-wrap">
+        <div class="section-label">СМЕНИТЬ АРЕНУ</div>
+        <div id="pause-map-strip" class="pause-map-strip"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-resume" class="btn-primary-cta">Продолжить</button>
+        <button id="btn-restart" class="btn-menu full-w">Начать заново</button>
+        <button id="btn-quit-match" class="btn-menu full-w danger">Выйти в меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT MODAL -->
+  <div id="result-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2 id="res-title">МАТЧ ОКОНЧЕН</h2>
+      <div id="res-score" class="res-score">3 : 1</div>
+      <div id="res-reward" class="res-reward">+500 монет</div>
+      <div class="modal-actions">
+        <button id="btn-res-rematch" class="btn-primary-cta">Реванш</button>
+        <button id="btn-res-menu" class="btn-menu full-w">В главное меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading-overlay" class="loading-overlay">
+    <img src="textures/emblem.jpg" alt="Kokboru" class="loading-logo" />
+    <div id="loading-text" class="loading-text">Инициализация 3D-движка...</div>
+    <div class="loading-bar"><div id="loading-bar-fill" class="loading-bar-fill"></div></div>
+    <button id="btn-retry-boot" class="btn-retry-boot hidden">Повторить загрузку</button>
+  </div>
+
+  <script>
+    function showBootError(msg) {
+      var el = document.getElementById('loading-text');
+      if (el) {
+        el.style.color = '#fca5a5';
+        el.textContent = 'Ошибка: ' + msg;
+      }
+      var retry = document.getElementById('btn-retry-boot');
+      if (retry) retry.classList.remove('hidden');
+    }
+    window.addEventListener('error', function (e) {
+      showBootError(e.message || ((e.filename || '') + ':' + (e.lineno || 0)));
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      showBootError(e.reason && e.reason.message ? e.reason.message : String(e.reason));
+    });
+  </script>
+
+  <script src="vendor/three.min.js" onerror="showBootError('three.min.js')"></script>
+  <script src="vendor/meshopt_decoder.js" onerror="showBootError('meshopt_decoder.js')"></script>
+  <script src="vendor/GLTFLoader.js" onerror="showBootError('GLTFLoader.js')"></script>
+  <script src="vendor/OrbitControls.js" onerror="showBootError('OrbitControls.js')"></script>
+  <script src="vendor/SkeletonUtils.js" onerror="showBootError('SkeletonUtils.js')"></script>
+  <script src="src/catalog.js" onerror="showBootError('catalog.js')"></script>
+  <script src="src/save.js" onerror="showBootError('save.js')"></script>
+  <script src="src/settings.js" onerror="showBootError('settings.js')"></script>
+  <script src="src/kits.js" onerror="showBootError('kits.js')"></script>
+  <script src="src/online.js" onerror="showBootError('online.js')"></script>
+  <script src="src/audio.js" onerror="showBootError('audio.js')"></script>
+  <script src="src/physics.js" onerror="showBootError('physics.js')"></script>
+  <script src="src/assets.js" onerror="showBootError('assets.js')"></script>
+  <script src="src/stadium.js" onerror="showBootError('stadium.js')"></script>
+  <script src="src/entities.js" onerror="showBootError('entities.js')"></script>
+  <script src="src/ai.js" onerror="showBootError('ai.js')"></script>
+  <script src="src/controls.js" onerror="showBootError('controls.js')"></script>
+  <script src="src/match.js" onerror="showBootError('match.js')"></script>
+  <script src="src/menu_ui.js" onerror="showBootError('menu_ui.js')"></script>
+  <script src="src/main.js" onerror="showBootError('main.js')"></script>
+</body>
+</html>

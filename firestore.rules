@@ -1,0 +1,486 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwnerEmailAdmin() {
+      return isSignedIn() &&
+             'email_verified' in request.auth.token &&
+             'email' in request.auth.token &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'nursultanbaibolotov335@gmail.com';
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        isOwnerEmailAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserAccount(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.nickname is string && data.nickname.size() >= 2 && data.nickname.size() <= 24 &&
+             isValidOptStr(data, 'avatarUrl', 500) &&
+             data.rankTier is string && data.rankTier.size() >= 2 && data.rankTier.size() <= 32 &&
+             data.rating is int && data.rating >= 0 && data.rating <= 100000 &&
+             data.coins is int && data.coins >= 0 && data.coins <= 100000000 &&
+             data.tulpars is int && data.tulpars >= 0 && data.tulpars <= 1000000 &&
+             data.matchesPlayed is int && data.matchesPlayed >= 0 &&
+             data.matchesWon is int && data.matchesWon >= 0 &&
+             data.goalsScored is int && data.goalsScored >= 0 &&
+             data.tackles is int && data.tackles >= 0 &&
+             data.selectedHorseId is string && data.selectedHorseId.size() >= 1 && data.selectedHorseId.size() <= 64 &&
+             data.selectedSkinId is string && data.selectedSkinId.size() >= 1 && data.selectedSkinId.size() <= 64 &&
+             data.selectedKitId is string && data.selectedKitId.size() >= 1 && data.selectedKitId.size() <= 64 &&
+             data.enemyKitId is string && data.enemyKitId.size() >= 1 && data.enemyKitId.size() <= 64 &&
+             data.headgear in ['helmet', 'helmet_braid', 'kalpak', 'braid'] &&
+             data.riderNumber is int && data.riderNumber >= 1 && data.riderNumber <= 99 &&
+             data.riderTag is string && data.riderTag.size() >= 1 && data.riderTag.size() <= 16 &&
+             data.blocked is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidUserPrivateInfo(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isValidOptStr(data, 'email', 254) &&
+             isValidOptStr(data, 'fcmToken', 512) &&
+             isValidOptStr(data, 'platform', 24) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPlayerPublicCard(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.nickname is string && data.nickname.size() >= 2 && data.nickname.size() <= 24 &&
+             data.nicknameLower is string && data.nicknameLower.size() >= 2 && data.nicknameLower.size() <= 24 &&
+             isValidOptStr(data, 'avatarUrl', 500) &&
+             data.rankTier is string && data.rankTier.size() >= 2 && data.rankTier.size() <= 32 &&
+             data.rating is int && data.rating >= 0 && data.rating <= 100000 &&
+             (!('matchesWon' in data) || (data.matchesWon is int && data.matchesWon >= 0)) &&
+             (!('goalsScored' in data) || (data.goalsScored is int && data.goalsScored >= 0)) &&
+             data.searchable is bool &&
+             (!('online' in data) || data.online is bool) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCustomLoadout(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.slotIndex is int && data.slotIndex >= 0 && data.slotIndex <= 15 &&
+             data.slotName is string && data.slotName.size() >= 1 && data.slotName.size() <= 32 &&
+             isValidOptStr(data, 'kitId', 64) &&
+             data.headgear in ['helmet', 'helmet_braid', 'kalpak', 'braid'] &&
+             isValidOptStr(data, 'primaryColor', 16) &&
+             isValidOptStr(data, 'secondaryColor', 16) &&
+             isValidOptStr(data, 'vestColor', 16) &&
+             isValidOptStr(data, 'pantsColor', 16) &&
+             isValidOptStr(data, 'bootsColor', 16) &&
+             isValidOptStr(data, 'glovesColor', 16) &&
+             data.riderNumber is int && data.riderNumber >= 1 && data.riderNumber <= 99 &&
+             data.riderTag is string && data.riderTag.size() >= 1 && data.riderTag.size() <= 16 &&
+             (!('armorEnabled' in data) || data.armorEnabled is bool) &&
+             (!('ornamentEnabled' in data) || data.ornamentEnabled is bool) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidInventoryItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.itemId is string && data.itemId.size() >= 1 && data.itemId.size() <= 64 &&
+             data.itemType in ['horse', 'horse_skin', 'kit', 'gear', 'bundle'] &&
+             data.source is string && data.source.size() >= 1 && data.source.size() <= 64 &&
+             isValidTimestamp(data.acquiredAt);
+    }
+
+    function isValidFriendLink(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.friendUid is string && data.friendUid.size() >= 1 && data.friendUid.size() <= 128 &&
+             data.friendNickname is string && data.friendNickname.size() >= 1 && data.friendNickname.size() <= 32 &&
+             data.status in ['pending', 'accepted'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMatchInvite(data) {
+      return data.fromUid is string && data.fromUid.size() >= 1 && data.fromUid.size() <= 128 &&
+             data.fromNickname is string && data.fromNickname.size() >= 1 && data.fromNickname.size() <= 32 &&
+             data.toUid is string && data.toUid.size() >= 1 && data.toUid.size() <= 128 &&
+             data.roomId is string && data.roomId.size() >= 1 && data.roomId.size() <= 64 &&
+             isValidOptStr(data, 'roomCode', 16) &&
+             data.mode is string && data.mode.size() >= 1 && data.mode.size() <= 24 &&
+             data.status in ['pending', 'accepted', 'declined', 'expired'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCatalogItem(data) {
+      return data.itemId is string && data.itemId.size() >= 1 && data.itemId.size() <= 64 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+             data.rarity in ['realistic', 'rare', 'premium', 'exclusive', 'seasonal', 'limited'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             isValidOptStr(data, 'description', 300) &&
+             data.coinPrice is int && data.coinPrice >= 0 &&
+             data.tulparPrice is int && data.tulparPrice >= 0 &&
+             isValidOptStr(data, 'iapSku', 80) &&
+             data.active is bool &&
+             (!('limitedTotalStock' in data) || (data.limitedTotalStock is int && data.limitedTotalStock >= 0)) &&
+             (!('limitedRemainingStock' in data) || (data.limitedRemainingStock is int && data.limitedRemainingStock >= 0)) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMatchRoom(data) {
+      return data.hostUid is string && data.hostUid.size() >= 1 && data.hostUid.size() <= 128 &&
+             data.code is string && data.code.size() >= 4 && data.code.size() <= 12 &&
+             data.mode in ['quick', 'friends', 'private', 'team', 'ranked', 'tournament'] &&
+             data.format in ['1v1', '3v3', '4v4'] &&
+             data.stadiumId is string && data.stadiumId.size() >= 1 && data.stadiumId.size() <= 32 &&
+             data.weatherId is string && data.weatherId.size() >= 1 && data.weatherId.size() <= 24 &&
+             data.privateRoom is bool &&
+             data.status in ['waiting', 'starting', 'active', 'finished', 'cancelled'] &&
+             data.maxPlayers is int && data.maxPlayers >= 2 && data.maxPlayers <= 8 &&
+             data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 8 &&
+             data.memberUids[0] is string &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAssetPack(data) {
+      // Zero artificial upper size limit (byte counts only enforced >= 0)
+      return data.packId is string && data.packId.size() >= 1 && data.packId.size() <= 64 &&
+             data.packType in ['models_hq', 'textures_pbr', 'audio', 'maps', 'android_apk', 'android_aab', 'pc_build', 'patch'] &&
+             data.platform in ['all', 'android', 'pc'] &&
+             data.version is string && data.version.size() >= 1 && data.version.size() <= 32 &&
+             data.sha256 is string && data.sha256.size() == 64 &&
+             data.totalBytes is int && data.totalBytes >= 0 &&
+             data.chunkSizeBytes is int && data.chunkSizeBytes >= 1024 &&
+             data.chunkCount is int && data.chunkCount >= 1 &&
+             isValidOptStr(data, 'cdnUrl', 1000) &&
+             data.published is bool &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // 4. User Account & Private Subcollections
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      // Users start with verified initial balances only; server/admin owns progression/wallet mutations
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'nickname', 'rankTier', 'rating', 'coins', 'tulpars',
+                         'matchesPlayed', 'matchesWon', 'goalsScored', 'tackles',
+                         'selectedHorseId', 'selectedSkinId', 'selectedKitId', 'enemyKitId',
+                         'headgear', 'riderNumber', 'riderTag', 'blocked', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'nickname', 'avatarUrl', 'rankTier', 'rating', 'coins', 'tulpars',
+                         'matchesPlayed', 'matchesWon', 'goalsScored', 'tackles',
+                         'selectedHorseId', 'selectedSkinId', 'selectedKitId', 'enemyKitId',
+                         'headgear', 'riderNumber', 'riderTag', 'blocked', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().coins == 1800 &&
+                       incoming().tulpars == 25 &&
+                       incoming().rating == 1000 &&
+                       incoming().matchesPlayed == 0 &&
+                       incoming().matchesWon == 0 &&
+                       incoming().goalsScored == 0 &&
+                       incoming().tackles == 0 &&
+                       incoming().blocked == false &&
+                       isValidUserAccount(incoming());
+
+      allow update: if isValidId(userId) &&
+                       isValidUserAccount(incoming()) && (
+                         isAdmin() || (
+                           isOwner(userId) &&
+                           !existing().blocked &&
+                           incoming().userId == existing().userId &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'nickname', 'avatarUrl', 'selectedHorseId', 'selectedSkinId',
+                             'selectedKitId', 'enemyKitId', 'headgear', 'riderNumber',
+                             'riderTag', 'updatedAt'
+                           ])
+                         )
+                       );
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /private/{docId} {
+        allow get: if isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(docId) &&
+                         (isOwner(userId) || isAdmin()) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'email', 'fcmToken', 'platform', 'createdAt', 'updatedAt']) &&
+                         isValidUserPrivateInfo(incoming());
+        allow update: if isValidId(docId) &&
+                         (isOwner(userId) || isAdmin()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidUserPrivateInfo(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['email', 'fcmToken', 'platform', 'updatedAt']);
+        allow delete: if isValidId(docId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /inventory/{itemId} {
+        allow get: if isValidId(itemId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create, update, delete: if isValidId(itemId) && isAdmin() && isValidInventoryItem(incoming());
+      }
+
+      match /custom_loadouts/{loadoutId} {
+        allow get: if isValidId(loadoutId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(loadoutId) &&
+                         (isOwner(userId) || isAdmin()) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'slotIndex', 'slotName', 'headgear', 'riderNumber', 'riderTag', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'slotIndex', 'slotName', 'kitId', 'headgear',
+                           'primaryColor', 'secondaryColor', 'vestColor', 'pantsColor',
+                           'bootsColor', 'glovesColor', 'riderNumber', 'riderTag',
+                           'armorEnabled', 'ornamentEnabled', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCustomLoadout(incoming());
+        allow update: if isValidId(loadoutId) &&
+                         (isOwner(userId) || isAdmin()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidCustomLoadout(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'slotIndex', 'slotName', 'kitId', 'headgear',
+                           'primaryColor', 'secondaryColor', 'vestColor', 'pantsColor',
+                           'bootsColor', 'glovesColor', 'riderNumber', 'riderTag',
+                           'armorEnabled', 'ornamentEnabled', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(loadoutId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /transactions/{txId} {
+        allow get: if isValidId(txId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create, update, delete: if false; // Written exclusively by Cloud Functions / Admin SDK
+      }
+
+      match /friends/{friendUid} {
+        allow get: if isValidId(friendUid) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(friendUid) &&
+                         isOwner(userId) &&
+                         incoming().userId == userId &&
+                         incoming().friendUid == friendUid &&
+                         friendUid != userId &&
+                         incoming().status == 'pending' &&
+                         incoming().keys().hasAll(['userId', 'friendUid', 'friendNickname', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'friendUid', 'friendNickname', 'status', 'createdAt', 'updatedAt']) &&
+                         isValidFriendLink(incoming());
+        allow update: if isValidId(friendUid) &&
+                         isValidFriendLink(incoming()) && (
+                           isAdmin() || (
+                             isOwner(userId) &&
+                             incoming().userId == existing().userId &&
+                             incoming().friendUid == existing().friendUid &&
+                             incoming().createdAt == existing().createdAt &&
+                             incoming().diff(existing()).affectedKeys().hasOnly(['friendNickname', 'status', 'updatedAt'])
+                           )
+                         );
+        allow delete: if isValidId(friendUid) && (isOwner(userId) || isAdmin());
+      }
+
+      match /invites/{inviteId} {
+        allow get: if isValidId(inviteId) && (isOwner(userId) || isAdmin() || (isSignedIn() && existing().fromUid == request.auth.uid));
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(inviteId) &&
+                         isSignedIn() &&
+                         incoming().fromUid == request.auth.uid &&
+                         incoming().toUid == userId &&
+                         userId != request.auth.uid &&
+                         incoming().status == 'pending' &&
+                         incoming().keys().hasAll(['fromUid', 'fromNickname', 'toUid', 'roomId', 'mode', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['fromUid', 'fromNickname', 'toUid', 'roomId', 'roomCode', 'mode', 'status', 'createdAt', 'updatedAt']) &&
+                         isValidMatchInvite(incoming());
+        allow update: if isValidId(inviteId) &&
+                         isValidMatchInvite(incoming()) && (
+                           isAdmin() || (
+                             isOwner(userId) &&
+                             existing().status == 'pending' &&
+                             incoming().status in ['accepted', 'declined', 'expired'] &&
+                             incoming().fromUid == existing().fromUid &&
+                             incoming().toUid == existing().toUid &&
+                             incoming().createdAt == existing().createdAt &&
+                             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+                           )
+                         );
+        allow delete: if isValidId(inviteId) && (isOwner(userId) || isAdmin() || (isSignedIn() && existing().fromUid == request.auth.uid));
+      }
+    }
+
+    // 5. Public PII-Free Directory (Friend Search & Rankings)
+    match /players_public/{userId} {
+      allow get: if isValidId(userId) && isSignedIn();
+      allow list: if isSignedIn() && (resource.data.searchable == true || resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().rating == 1000 &&
+                       incoming().matchesWon == 0 &&
+                       incoming().goalsScored == 0 &&
+                       incoming().keys().hasAll(['userId', 'nickname', 'nicknameLower', 'rankTier', 'rating', 'searchable', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'nickname', 'nicknameLower', 'avatarUrl', 'rankTier', 'rating', 'matchesWon', 'goalsScored', 'searchable', 'online', 'updatedAt']) &&
+                       isValidPlayerPublicCard(incoming());
+      allow update: if isValidId(userId) &&
+                       isValidPlayerPublicCard(incoming()) && (
+                         isAdmin() || (
+                           isOwner(userId) &&
+                           incoming().userId == existing().userId &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['nickname', 'nicknameLower', 'avatarUrl', 'searchable', 'online', 'updatedAt'])
+                         )
+                       );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 6. Store Catalog & Limited Edition Drops
+    match /catalog_items/{itemId} {
+      allow get: if isValidId(itemId) && isSignedIn() && (existing().active == true || isAdmin());
+      allow list: if isSignedIn() && (resource.data.active == true || isAdmin());
+      allow create, update: if isValidId(itemId) && isAdmin() && isValidCatalogItem(incoming());
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // 7. Online Multiplayer Match Rooms (Action-Based Updates & Terminal State Locking)
+    match /match_rooms/{roomId} {
+      allow get: if isValidId(roomId) && isSignedIn() && (!existing().privateRoom || request.auth.uid in existing().memberUids || isAdmin());
+      allow list: if isSignedIn() && (resource.data.privateRoom == false || request.auth.uid in resource.data.memberUids || isAdmin());
+
+      allow create: if isValidId(roomId) &&
+                       isSignedIn() &&
+                       incoming().hostUid == request.auth.uid &&
+                       request.auth.uid in incoming().memberUids &&
+                       incoming().memberUids.size() == 1 &&
+                       incoming().status == 'waiting' &&
+                       incoming().keys().hasAll([
+                         'hostUid', 'code', 'mode', 'format', 'stadiumId', 'weatherId',
+                         'privateRoom', 'status', 'maxPlayers', 'memberUids', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'hostUid', 'code', 'mode', 'format', 'stadiumId', 'weatherId',
+                         'privateRoom', 'status', 'maxPlayers', 'memberUids', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidMatchRoom(incoming());
+
+      allow update: if isValidId(roomId) &&
+                       isSignedIn() &&
+                       isValidMatchRoom(incoming()) &&
+                       incoming().hostUid == existing().hostUid &&
+                       incoming().code == existing().code &&
+                       incoming().createdAt == existing().createdAt && (
+                         isAdmin() || (
+                           !(existing().status in ['finished', 'cancelled']) && (
+                             // Action 1: Join public/open waiting room (append self)
+                             (
+                               existing().status == 'waiting' &&
+                               !(request.auth.uid in existing().memberUids) &&
+                               request.auth.uid in incoming().memberUids &&
+                               incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+                               incoming().memberUids.size() <= existing().maxPlayers &&
+                               incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                             ) ||
+                             // Action 2: Leave waiting room (remove self)
+                             (
+                               existing().status == 'waiting' &&
+                               request.auth.uid in existing().memberUids &&
+                               !(request.auth.uid in incoming().memberUids) &&
+                               incoming().memberUids.size() >= 1 &&
+                               incoming().memberUids.size() == existing().memberUids.size() - 1 &&
+                               incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                             ) ||
+                             // Action 3: Host updates waiting room settings or cancels
+                             (
+                               existing().hostUid == request.auth.uid &&
+                               existing().status == 'waiting' &&
+                               incoming().status in ['waiting', 'starting', 'cancelled'] &&
+                               incoming().diff(existing()).affectedKeys().hasOnly(['stadiumId', 'weatherId', 'status', 'updatedAt'])
+                             )
+                           )
+                         )
+                       );
+
+      allow delete: if isValidId(roomId) && (isAdmin() || (isSignedIn() && existing().hostUid == request.auth.uid && existing().status in ['waiting', 'cancelled']));
+    }
+
+    // 8. Authoritative Match History (Server/Admin written, participant readable)
+    match /match_history/{matchId} {
+      allow get: if isValidId(matchId) && isSignedIn() && (request.auth.uid in existing().participantUids || isAdmin());
+      allow list: if isSignedIn() && (request.auth.uid in resource.data.participantUids || isAdmin());
+      allow create, update, delete: if isValidId(matchId) && isAdmin();
+    }
+
+    // 9. Large Asset Packs & Chunks (No arbitrary size cap in app or rules)
+    match /asset_packs/{packId} {
+      allow get: if isValidId(packId) && isSignedIn() && (existing().published == true || isAdmin());
+      allow list: if isSignedIn() && (resource.data.published == true || isAdmin());
+      allow create, update: if isValidId(packId) && isAdmin() && isValidAssetPack(incoming());
+      allow delete: if isValidId(packId) && isAdmin();
+
+      match /chunks/{chunkId} {
+        allow get: if isValidId(chunkId) && isSignedIn();
+        allow list: if isSignedIn();
+        allow create, update, delete: if isValidId(chunkId) && isAdmin();
+      }
+    }
+
+    // 10. Trusted Admin Roster, Audit Logs & Server Health
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    match /admin_audit_logs/{logId} {
+      allow get, list, create: if isValidId(logId) && isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /server_status/{nodeId} {
+      allow get, list, create, update, delete: if isValidId(nodeId) && isAdmin();
+    }
+  }
+}

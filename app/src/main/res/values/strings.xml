@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Kokboru Elite Mobile</string>
+    <string name="auth_title">KOKBORU ELITE</string>
+    <string name="auth_subtitle">Кыргызский 3D-симулятор Көк-Бөрү · Онлайн и Карьера</string>
+    <string name="auth_description">Войдите через Google, чтобы сохранить конюшню, экипировку, рейтинг, друзей и покупки в облаке Firebase.</string>
+    <string name="auth_button_google">Войти через Google</string>
+    <string name="auth_loading">Выполняется вход...</string>
+    <string name="exit_dialog_title">Выйти из игры?</string>
+    <string name="exit_dialog_message">Ваш прогресс, экипировка и статистика синхронизируются с облаком Firebase.</string>
+    <string name="exit_dialog_confirm">Выйти</string>
+    <string name="exit_dialog_cancel">Остаться</string>
+</resources>

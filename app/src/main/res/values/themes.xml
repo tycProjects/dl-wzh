@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyApplication" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF100A07</item>
+        <item name="android:statusBarColor">#FF100A07</item>
+        <item name="android:navigationBarColor">#FF100A07</item>
+    </style>
+</resources>

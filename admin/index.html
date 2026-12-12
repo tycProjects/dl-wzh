@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOKBORU ELITE — Панель управления</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge-kyrgyz">КӨК-БӨРҮ ELITE</span>
+        <div>
+          <h1>Admin Control Center</h1>
+          <p class="subtitle">RBAC: Owner / Admin / Moderator · Облако и Ресурсы без лимитов</p>
+        </div>
+      </div>
+      <div class="auth-controls">
+        <span id="rolePill" class="role-pill">Не авторизован</span>
+        <button id="btnSignOut" class="btn btn-secondary hidden">Выйти</button>
+      </div>
+    </header>
+
+    <section id="authCard" class="glass-card auth-card">
+      <h2>Авторизация администратора (RBAC)</h2>
+      <p class="muted">
+        Доступ разрешён подтверждённому владельцу <strong>nursultanbaibolotov335@gmail.com</strong> или аккаунтам из коллекции <code>admins/{uid}</code>.
+        Войдите через Firebase Web Auth или вставьте действующий Firebase ID Token.
+      </p>
+      <div class="grid-2">
+        <label class="field">
+          <span>URL сервера API</span>
+          <input id="serverBaseInput" type="url" placeholder="http://127.0.0.1:2567" />
+        </label>
+        <label class="field">
+          <span>Firebase Web API Key (для Google Sign-In в браузере, опционально)</span>
+          <input id="firebaseWebKeyInput" type="password" placeholder="AIza... (из Firebase Console -> Web App)" />
+        </label>
+      </div>
+      <div class="row-actions">
+        <button id="btnGoogleWebLogin" class="btn btn-primary">Войти через Google (Firebase Auth)</button>
+        <span class="muted">или вручную:</span>
+      </div>
+      <label class="field">
+        <span>Firebase Auth ID Token (JWT)</span>
+        <textarea id="tokenInput" rows="2" placeholder="eyJhbGciOiJSUzI1NiIs..."></textarea>
+      </label>
+      <div class="row-actions">
+        <button id="btnVerifyToken" class="btn btn-accent">Подключиться и проверить RBAC</button>
+        <span id="authStatus" class="status-msg"></span>
+      </div>
+    </section>
+
+    <main id="dashboard" class="dashboard hidden">
+      <nav class="tabs" id="adminTabs">
+        <button class="tab active" data-tab="overview">Сервер и матчи</button>
+        <button class="tab" data-tab="assets">Чанковые ресурсы (Без лимита)</button>
+        <button class="tab" data-tab="catalog">Каталог и Limited Edition</button>
+        <button class="tab" data-tab="users">Игроки и RBAC</button>
+        <button class="tab" data-tab="logs">Аудит-логи</button>
+      </nav>
+
+      <!-- TAB: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid">
+          <div class="glass-card kpi"><span>Статус сервера</span><strong id="kpiStatus">—</strong></div>
+          <div class="glass-card kpi"><span>Комнаты онлайн</span><strong id="kpiRooms">0</strong></div>
+          <div class="glass-card kpi"><span>Игроков в сети</span><strong id="kpiPlayers">0</strong></div>
+          <div class="glass-card kpi"><span>RAM RSS / Heap</span><strong id="kpiMem">—</strong></div>
+          <div class="glass-card kpi"><span>CPU Load (1m)</span><strong id="kpiCpu">—</strong></div>
+          <div class="glass-card kpi"><span>Товаров в каталоге</span><strong id="kpiCatalog">0</strong></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Активные комнаты</h3>
+              <button id="btnRefreshOverview" class="btn btn-sm">Обновить</button>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Room ID</th><th>Игроки</th><th>Лимит</th><th>Locked</th></tr></thead>
+              <tbody id="roomsBody"><tr><td colspan="4" class="muted">Нет данных</td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="glass-card">
+            <h3>Последние ошибки сервера</h3>
+            <div id="errorsBox" class="log-list muted">Ошибок не зафиксировано</div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3>История завершённых онлайн-матчей</h3>
+          <table class="data-table">
+            <thead><tr><th>Match ID</th><th>Режим</th><th>Счёт (Көк / Кызыл)</th><th>Стадион</th><th>Длительность</th></tr></thead>
+            <tbody id="matchesBody"><tr><td colspan="5" class="muted">Нет завершённых матчей</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: CHUNKED ASSETS (UNCAPPED) -->
+      <section class="tab-panel" id="tab-assets">
+        <div class="glass-card">
+          <h3>Загрузка ресурсов и сборок частями (Chunked Streaming — без искусственных лимитов размера)</h3>
+          <p class="muted">
+            Любой размер: 3D-модели коней/персонажей (.glb), PBR-текстуры, карты, звуки, APK/AAB, PC-архивы.
+            Файл нарезается через <code>File.slice()</code> и проверяется по <code>SHA-256</code>. Прерванная загрузка возобновляется с последнего чанка.
+          </p>
+          <div id="limitsBanner" class="limits-box">Загрузка информации о фактических лимитах платформы...</div>
+          <div class="grid-3">
+            <label class="field"><span>Pack ID</span><input id="packIdInput" value="hq_horses_pack_v1" /></label>
+            <label class="field">
+              <span>Тип пакета</span>
+              <select id="packTypeInput">
+                <option value="models_hq">3D Модели (models_hq)</option>
+                <option value="textures_pbr">PBR Текстуры (textures_pbr)</option>
+                <option value="maps">Карты (maps)</option>
+                <option value="audio">Звуки (audio)</option>
+                <option value="android_apk">Android APK (android_apk)</option>
+                <option value="android_aab">Android AAB (android_aab)</option>
+                <option value="pc_build">PC Сборка (pc_build)</option>
+                <option value="patch">Патч / Обновление (patch)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Платформа</span>
+              <select id="packPlatformInput">
+                <option value="all">Android + PC</option>
+                <option value="android">Только Android</option>
+                <option value="pc">Только PC</option>
+              </select>
+            </label>
+            <label class="field"><span>Версия</span><input id="packVersionInput" value="1.0.0" /></label>
+            <label class="field"><span>Размер чанка (МБ, для Cloud Run &lt; 32)</span><input id="packChunkMbInput" type="number" min="1" max="30" value="8" /></label>
+            <label class="field"><span>Выбрать файл любого размера</span><input id="packFileInput" type="file" /></label>
+          </div>
+          <div class="progress-wrap">
+            <div id="uploadProgressBar" class="progress-bar" style="width:0%"></div>
+          </div>
+          <div class="row-actions">
+            <button id="btnStartChunkUpload" class="btn btn-primary">Загрузить частями и опубликовать</button>
+            <span id="uploadStatus" class="status-msg"></span>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h3>Опубликованные пакеты и манифест (CDN / Range Stream)</h3>
+            <button id="btnRefreshPacks" class="btn btn-sm">Обновить манифест</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Pack ID</th><th>Тип</th><th>Платформа</th><th>Версия</th><th>Размер</th><th>SHA-256</th><th>Ссылка</th></tr></thead>
+            <tbody id="packsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: CATALOG & LIMITED EDITION -->
+      <section class="tab-panel" id="tab-catalog">
+        <div class="glass-card">
+          <h3>Добавить или обновить предмет магазина / Limited Edition</h3>
+          <div class="grid-3">
+            <label class="field"><span>Item ID</span><input id="catItemId" placeholder="horse_tulpar_night" /></label>
+            <label class="field"><span>Название</span><input id="catTitle" placeholder="Ночной Тулпар" /></label>
+            <label class="field">
+              <span>Категория</span>
+              <select id="catCategory">
+                <option value="horse">Лошадь (horse)</option>
+                <option value="horse_skin">Окрас/сбруя (horse_skin)</option>
+                <option value="kit">Экипировка (kit)</option>
+                <option value="gear">Снаряжение (gear)</option>
+                <option value="bundle">Набор (bundle)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Редкость / Тираж</span>
+              <select id="catRarity">
+                <option value="realistic">Реалистичная</option>
+                <option value="rare">Редкая</option>
+                <option value="premium">Премиум</option>
+                <option value="exclusive">Эксклюзивная</option>
+                <option value="seasonal">Сезонная</option>
+                <option value="limited">Limited Edition</option>
+              </select>
+            </label>
+            <label class="field"><span>Цена (Сомы / Coins)</span><input id="catCoins" type="number" min="0" value="2500" /></label>
+            <label class="field"><span>Цена (Тулпары)</span><input id="catTulpars" type="number" min="0" value="40" /></label>
+            <label class="field"><span>Google Play IAP SKU (опционально)</span><input id="catIapSku" placeholder="kokboru_bundle_limited" /></label>
+            <label class="field"><span>Limited: общий тираж</span><input id="catLimTotal" type="number" min="0" placeholder="Оставьте пустым" /></label>
+            <label class="field"><span>Limited: остаток (честный)</span><input id="catLimRemain" type="number" min="0" placeholder="Оставьте пустым" /></label>
+          </div>
+          <label class="field"><span>Описание</span><input id="catDesc" placeholder="Честное описание характеристик и коллекции" /></label>
+          <div class="row-actions">
+            <button id="btnSaveCatalog" class="btn btn-primary">Сохранить в Firestore каталог</button>
+            <span id="catStatus" class="status-msg"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: USERS & RBAC -->
+      <section class="tab-panel" id="tab-users">
+        <div class="grid-2">
+          <div class="glass-card">
+            <h3>Управление игроком и балансом</h3>
+            <label class="field"><span>User UID</span><input id="modUserUid" placeholder="Firebase UID игрока" /></label>
+            <div class="grid-2">
+              <label class="field"><span>Изменить Coins (+/-)</span><input id="modCoinsDelta" type="number" value="0" /></label>
+              <label class="field"><span>Изменить Tulpars (+/-)</span><input id="modTulparsDelta" type="number" value="0" /></label>
+            </div>
+            <label class="field"><span>Выдать предмет (Item ID)</span><input id="modGrantItem" placeholder="ak_boz_legend" /></label>
+            <label class="field">
+              <span>Блокировка аккаунта</span>
+              <select id="modBlockSelect">
+                <option value="">Без изменений</option>
+                <option value="false">Разблокировать</option>
+                <option value="true">Заблокировать (бан)</option>
+              </select>
+            </label>
+            <div class="row-actions">
+              <button id="btnAdjustUser" class="btn btn-primary">Применить изменение</button>
+              <span id="modStatus" class="status-msg"></span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>Назначить роль RBAC (Только Owner)</h3>
+            <label class="field"><span>UID сотрудника</span><input id="rbacUid" placeholder="Firebase UID" /></label>
+            <label class="field"><span>Email</span><input id="rbacEmail" placeholder="staff@example.com" /></label>
+            <label class="field">
+              <span>Роль</span>
+              <select id="rbacRole">
+                <option value="moderator">Moderator (мониторинг)</option>
+                <option value="admin">Admin (каталог, игроки, ассеты)</option>
+                <option value="owner">Owner (полный доступ)</option>
+              </select>
+            </label>
+            <div class="row-actions">
+              <button id="btnAssignRole" class="btn btn-accent">Назначить роль</button>
+              <span id="rbacStatus" class="status-msg"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: LOGS -->
+      <section class="tab-panel" id="tab-logs">
+        <div class="glass-card">
+          <div class="card-head">
+            <h3>Аудит-логи административных действий</h3>
+            <button id="btnRefreshLogs" class="btn btn-sm">Обновить логи</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Актор</th><th>Действие</th><th>Цель</th><th>Детали</th></tr></thead>
+            <tbody id="logsBody"><tr><td colspan="4" class="muted">Нет записей</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
