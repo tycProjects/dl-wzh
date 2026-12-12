@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">CodeMapper</string>
+    <string name="accessibility_service_label">CodeMapper - Pemetaan Sistem</string>
+    <string name="accessibility_service_description">Menerima tombol fisik yang difilter Android dan menjalankan mapping yang dipilih pengguna.</string>
+</resources>
