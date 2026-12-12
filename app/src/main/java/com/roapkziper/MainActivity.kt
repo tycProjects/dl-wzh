@@ -21,7 +21,7 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
-import androidx.documentfile.provider.DocumentFile
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,7 +62,10 @@ fun AppScreen() {
             context.contentResolver.takePersistableUriPermission(
                 uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
             )
-            selectedName = DocumentFile.fromSingleUri(context, uri)?.name ?: "Выбранный файл"
+            selectedName = context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                if (cursor.moveToFirst() && nameIndex != -1) cursor.getString(nameIndex) else "Выбранный файл"
+            } ?: "Выбранный файл"
             entries = emptyList()
             status = "Файл выбран. Нажмите «Просмотреть содержимое»."
         }
