@@ -6,4 +6,4 @@
     android:canRequestFilterKeyEvents="true"
     android:canRetrieveWindowContent="false"
     android:accessibilityFlags="flagRequestFilterKeyEvents"
-    android:description="Gamepad Mapper" />
+    android:description="@string/app_name" />
