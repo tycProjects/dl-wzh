@@ -1,0 +1,6 @@
+{
+  "name": "ZipExplorer",
+  "description": "Native Android GitHub repository manager and secure ZIP archive explorer with folder tree inspection, pending change tracking, and real Git Data API synchronization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

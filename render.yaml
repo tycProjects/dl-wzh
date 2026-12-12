@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: zipexplorer-oauth-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_REDIRECT_URI
+        value: zipexplorer://oauth/callback
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false

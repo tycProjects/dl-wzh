@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">ZipExplorer</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_settings">Settings</string>
+    <string name="auth_welcome_title">ZipExplorer</string>
+    <string name="auth_welcome_subtitle">Inspect ZIP archives, manage repository trees, stage changes, and push commits directly to GitHub.</string>
+    <string name="auth_continue_github">Continue with GitHub</string>
+    <string name="auth_config_missing">GitHub OAuth configuration is incomplete. Set GITHUB_CLIENT_ID and OAUTH_BACKEND_URL in the Secrets panel (or .env) and re-build.</string>
+    <string name="create_new_repository">Create New Repository</string>
+    <string name="push_changes_to_github">Push Changes to GitHub</string>
+    <string name="change_github_account">Change GitHub Account</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="delete_file_title">Delete this file?</string>
+    <string name="delete_folder_title">Delete this folder?</string>
+    <string name="action_back">Back</string>
+    <string name="action_delete">Delete</string>
+</resources>
