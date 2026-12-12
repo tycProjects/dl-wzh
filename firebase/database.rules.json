@@ -1,0 +1,83 @@
+{
+  "rules": {
+    ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+    ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+
+    "admins": { "$uid": {
+      ".read": "auth != null && auth.uid === $uid",
+      ".write": "auth != null && !root.child('admins').exists() && $uid === auth.uid"
+    } },
+
+    "users": { "$uid": {
+      ".read": "auth != null && auth.uid === $uid",
+      ".write": "auth != null && auth.uid === $uid && !data.exists()",
+      ".validate": "newData.hasChildren(['username','email','phone','deposit','winning','status'])",
+      "username": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 20" },
+      "email": { ".validate": "newData.isString()" },
+      "phone": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isString() && newData.val().matches(/^01[3-9][0-9]{8}$/)" },
+      "ign": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },
+      "deposit": { ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isNumber() && newData.val() >= 0 && (root.child('admins').child(auth.uid).exists() || (data.exists() ? newData.val() <= data.val() : newData.val() === 0))" },
+      "winning": { ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isNumber() && newData.val() >= 0 && (root.child('admins').child(auth.uid).exists() || (data.exists() ? newData.val() <= data.val() : newData.val() === 0))" },
+      "status": { ".validate": "(newData.val() === 'active' || newData.val() === 'banned') && (root.child('admins').child(auth.uid).exists() || newData.val() === 'active')" },
+      "banReason": { ".validate": "newData.isString()" },
+      "createdAt": { ".validate": "newData.isNumber()" },
+      "game_uid": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isString() && newData.val().matches(/^[0-9]{5,15}$/)" },
+      "hb": { ".validate": "newData.isNumber()" },
+      "ref_code": { ".validate": "newData.isString()" },
+      "referred_by": { ".validate": "newData.isString()" },
+      "referral_paid": { ".validate": "newData.isBoolean()" },
+      "$other": { ".validate": false }
+    } },
+
+    "photos": { "$uid": { ".read": "auth != null", ".write": "auth != null && auth.uid === $uid",
+      ".validate": "newData.isString() && newData.val().length < 150000" } },
+    "usernames": { "$n": { ".read": "auth != null", ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && data.val() === auth.uid))" } },
+    "phones": { "$n": { ".read": "auth != null", ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && data.val() === auth.uid))" } },
+    "refcodes": { "$c": { ".read": "auth != null", ".write": "auth != null && !data.exists() && newData.val() === auth.uid" } },
+    "counters": { "userId": { ".write": "auth != null && newData.isNumber() && newData.val() === (data.exists() ? data.val() + 1 : 1)" } },
+    "players": { ".read": "auth != null", "$uid": { ".write": "auth != null && auth.uid === $uid" } },
+
+    "categories": { ".read": "auth != null" },
+    "rule_categories": { ".read": "auth != null" },
+    "sliders": { ".read": "auth != null" },
+    "social": { ".read": "auth != null" },
+    "shop": { ".read": "auth != null" },
+    "app_settings": { ".read": "auth != null", "app_off": { ".read": true }, "app_off_message": { ".read": true } },
+    "matches": { ".read": "auth != null" },
+    "results": { ".read": "auth != null" },
+    "earnings": { ".read": "auth != null" },
+    "notifications": { ".read": "auth != null" },
+
+    "slots": { ".read": "auth != null", "$mid": { "$n": {
+      ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && root.child('matches').child($mid).child('status').val() === 'open' && root.child('users').child(auth.uid).child('status').val() !== 'banned'",
+      ".validate": "newData.hasChildren(['uid','name','at'])",
+      "uid": { ".validate": "newData.isString()" },
+      "name": { ".write": "auth != null && data.parent().child('uid').val() === auth.uid && (root.child('matches').child($mid).child('status').val() === 'open' || root.child('matches').child($mid).child('status').val() === 'locked')",
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },
+      "team": { ".validate": "newData.isString() && newData.val().length <= 40" },
+      "at": { ".validate": "newData.isNumber()" }
+    } } },
+
+    "user_matches": { "$uid": { ".read": "auth != null && auth.uid === $uid",
+      "$mid": { ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('users').child(auth.uid).child('status').val() !== 'banned'" } } },
+
+    "transactions": { "$uid": { ".read": "auth != null && auth.uid === $uid",
+      "$t": { ".write": "auth != null && auth.uid === $uid && !data.exists()" } } },
+
+    "deposit_requests": { ".indexOn": ["uid", "status", "trx"],
+      ".read": "auth != null && query.orderByChild === 'uid' && query.equalTo === auth.uid",
+      "$id": { ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'pending' && root.child('users').child(auth.uid).child('status').val() !== 'banned'",
+               ".validate": "newData.hasChildren(['uid','method','amount','trx','status','at'])" } },
+
+    "withdraw_requests": { ".indexOn": ["uid", "status"],
+      ".read": "auth != null && query.orderByChild === 'uid' && query.equalTo === auth.uid",
+      "$id": { ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'pending' && root.child('users').child(auth.uid).child('status').val() !== 'banned'",
+               ".validate": "newData.hasChildren(['uid','method','number','amount','status','at'])" } },
+
+    "trx_index": { "$k": { ".write": "auth != null && !data.exists() && newData.val() === auth.uid" } },
+    "user_notifications": { "$uid": { ".read": "auth != null && auth.uid === $uid" } },
+    "fcm_tokens": { "$uid": { ".write": "auth != null && auth.uid === $uid" } }
+  }
+}
