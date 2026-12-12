@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidProject(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.description is string && data.description.size() <= 4000 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.prompt is string && data.prompt.size() <= 8000 &&
+             data.analysisJson is string && data.analysisJson.size() <= 40000 &&
+             data.architectureJson is string && data.architectureJson.size() <= 40000 &&
+             data.filesJson is string && data.filesJson.size() <= 300000 &&
+             data.chatJson is string && data.chatJson.size() <= 80000 &&
+             data.versionsJson is string && data.versionsJson.size() <= 300000 &&
+             data.activeModel is string && data.activeModel.size() >= 1 && data.activeModel.size() <= 100 &&
+             data.generationStage is string && data.generationStage.size() >= 1 && data.generationStage.size() <= 80 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSavedPrompt(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.promptText is string && data.promptText.size() >= 1 && data.promptText.size() <= 8000 &&
+             data.templateCategory is string && data.templateCategory.size() <= 60 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidErrorLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.stage is string && data.stage.size() >= 1 && data.stage.size() <= 100 &&
+             data.httpStatus is int && data.httpStatus >= 0 && data.httpStatus <= 999 &&
+             data.modelName is string && data.modelName.size() <= 100 &&
+             data.explanation is string && data.explanation.size() >= 1 && data.explanation.size() <= 2000 &&
+             data.technicalDetails is string && data.technicalDetails.size() <= 12000 &&
+             data.suggestedResolution is string && data.suggestedResolution.size() <= 2000 &&
+             data.timestampLabel is string && data.timestampLabel.size() >= 1 && data.timestampLabel.size() <= 64 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUserMetrics(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.aiRequests is int && data.aiRequests >= 0 &&
+             data.successfulGenerations is int && data.successfulGenerations >= 0 &&
+             data.failedGenerations is int && data.failedGenerations >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(projectId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'description', 'category', 'prompt',
+                         'analysisJson', 'architectureJson', 'filesJson',
+                         'chatJson', 'versionsJson', 'activeModel',
+                         'generationStage', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'description', 'category', 'prompt',
+                         'analysisJson', 'architectureJson', 'filesJson',
+                         'chatJson', 'versionsJson', 'activeModel',
+                         'generationStage', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidProject(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       isValidProject(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'description', 'category', 'prompt',
+                         'analysisJson', 'architectureJson', 'filesJson',
+                         'chatJson', 'versionsJson', 'activeModel',
+                         'generationStage', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(projectId);
+    }
+
+    match /users/{userId}/savedPrompts/{promptId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(promptId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(promptId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'promptText', 'templateCategory', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'promptText', 'templateCategory', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSavedPrompt(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(promptId) &&
+                       isValidSavedPrompt(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'promptText', 'templateCategory', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(promptId);
+    }
+
+    match /users/{userId}/errorLogs/{errorId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(errorId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(errorId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'category', 'stage', 'httpStatus',
+                         'modelName', 'explanation', 'technicalDetails',
+                         'suggestedResolution', 'timestampLabel', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'category', 'stage', 'httpStatus',
+                         'modelName', 'explanation', 'technicalDetails',
+                         'suggestedResolution', 'timestampLabel', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidErrorLog(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(errorId) &&
+                       isValidErrorLog(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'category', 'stage', 'httpStatus',
+                         'modelName', 'explanation', 'technicalDetails',
+                         'suggestedResolution', 'timestampLabel', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(errorId);
+    }
+
+    match /users/{userId}/metrics/{metricId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(metricId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(metricId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'aiRequests', 'successfulGenerations',
+                         'failedGenerations', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'aiRequests', 'successfulGenerations',
+                         'failedGenerations', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserMetrics(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(metricId) &&
+                       isValidUserMetrics(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'aiRequests', 'successfulGenerations', 'failedGenerations', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(metricId);
+    }
+  }
+}
