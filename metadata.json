@@ -1,0 +1,6 @@
+{
+  "name": "Kokboru Elite Mobile",
+  "description": "Realistic 3D Kyrgyz national equestrian sport Kok-Boru mobile game with 4v4 matches, ulak physics, AI teams, referee, and customizable touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

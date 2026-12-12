@@ -1,0 +1,28 @@
+{
+  "name": "kokboru-elite-server",
+  "version": "1.0.0",
+  "description": "Authoritative multiplayer, economy, chunked asset CDN/storage, and Admin API server for KOKBORU ELITE",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "test": "tsc --noEmit && node --test dist/test/*.test.js || (npm run build && node --test dist/test/*.test.js)"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.15.27",
+    "@colyseus/schema": "^2.0.35",
+    "@colyseus/ws-transport": "^0.15.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

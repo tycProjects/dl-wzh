@@ -1,0 +1,10 @@
+{
+  "appId": "com.aistudio.kokboruelite.kzbrmq",
+  "appName": "Kokboru Elite Mobile",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#120b07"
+  }
+}
