@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HoangSub</string>
+    <string name="channel_pipeline_name">Xử lý video</string>
+    <string name="channel_pipeline_desc">Tiến trình dịch video, tạo phụ đề và lồng tiếng</string>
+</resources>
