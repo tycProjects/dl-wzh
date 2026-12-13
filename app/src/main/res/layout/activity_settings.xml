@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إعدادات التطبيق" android:textSize="20sp" android:textStyle="bold" />
+        <Button android:id="@+id/btnToggleTheme" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="تبديل الوضع الليلي / النهاري" />
+        <Button android:id="@+id/btnLangAr" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="اللغة: العربية" />
+        <Button android:id="@+id/btnLangEn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Language: English" />
+        <Button android:id="@+id/btnToggleSnow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="تفعيل / إيقاف تساقط الثلج" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="تغيير لون التطبيق (HEX مثال #1565C0):" />
+        <EditText android:id="@+id/etAppColorHex" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="#1565C0" />
+        <Button android:id="@+id/btnApplyAppColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="تطبيق اللون على التطبيق" />
+    </LinearLayout>
+</ScrollView>

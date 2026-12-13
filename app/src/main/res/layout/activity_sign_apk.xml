@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="قسم توقيع التطبيقات المتقدم" android:textSize="20sp" android:textStyle="bold" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="اختر نوع التوقيع:" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgSignScheme" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/rbV123" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="توقيع شامل V1 + V2 + V3 (الأكثر توافقاً)" />
+            <RadioButton android:id="@+id/rbV23" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="توقيع حديث V2 + V3 (أندرويد 7+)" />
+            <RadioButton android:id="@+id/rbV1Only" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="توقيع V1 (JAR Signature)" />
+        </RadioGroup>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="اختر شهادة / مفتاح التوقيع:" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgKeyProfile" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/rbKeySmart" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="مفتاح أبي المقداد الخوخي (SmartKey RSA-2048)" />
+            <RadioButton android:id="@+id/rbKeyZiko" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مفتاح زيكو الأسطورة (ZikoKey RSA-2048)" />
+            <RadioButton android:id="@+id/rbKeyCustom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="استيراد ملف Keystore (.p12 / .jks)" />
+        </RadioGroup>
+
+        <Button android:id="@+id/btnPickApkToSign" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="اختر ملف APK لتوقيعه وحفظه" />
+        <TextView android:id="@+id/tvSignResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>

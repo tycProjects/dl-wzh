@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <ImageView android:id="@+id/ivDevProfile" android:layout_width="150dp" android:layout_height="150dp" android:layout_gravity="center_horizontal" android:scaleType="centerCrop" android:src="@mipmap/ic_launcher" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:gravity="center" android:text="المطور: أبي المقداد الخوخي" android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center" android:text="جميع الحقوق محفوظة للمطور أبي المقداد الخوخي" />
+        <Button android:id="@+id/btnDevWa" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="واتساب: 967771620853" />
+        <Button android:id="@+id/btnDevWaChannel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="قناة الواتساب الرسمية" />
+        <Button android:id="@+id/btnDevTg1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="قناة التليجرام 1: @W_78_22" />
+        <Button android:id="@+id/btnDevTg2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="قناة التليجرام 2: @W_78_23" />
+        <Button android:id="@+id/btnDevTg3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="قناة التليجرام 3: @ZCQ2_g" />
+        <Button android:id="@+id/btnDevTg4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="قناة التليجرام 4: @ABO_SB" />
+    </LinearLayout>
+</ScrollView>

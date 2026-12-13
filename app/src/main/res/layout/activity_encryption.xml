@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="تشفير النصوص والتطبيقات الآمن"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etEncInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="أدخل النص المراد تشفيره (اختياري)" />
+
+        <EditText
+            android:id="@+id/etEncPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="كلمة مرور التشفير (افتراضي: SmartApk2026)" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnEncNormal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="تشفير نص عادي" />
+
+            <Button
+                android:id="@+id/btnEncStrong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="تشفير AES قوي" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnEncFile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="تشفير ملف خارجي وحفظه" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="تشفير موارد ملف APK دون إتلاف التثبيت:"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgApkEncMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+            <RadioButton android:id="@+id/rbEncAssets" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="تشفير ملفات (assets)" />
+            <RadioButton android:id="@+id/rbEncImages" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تشفير صور الموارد الإضافية" />
+            <RadioButton android:id="@+id/rbEncSource" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تشفير ملفات السورس النصية (JS/HTML/JSON)" />
+            <RadioButton android:id="@+id/rbEncAllSafe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تشفير الحزمة الكاملة الآمن (مع سلامة التثبيت)" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnPickApkToEncrypt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="رفع ملف APK وتشفيره وتوقيعه للتثبيت" />
+
+        <TextView
+            android:id="@+id/tvEncOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="" />
+    </LinearLayout>
+</ScrollView>
