@@ -48,7 +48,7 @@ object Files {
         SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date(millis))
 
     fun sanitize(name: String, fallback: String = "hoangsub"): String {
-        val cleaned = name.replace(Regex("[\\\/:*?\"<>|\\n\\r\\t]"), "_").trim().trim('.')
+        val cleaned = name.replace(Regex("[\\/:*?\"<>|\\n\\r\\t]"), "_").trim().trim('.')
         return cleaned.ifBlank { fallback }.take(96)
     }
 
