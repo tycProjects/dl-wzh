@@ -63,7 +63,7 @@ class ApkColorChangerActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 val res = withContext(Dispatchers.IO) {
                     runCatching {
-                        val cfg = ('{"primary":"' + pHex + '","accent":"' + aHex + '","background":"' + bHex + '","developer":"أبي المقداد الخوخي"}').toByteArray()
+                        val cfg = ("{\"primary\":\"$pHex\",\"accent\":\"$aHex\",\"background\":\"$bHex\",\"developer\":\"أبي المقداد الخوخي\"}").toByteArray()
                         val unsigned = File(cacheDir, "color_u_${System.currentTimeMillis()}.apk")
                         val outDir = File(filesDir, "projects").apply { mkdirs() }
                         val signed = File(outDir, "colored_${System.currentTimeMillis()}.apk")
