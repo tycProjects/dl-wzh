@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -107,7 +108,8 @@ fun NovaLockApp(onClose: () -> Unit) {
                     glassClock, { glassClock = it }, showWidgets, { showWidgets = it },
                     clockScale, { clockScale = it }, wallpaper, { wallpaper = it },
                     onBack = { page = false }, onEnableGesture = {
-                        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                        val ctx = LocalContext.current
+                        ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) })
                     }
                 )
             } else {
