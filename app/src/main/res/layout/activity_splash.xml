@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <ImageView
+        android:id="@+id/ivSplashIcon"
+        android:layout_width="132dp"
+        android:layout_height="132dp"
+        android:src="@mipmap/ic_launcher" />
+
+    <TextView
+        android:id="@+id/tvSplashDev"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="أبي المقداد الخوخي"
+        android:textColor="#FACC15"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvSplashSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="تطبيق محرر اي بي كي برو تحرير التطبيقات"
+        android:textColor="#E2E8F0"
+        android:textSize="16sp" />
+
+    <ProgressBar
+        android:id="@+id/pbSplashProgress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:layout_marginTop="28dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#38BDF8" />
+
+    <TextView
+        android:id="@+id/tvSplashCountdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="جاري تهيئة المحرر... 10 ثوانٍ"
+        android:textColor="#94A3B8"
+        android:textSize="13sp" />
+</LinearLayout>

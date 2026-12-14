@@ -1,0 +1,2 @@
+-keep class com.smartapk.editor.** { *; }
+-keep class org.bouncycastle.** { *; }

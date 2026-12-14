@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Smart APK Editor</string>
+    <string name="btn_select_apk_file">Select APK File (Full Screen)</string>
+    <string name="btn_select_apk_app">Select APK from App (Full Screen)</string>
+    <string name="btn_projects">Projects</string>
+    <string name="btn_edited_apps">Saved Edited Apps</string>
+    <string name="btn_split_extractor">Split Extractor</string>
+    <string name="btn_apk_converter">APK Converter</string>
+    <string name="btn_apks_to_apk">Unpack &amp; Merge APKS to APK</string>
+    <string name="btn_apk_color_changer">Full App Color Changer (APK)</string>
+    <string name="btn_html_to_apk">HTML to APK Converter</string>
+    <string name="btn_js_zip_to_apk">Java / JS / PHP / Py ZIP to APK</string>
+    <string name="btn_sign_apk">Sign APK</string>
+    <string name="btn_verify_signature">Verify Signature</string>
+    <string name="btn_odex_patcher">Odex Patcher</string>
+    <string name="btn_arsc_editor">ARSC Editor</string>
+    <string name="btn_color_converter">Color Converter</string>
+    <string name="btn_text_converter">Text Converter</string>
+    <string name="btn_show_current_activity">Show Current Activity</string>
+    <string name="btn_floating_menu">Show Floating Menu</string>
+    <string name="btn_database">Database</string>
+    <string name="btn_get_signature">Get Signature</string>
+    <string name="btn_dialog_builder">Dialog Builder (1000+ Effects)</string>
+    <string name="btn_encryption_tool">App &amp; File Encryption</string>
+    <string name="btn_credits_injector">Inject Developer Credits</string>
+    <string name="btn_telegram_bot">Link Telegram Bot</string>
+    <string name="btn_storage_permissions">Storage &amp; App Permissions</string>
+    <string name="btn_ai_chat">AI Support Chat</string>
+    <string name="btn_developer_section">Developer Section</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_help">Help</string>
+    <string name="btn_exit">Exit</string>
+</resources>
