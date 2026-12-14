@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AimForge</string>
+    <string name="tagline">Tactical Overlay HUD</string>
+    <string name="notification_channel_name">Crosshair Overlay</string>
+    <string name="notification_channel_desc">Controls the active screen crosshair overlay</string>
+    <string name="notification_title">AimForge กำลังทำงาน</string>
+    <string name="notification_text_on">เป้าหมายกลางจอ: เปิดใช้งาน • กดปุ่มลอยเพื่อสลับ</string>
+    <string name="notification_text_off">เป้าหมายกลางจอ: ซ่อนอยู่ • กดปุ่มลอยเพื่อเปิด</string>
+    <string name="notification_action_toggle">สลับเปิด/ปิด</string>
+    <string name="notification_action_next">เป้าถัดไป</string>
+    <string name="notification_action_stop">ปิดระบบ</string>
+    <string name="cd_tactical_arena">ภาพจำลองฉากเกมสำหรับทดสอบเป้าหมาย</string>
+    <string name="cd_crosshair_preview">ตัวอย่างเป้าหมายกลางจอ</string>
+    <string name="cd_custom_reticle">รูปเป้าหมายที่นำเข้า</string>
+    <string name="cd_sound_test">ทดสอบเสียง</string>
+    <string name="cd_move_up">เลื่อนขึ้น</string>
+    <string name="cd_move_down">เลื่อนลง</string>
+    <string name="cd_delete_item">ลบเป้าหมาย</string>
+</resources>

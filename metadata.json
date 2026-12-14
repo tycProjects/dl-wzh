@@ -1,0 +1,8 @@
+{
+  "name": "AimForge",
+  "description": "Tactical floating crosshair overlay app with customizable styles, neon colors, sound packs, automatic background removal for imported reticles, and ordered crosshair cycling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
