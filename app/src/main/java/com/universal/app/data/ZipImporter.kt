@@ -78,7 +78,7 @@ object ZipImporter {
     fun uriFor(context: Context, file: File): Uri =
         FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
 
-    private fun safeName(name: String) = name.replace(Regex("[\\\/:*?\"<>|]"), "_").ifEmpty { "jeu" }
+    private fun safeName(name: String) = name.replace(Regex("""[\\/:*?\"<>|]"""), "_").ifEmpty { "jeu" }
 
     /**
      * Reçoit les fichiers d'une archive, un par un, et extrait ceux qui sont des jeux.
