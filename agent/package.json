@@ -1,0 +1,17 @@
+{
+  "name": "ffmenu-agent",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "frida-compile agent.ts -o _agent.js -c",
+    "build_recon": "frida-compile recon.ts -o _recon.js -c"
+  },
+  "dependencies": {
+    "frida-il2cpp-bridge": "latest"
+  },
+  "devDependencies": {
+    "@types/frida-gum": "latest",
+    "frida-compile": "latest",
+    "typescript": "latest"
+  }
+}

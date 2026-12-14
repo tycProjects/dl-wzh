@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "tabs": [
+    {
+      "name": "ESP",
+      "features": [
+        { "id": "esp_box",    "label": "Box",    "bound": false },
+        { "id": "esp_health", "label": "Health", "bound": false }
+      ]
+    },
+    {
+      "name": "AIM",
+      "features": [
+        { "id": "aim_assist", "label": "Aim assist", "bound": false }
+      ]
+    },
+    {
+      "name": "MISC",
+      "features": [
+        { "id": "misc_example", "label": "Example toggle", "bound": false }
+      ]
+    }
+  ]
+}
