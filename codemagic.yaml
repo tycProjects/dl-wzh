@@ -1,0 +1,22 @@
+workflows:
+  android-release:
+    name: Android release APK
+    max_build_duration: 60
+    environment:
+      java: 17
+    scripts:
+      - name: Izinkan gradlew
+        script: chmod +x gradlew
+      - name: Build APK release
+        script: ./gradlew assembleRelease
+      - name: Beri nama APK sesuai versi
+        script: |
+          VER=$(grep -m1 '^## v' CHANGELOG.md | sed -E 's/^## (v[0-9]+).*/\1/')
+          if [ -z "$VER" ]; then echo "Versi tidak ditemukan di CHANGELOG.md"; exit 1; fi
+          SRC=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null | head -n 1)
+          if [ -z "$SRC" ]; then echo "APK release tidak ditemukan"; exit 1; fi
+          mkdir -p artifacts
+          cp "$SRC" "artifacts/AetherIsland_${VER}.apk"
+          echo "APK disalin ke artifacts/AetherIsland_${VER}.apk"
+    artifacts:
+      - artifacts/AetherIsland_*.apk
