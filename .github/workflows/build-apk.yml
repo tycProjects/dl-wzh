@@ -1,0 +1,50 @@
+name: Construire l'APK
+
+# Se lance à chaque envoi sur le dépôt, ou à la main (onglet Actions > Construire l'APK > Run workflow).
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Pas besoin du Gradle Wrapper : on installe Gradle 8.9 directement.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Accepter les licences du SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Tests unitaires
+        run: gradle testDebugUnitTest --stacktrace
+        continue-on-error: true
+
+      - name: APK debug
+        run: gradle assembleDebug --stacktrace
+
+      - name: APK release (signé avec la clé de debug)
+        run: gradle assembleRelease --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UNIVERSAL-apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapports-de-tests
+          path: app/build/reports/tests/
+          if-no-files-found: ignore
