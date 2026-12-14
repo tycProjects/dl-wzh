@@ -1,0 +1,26 @@
+PEMBERITAHUAN LISENSI PIHAK KETIGA — Aether Island
+
+Komponen berikut dipakai dalam aplikasi ini. Teks lisensi lengkap ada di masing-masing proyek.
+
+1. Apache License 2.0
+   - AndroidX (core-ktx, lifecycle, activity, savedstate, datastore, media, profileinstaller)
+   - Jetpack Compose (ui, foundation, material3, material-icons-extended, animation, runtime)
+   - kotlinx-coroutines (JetBrains)
+   - Shizuku API dan provider (RikkaApps)
+   - HiddenApiBypass (LSPosed)
+
+2. MIT License
+   - Daftar API publik (public-apis/public-apis), disimpan di assets/public_apis.txt.
+     Teks lisensi: assets/public_apis_LICENSE.txt
+
+3. Google ML Kit Text Recognition
+   - Dipakai di bawah Ketentuan Layanan Google ML Kit, bukan lisensi open source.
+
+Sumber lirik online yang dipakai (tanpa lisensi tertulis untuk penggunaan komersial):
+   - LRCLIB (lrclib.net)
+   - Kugou (lyrics.kugou.com, mobileservice.kugou.com)
+   - NetEase (music.163.com)
+   - BetterLyrics (lyrics-api.boidu.dev)
+   Saklar BuildPolicy.ONLINE_LYRICS mengatur penggunaannya.
+
+[DRAF: periksa ulang daftar ini dengan `./gradlew app:dependencies` sebelum rilis.]
