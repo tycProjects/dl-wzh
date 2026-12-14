@@ -25,7 +25,7 @@ final class Shell {
             java.lang.reflect.Method m = Shizuku.class.getDeclaredMethod("newProcess",
                     String[].class, String[].class, String.class);
             m.setAccessible(true);
-            Process p = (Process) m.invoke(null, new String[]{"sh", "-c", cmd + " 2>&1"}, null, null);
+            java.lang.Process p = (java.lang.Process) m.invoke(null, new String[]{"sh", "-c", cmd + " 2>&1"}, null, null);
             String out = new BufferedReader(new InputStreamReader(p.getInputStream())).readLine();
             return p.waitFor() == 0 ? "OK" : "Lỗi: " + out;
         } catch (Exception e) { return "Lỗi: " + e.getMessage(); }
@@ -37,7 +37,7 @@ final class Shell {
             java.lang.reflect.Method m = Shizuku.class.getDeclaredMethod("newProcess",
                     String[].class, String[].class, String.class);
             m.setAccessible(true);
-            Process p = (Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
+            java.lang.Process p = (java.lang.Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
             StringBuilder s = new StringBuilder();
             try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
                 for (String l; (l = r.readLine()) != null; ) s.append(l).append('\n');
