@@ -1,0 +1,4 @@
+BUILD APK
+- Android Studio: Open thư mục ScreenBuff > Build > Build APK(s).
+- GitHub: up toàn bộ file (gồm cả thư mục ẩn .github) > tab Actions > Build APK > tải artifact.
+APK: app/build/outputs/apk/debug/app-debug.apk
