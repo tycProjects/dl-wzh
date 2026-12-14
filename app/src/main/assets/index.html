@@ -1,0 +1,32 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#0b1018;color:#e8edf5;font:15px Arial}header{padding:18px;font-size:21px;font-weight:bold}
+nav{display:flex;gap:8px;padding:0 12px}button{border:0;border-radius:10px;padding:12px;background:#26364b;color:white}
+nav button{flex:1}main{padding:12px}.card{background:#151e2b;border:1px solid #304056;border-radius:15px;padding:14px;margin:12px 0}
+.hidden{display:none}.row{display:flex;justify-content:space-between;align-items:center}.muted{color:#9aabc0;font-size:12px}
+#info{white-space:pre-wrap;background:#0b1420;border-radius:10px;padding:12px;line-height:1.8;font-size:13px}
+#toggle{background:#465366}#toggle.on{background:#21865c}#console{white-space:pre-wrap;font:12px monospace}
+</style></head><body><header>DEVICE GUARD</header>
+<nav><button onclick="tab(0)">Bảo vệ thiết bị</button><button onclick="tab(1)">Auto xóa Memory</button></nav>
+<main><section id="t0" class="card">Bảo vệ thiết bị – khu vực tích hợp chức năng bảo vệ.</section>
+<section id="t1" class="hidden">
+<div class="card"><div class="row"><b>Nhật ký đã xóa bộ nhớ đệm</b><button onclick="document.getElementById('consoleBox').classList.toggle('hidden')">Console</button></div>
+<div id="info">App đang xóa: Chưa có
+Cache của app: Chưa có
+Status: Đang kiểm tra quyền
+Tổng cache đã xóa: 0 MB
+Dung lượng thiết bị đã sử dụng: Chưa xác định
+Dung lượng thiết bị để trống: Chưa xác định
+Lịch sử đã xóa memory: Chưa có
+Thời điểm: Chưa có</div></div>
+<div class="card"><div class="row"><b>Tự động xóa bộ nhớ đệm</b><button id="toggle" onclick="flip()">OFF</button></div><p id="status" class="muted">Đang kiểm tra quyền...</p></div>
+<div id="consoleBox" class="card hidden"><b>Console</b><div id="console">Chưa có nhật ký.</div></div>
+</section></main>
+<script>
+let ready=false,on=false;
+function tab(n){t0.classList.toggle('hidden',n!==0);t1.classList.toggle('hidden',n!==1)}
+function check(){try{ready=JSON.parse(DG.permissionStatus()).ready;status.textContent=ready?'Đã có DELETE_CACHE_FILES; API vẫn cần được kiểm tra trên ROM.':'Thiếu quyền hệ thống DELETE_CACHE_FILES. APK thường không thể tự cấp quyền.'}catch(e){status.textContent='Không kết nối được Android.'} }
+function flip(){check();if(!ready){on=false;toggle.textContent='OFF';toggle.classList.remove('on');return}
+on=!on;let r=JSON.parse(DG.setAuto(on));if(!r.ok){on=false}toggle.textContent=on?'ON':'OFF';toggle.classList.toggle('on',on);status.textContent=r.status;}
+check();
+</script></body></html>
